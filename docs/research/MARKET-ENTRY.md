@@ -94,7 +94,7 @@ These are proposals for the owners of each repository. This repository changes n
 
 | # | Repository | Proposal | Why |
 | --- | --- | --- | --- |
-| G1 | open-ketoan | Make `ledger-flow.test.ts` "database chặn sửa dòng sổ cái" pass under `DB_SET_ROLE=ketoan_app` (accept the permission error or test as owner) | It fails under the role its own CI test step sets ([case run1](../../cases/case-20261215-ledger-vouchers-open-ketoan-run1/case.json)) |
+| G1 | open-ketoan | Make `ledger-flow.test.ts` "database chặn sửa dòng sổ cái" pass under `DB_SET_ROLE=ketoan_app` (accept the permission error or test as owner) | It fails under the role its own CI test step sets ([case run1](../../cases/case-20261215-ledger-vouchers-open-ketoan-run1/case.json)). Tracked upstream in [open-ketoan#1607](https://github.com/hoanganh8389/open-ketoan/issues/1607) (reproduction added 2026-12-15) |
 | G2 | open-kiot | Update README and `bizcity.app.json`: sale confirm exists and is tested | Docs say "planned"; agents trust docs first |
 | G3 | open-kiot | Ship the outbox sender to `bizcity_ledger_intake@1` (ROADMAP P4) | The sales → numbers link is the main missing piece |
 | G4 | open-kiot | Checkout screen | Users need a screen to replace a POS |
