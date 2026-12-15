@@ -1,6 +1,6 @@
 # Growth patch proposal and launch copy (spec v0.3)
 
-Status: **proposal, nothing published.** No repository was created, no remote metadata was written, nothing was pushed, no paid AI was used.
+Status (2026-12-15, owner approved): the repository is public with description and topics synced; growth PR [#63](https://github.com/hoanganh8389/opensilk-growth/pull/63) is open (patches 1–3 plus a registry update), not merged. GitHub Actions do not start on this account (billing lock), so CI here has not run on GitHub; the same checks pass locally. No paid AI was used.
 
 ## 1. Separate patches
 
@@ -79,7 +79,10 @@ Funnel per domain: page view → repository visit → quick start run (opt-in ca
 >
 > Mức giảm token chưa được đo. Cấu hình benchmark đã sẵn; con số sẽ đến từ opensilk-benchmarks với ít nhất 5 lượt mỗi nhánh.
 
-## 5. Distribution (after approval only)
+## 5. Distribution (approved 2026-12-15)
+
+Done: 1 (repository public, `main` pushed), 2 (branch pushed, PR #63, `sync-metadata --apply` for description and topics), Open Library consent file `.bizcity/open-agent.json` with topic `opensilk`. Pending: PR merge, growth canon VI line and `campaign.published`, then regenerate the growth blocks here; the post itself.
+
 
 1. Create `hoanganh8389/awesome-kill-saas` (public), push `main`.
 2. Push the growth branch and open a PR. After merge: `npm run sync` (dry run), then `-- --apply`.
