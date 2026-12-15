@@ -46,7 +46,7 @@ test('scoreboard: the 90% target stays a target', () => {
 test('campaign: a measured figure needs evidence', () => {
   assert.ok(has(mutate((d) => edit(d, CP, (k) => { k.figures[2].state = 'measured'; })), 'claim', /tokens-90: measured needs evidence/));
 });
-test('campaign: the qualifier must say target while any figure is a target', () => {
+test('campaign: a qualifier, when present, must say target while any figure is a target', () => {
   assert.ok(has(mutate((d) => edit(d, CP, (k) => { k.hero.en.qualifier = 'Proven savings.'; })), 'claim', /hero\.en\.qualifier/));
   assert.ok(has(mutate((d) => edit(d, CP, (k) => { k.hero.vi.qualifier = 'Đã chứng minh.'; })), 'claim', /hero\.vi\.qualifier/));
 });

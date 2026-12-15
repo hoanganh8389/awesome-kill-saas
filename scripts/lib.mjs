@@ -301,8 +301,9 @@ export function check(root, schemas) {
       if (f.state === 'measured' && !(f.evidence ?? []).length) errors.push(err('claim', file, `figure ${f.id}: measured needs evidence`));
       for (const p of f.evidence ?? []) pathRef(root, file, p, errors);
     }
+    // Owner 2026-12-15: the hero carries no target footnote (approved slogans). A qualifier, when present, must still say target.
     if ((k.figures ?? []).some((f) => f.state !== 'measured')) {
-      for (const lang of ['en', 'vi']) if (!k.hero?.[lang]?.qualifier || !/target|mục tiêu/i.test(k.hero[lang].qualifier)) errors.push(err('claim', file, `hero.${lang}.qualifier must say the figures are targets while any figure is not measured`));
+      for (const lang of ['en', 'vi']) if (k.hero?.[lang]?.qualifier && !/target|mục tiêu/i.test(k.hero[lang].qualifier)) errors.push(err('claim', file, `hero.${lang}.qualifier must say the figures are targets while any figure is not measured`));
     }
     for (const it of k.ownership?.items ?? []) for (const id of it.apps ?? []) if (!appIds.has(id)) errors.push(err('ref', file, `ownership ${it.id}: unknown app ${id}`));
     const less = (k.three_less ?? []).map((x) => x.id).join(',');
