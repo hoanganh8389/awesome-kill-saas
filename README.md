@@ -20,8 +20,6 @@
 <!-- aks:hero:start -->
 **Aim for up to 90% fewer AI tokens.**
 
-> 90% done is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow.
-
 **Where to start:** Own your customers ([workflows](#customers--crm-and-customer-care) · [Open Cake](docs/apps/open-cake.md)) · Own your sales ([workflows](#sales--pos-quotes-catalog-and-pricing) · [Open-Kiot](docs/apps/open-kiot.md) · [Open POS](docs/apps/open-pos.md)) · Own your numbers ([workflows](#numbers--accounting-invoices-and-reconciliation) · [Open-Kế toán](docs/apps/open-ketoan.md)) · Own your technology ([OpenSilk](docs/apps/open-silk.md))
 
 | Lever | What is reused | What the agent no longer redoes |
@@ -36,8 +34,6 @@ A curated, executable list of open source SaaS alternatives, AI skills and repro
 Start where most small businesses pay every month: **customers, sales and numbers**. Already have an alternative? Run it. Have a screenshot, a spreadsheet, an HTML artifact or a business document? Reuse what exists and build only what is missing.
 
 [Browse alternatives](#catalog) · [Core apps](#core-apps) · [Take the 10-minute challenge](#the-10-minute-challenge) · [Token scoreboard](#token-efficiency-scoreboard) · [Submit a recipe](CONTRIBUTING.md) · [For AI agents](#for-ai-agents)
-
-> Ten minutes is a challenge **target** for a scoped first workflow, not a guarantee of production readiness and not a measured result until a recorded run proves it ([ledger](docs/LEDGER.md)). Hosting, maintenance and migration can cost money. Keep a SaaS when it is the right choice.
 
 ## How it works
 

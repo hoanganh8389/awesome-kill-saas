@@ -137,13 +137,12 @@ function heroSection(k, appById, cats, lang) {
   const h = k.hero[lang];
   const head = lang === 'en' ? ['Lever', 'What is reused', 'What the agent no longer redoes'] : ['Đòn bẩy', 'Dùng lại gì', 'Agent không phải làm lại'];
   // The banner, headline, promise and ownership list come from the opensilk:campaign block above (growth canon).
-  // This section adds what the canon block leaves out: the economic line with its target note, where to start, and Three Less.
+  // This section adds what the canon block leaves out: the economic line, where to start, and Three Less.
   const start = lang === 'en' ? 'Where to start' : 'Bắt đầu từ đâu';
   return [
     `**${h.economic}**`,
     '',
-    `> ${h.qualifier}`,
-    '',
+    ...(h.qualifier ? [`> ${h.qualifier}`, ''] : []),
     `**${start}:** ` + k.ownership.items.map((it) => `${it[lang]} (${it.domain ? `[${lang === 'en' ? 'workflows' : 'quy trình'}](#${anchorFor(cats.find((c) => c.id === it.domain).title[lang])}) · ` : ''}${it.apps.map((id) => `[${appById.get(id).name}](docs/apps/${id}.md)`).join(' · ')})`).join(' · '),
     '',
     `| ${head.join(' | ')} |`, '| --- | --- | --- |',

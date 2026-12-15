@@ -11,15 +11,13 @@
         "10 minutes. 90% done.",
         "If you want."
       ],
-      "economic": "Aim for up to 90% fewer AI tokens.",
-      "qualifier": "90% done is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow."
+      "economic": "Aim for up to 90% fewer AI tokens."
     },
     "vi": {
       "headline": [
         "Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn."
       ],
-      "economic": "Hướng tới giảm đến 90% token AI.",
-      "qualifier": "90% đã xong là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi."
+      "economic": "Hướng tới giảm đến 90% token AI."
     }
   },
   "figures": [

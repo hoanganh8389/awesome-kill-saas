@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Hero (owner decision 2026-12-15): the README carries no target footnote under the hero and no ten-minute disclaimer under the links. The hero lines are approved slogans (growth `claimsPolicy.approvedSlogans`). Figures stay `target` in `catalog/campaign.json`; this page still defines them.
+
 ## 0.2.0 — published 2026-12-15 (spec v0.3)
 
 - Hero (owner decision): KILL SAAS NOW. The banner and the ownership list come from the opensilk-growth `campaign` block; the target note, where to start, and Three Less come from `catalog/campaign.json`. The repo's own hero SVGs were removed.

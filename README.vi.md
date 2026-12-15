@@ -20,8 +20,6 @@
 <!-- aks:hero:start -->
 **Hướng tới giảm đến 90% token AI.**
 
-> 90% đã xong là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi.
-
 **Bắt đầu từ đâu:** Sở hữu khách hàng ([quy trình](#khách-hàng--crm-và-chăm-sóc-khách) · [Open Cake](docs/apps/open-cake.md)) · Sở hữu bán hàng ([quy trình](#bán-hàng--pos-báo-giá-danh-mục-và-giá) · [Open-Kiot](docs/apps/open-kiot.md) · [Open POS](docs/apps/open-pos.md)) · Sở hữu số liệu ([quy trình](#số-liệu--kế-toán-hoá-đơn-và-đối-chiếu) · [Open-Kế toán](docs/apps/open-ketoan.md)) · Sở hữu công nghệ ([OpenSilk](docs/apps/open-silk.md))
 
 | Đòn bẩy | Dùng lại gì | Agent không phải làm lại |
@@ -36,8 +34,6 @@ Danh sách chọn lọc, chạy được, gồm phần mềm mã nguồn mở th
 Bắt đầu từ chỗ doanh nghiệp nhỏ trả tiền hằng tháng: **khách hàng, bán hàng và số liệu**. Đã có lựa chọn thay thế? Chạy nó. Có ảnh chụp màn hình, file Excel, trang HTML hay tài liệu nghiệp vụ? Dùng lại cái đã có, chỉ xây phần còn thiếu.
 
 [Xem lựa chọn thay thế](#danh-mục) · [Ứng dụng lõi](#ứng-dụng-lõi) · [Thử thách 10 phút](#thử-thách-10-phút) · [Bảng điểm token](#bảng-điểm-hiệu-quả-token) · [Gửi công thức](CONTRIBUTING.md) · [Cho AI agent](#cho-ai-agent)
-
-> 10 phút là **mục tiêu** thử thách cho quy trình đầu tiên trong phạm vi đã định. Đó không phải cam kết sẵn sàng vận hành thật, và chưa phải kết quả đo cho tới khi một lượt chạy có ghi lại chứng minh ([sổ](docs/LEDGER.md)). Hosting, bảo trì và chuyển đổi dữ liệu có thể tốn tiền. Hãy giữ SaaS khi đó là lựa chọn đúng.
 
 ## Cách làm
 
