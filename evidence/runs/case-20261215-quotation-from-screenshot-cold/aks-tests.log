@@ -1,0 +1,11 @@
+✔ AKS-AT-1: two lines give 180 and 50, total 230 (1478.9861ms)
+✔ AKS-AT-2: discount 31 is refused (80.1013ms)
+✔ AKS-AT-4: a new app instance and a new connection read the same quotation (restart persistence) (73.0062ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3627.3105

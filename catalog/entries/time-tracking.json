@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "time-tracking",
+  "category": "people",
+  "workflow": {
+    "en": "Track time per client and project",
+    "vi": "Ghi giờ làm theo khách hàng và dự án"
+  },
+  "saas_examples": [
+    "Harvest",
+    "Toggl Track"
+  ],
+  "scope": {
+    "en": "Timesheets, projects, export for billing.",
+    "vi": "Bảng giờ, dự án, xuất để tính tiền."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Kimai",
+      "url": "https://github.com/kimai/kimai",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Time tracking with customers, projects and exports."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": []
+}

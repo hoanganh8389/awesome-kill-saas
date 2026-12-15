@@ -1,0 +1,13 @@
+name: Correction
+description: A wrong fact, license, status, link or claim.
+title: "[fix] "
+labels: [correction]
+body:
+  - type: input
+    id: where
+    attributes: { label: File or entry id }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong, and the source that shows it }
+    validations: { required: true }

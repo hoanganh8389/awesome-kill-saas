@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "contract-tracker-from-document",
+  "entry_id": "contract-tracker",
+  "title": {
+    "en": "Contract tracker from one business document",
+    "vi": "Theo dõi hợp đồng từ một tài liệu nghiệp vụ"
+  },
+  "route": "clone-everything",
+  "scope": {
+    "en": "Upstream example contract-management.md: draft, approval, search, with roles. Check reaches READY; the build is done by your coding agent with your approval.",
+    "vi": "Ví dụ contract-management.md của upstream: nháp, duyệt, tìm kiếm, có vai trò. check đạt READY; bước dựng do agent làm khi bạn duyệt."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/clone-everything",
+      "commit": "3e4754a716113be0f527c1e62680f4c2eb38fe45",
+      "path": "examples/contract-management.md"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.18 or newer",
+    "A coding agent",
+    "Docker for the built app"
+  ],
+  "steps": [
+    {
+      "text": "Clone the pinned commit.",
+      "command": "git clone https://github.com/hoanganh8389/clone-everything.git"
+    },
+    {
+      "text": "Check the example document; it should print READY with its records, transitions and acceptance tests.",
+      "command": "node clone-everything/cli.ts check clone-everything/examples/contract-management.md"
+    },
+    {
+      "text": "Start your own: install the skill into a project and create the one-page template.",
+      "command": "node clone-everything/cli.ts install-skill --project my-app"
+    },
+    {
+      "text": "Ask the agent to plan first, wait for approval, reuse OpenSilk, and finish only when every AT-n passes.",
+      "command": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "check prints READY for the document."
+    },
+    {
+      "id": "AT-2",
+      "text": "A contract moves draft → approved by the approver role, refused for others."
+    },
+    {
+      "id": "AT-3",
+      "text": "An approved contract is found by search after a restart."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "documented",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Only the deterministic check is cheap to run; the build depends on an agent and was not run here."
+  ]
+}

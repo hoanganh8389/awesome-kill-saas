@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "stock-lot-expiry",
+  "category": "operations",
+  "workflow": {
+    "en": "Track stock by lot and expiry date",
+    "vi": "Theo dõi tồn kho theo lô và hạn dùng"
+  },
+  "saas_examples": [
+    "Zoho Inventory"
+  ],
+  "scope": {
+    "en": "Receive by lot, issue earliest expiry first, never issue expired, report near expiry.",
+    "vi": "Nhập theo lô, xuất lô hết hạn sớm trước, không xuất hàng hết hạn, báo cận hạn."
+  },
+  "inputs": [
+    "intent",
+    "business-document"
+  ],
+  "alternatives": [
+    {
+      "name": "Open-Kế toán",
+      "url": "https://github.com/hoanganh8389/open-ketoan",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Vietnamese double-entry accounting kernel, one ledger intake. Period close partial, FIFO costing planned per README."
+    },
+    {
+      "name": "InvenTree",
+      "url": "https://github.com/inventree/InvenTree",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Inventory and parts management with stock locations and batch codes."
+    }
+  ],
+  "recipe_ids": [
+    "stock-lot-expiry-fefo"
+  ],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Benchmark task B02 has no recorded runs.",
+    "Screenshot to Anything stock example has no lots or expiry."
+  ]
+}

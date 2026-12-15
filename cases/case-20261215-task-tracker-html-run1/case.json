@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-task-tracker-html-run1",
+  "entry_id": "team-task-tracker",
+  "recipe_id": "task-tracker-html",
+  "scope": "Upstream examples/notes/notes.html run with the pinned npm package; add one item, kill and restart the server, see the item again; access refused without the key.",
+  "recorded_at": "2026-12-15T12:12:22Z",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/html-to-anything",
+      "commit": "2aa0964234e4a3f95daa8a2484b97046e0bb3f22",
+      "package": "@bizcity/html-to-anything@0.3.0 (npm)"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Microsoft Edge (headless, through playwright-core 1.57.0) as the acceptance browser"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "npx command launched with an empty npm cache",
+    "end_boundary": "last acceptance check (AT-4) done",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "Microsoft Edge",
+      "playwright-core 1.57.0 (check harness only)"
+    ],
+    "setup_seconds": 3.76,
+    "build_seconds": null,
+    "check_seconds": 16.12,
+    "approval_wait_seconds": null,
+    "total_seconds": 19.88
+  },
+  "acceptance": {
+    "passed": 3,
+    "failed": 1,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "fail",
+  "failures": [
+    "AT-3 failed because of the check, not the tool: the harness reopened the page in a fresh browser profile, which is a different visitor in personal data mode, so the note was correctly not shown. Fixed in harness v2 (same visitor after restart; isolation recorded separately)."
+  ],
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-task-tracker-html-run1/harness-v1.mjs",
+      "sha256": "6c5511766bc87177b6291057e174ce2ecf32cc85fa09e7dbcbaf6db6abcd08f3"
+    },
+    {
+      "path": "evidence/runs/case-20261215-task-tracker-html-run1/result.json",
+      "sha256": "9de373d11d6a095e861d539aabacf83e948e3941a7f4c4078056decf74f9bf17"
+    }
+  ],
+  "limitations": [
+    "Automated harness, no person in the loop: times start at the command, not at choosing a workflow (minutes 0-3 of the challenge are not included).",
+    "Started from an AI coding agent session; no model call inside the timed span; that session's tokens were not measured.",
+    "Personal data mode only; shared mode and the --share tunnel were not exercised.",
+    "One machine, n=1 per mode."
+  ]
+}

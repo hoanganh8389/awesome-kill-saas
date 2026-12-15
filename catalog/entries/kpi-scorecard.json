@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "kpi-scorecard",
+  "category": "work",
+  "workflow": {
+    "en": "Keep a KPI scorecard the team fills in",
+    "vi": "Bảng điểm KPI cả nhóm cùng nhập"
+  },
+  "saas_examples": [
+    "Airtable"
+  ],
+  "scope": {
+    "en": "One page that calculates scores from inputs and remembers them. Not HR evaluation or payroll.",
+    "vi": "Một trang tính điểm từ số nhập và nhớ dữ liệu. Không phải đánh giá nhân sự hay lương."
+  },
+  "inputs": [
+    "html",
+    "intent"
+  ],
+  "alternatives": [
+    {
+      "name": "HTML to Anything",
+      "url": "https://github.com/hoanganh8389/html-to-anything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Runs one HTML page or Claude artifact locally with persistent data. npm @bizcity/html-to-anything@0.3.0. Hosted web version is announced as coming."
+    },
+    {
+      "name": "Grist",
+      "url": "https://github.com/gristlabs/grist-core",
+      "kind": "third-party",
+      "license": {
+        "spdx": "Apache-2.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Spreadsheet-database with formulas in Python."
+    }
+  ],
+  "recipe_ids": [
+    "kpi-scorecard-html"
+  ],
+  "status": "documented",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Do not put salary or personal data in a local HTML tool."
+  ]
+}

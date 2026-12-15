@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "e-signature",
+  "category": "docs",
+  "workflow": {
+    "en": "Send documents for signature",
+    "vi": "Gửi tài liệu để ký"
+  },
+  "saas_examples": [
+    "DocuSign"
+  ],
+  "scope": {
+    "en": "Prepare a document, collect a test signature, download the signed file. No legal equivalence claim.",
+    "vi": "Chuẩn bị tài liệu, lấy một chữ ký thử, tải tệp đã ký. Không khẳng định giá trị pháp lý tương đương."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Documenso",
+      "url": "https://github.com/documenso/documenso",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Document signing. Legal validity depends on jurisdiction; not checked here."
+    },
+    {
+      "name": "DocuSeal",
+      "url": "https://github.com/docusealco/docuseal",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Document signing and form filling."
+    }
+  ],
+  "recipe_ids": [
+    "e-sign-documenso"
+  ],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Legal validity of electronic signatures depends on the country and was not reviewed."
+  ]
+}

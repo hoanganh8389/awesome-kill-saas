@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "crm-contacts",
+  "category": "sales",
+  "workflow": {
+    "en": "Keep one customer list for the team",
+    "vi": "Một danh sách khách chung cho cả nhóm"
+  },
+  "saas_examples": [
+    "HubSpot",
+    "Pipedrive",
+    "Salesforce"
+  ],
+  "scope": {
+    "en": "Create and search contacts with a stable identity; export. Not pipelines, e-mail sync or full CRM parity.",
+    "vi": "Tạo và tìm liên hệ với định danh ổn định; xuất dữ liệu. Không gồm pipeline, đồng bộ e-mail hay tương đương CRM đầy đủ."
+  },
+  "inputs": [
+    "subscription",
+    "intent"
+  ],
+  "alternatives": [
+    {
+      "name": "Twenty",
+      "url": "https://github.com/twentyhq/twenty",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: mostly AGPLv3; files marked as commercial are under a commercial license"
+      },
+      "note": "CRM: companies, people, opportunities."
+    },
+    {
+      "name": "EspoCRM",
+      "url": "https://github.com/espocrm/espocrm",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "CRM with contacts, accounts, leads (PHP)."
+    },
+    {
+      "name": "OpenSilk CRM kit",
+      "url": "https://github.com/hoanganh8389/opensilk-crm-kit",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Skills and a plan/verify CLI for a CRM on OpenSilk. Pins open-silk v0.8.0-beta.22, behind the 0.9.0 release."
+    },
+    {
+      "name": "Open Cake",
+      "url": "https://github.com/hoanganh8389/open-cake",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Customer framework. Web app uses mock data by default; Zalo not run end to end; order to POS to accounting tested against fakes."
+    }
+  ],
+  "recipe_ids": [
+    "crm-contacts-twenty",
+    "crm-contacts-opensilk"
+  ],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Open Cake web app runs on mock data by default."
+  ]
+}

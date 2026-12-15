@@ -1,0 +1,53 @@
+{
+  "package": "@bizcity/html-to-anything@0.3.0",
+  "browser": "msedge headless (playwright-core 1.57.0)",
+  "node": "v24.15.0",
+  "platform": "win32 x64",
+  "results": {
+    "setup_seconds": 3.76,
+    "AT-1": "pass",
+    "AT-2": "pass",
+    "AT-3": "fail",
+    "AT-4": "pass",
+    "total_seconds": 19.88,
+    "check_seconds": 16.12
+  },
+  "passed": 3,
+  "total": 4,
+  "log": [
+    {
+      "t": 0,
+      "step": "timer start: run published package on the upstream example (cold npm cache)"
+    },
+    {
+      "t": 3.76,
+      "step": "server ready",
+      "output": "\n✔ Team Notes is running\n\n  On this computer:  http://127.0.0.1:4321/?k=<redacted>\n  App folder:   tracker  (data.db — each visitor keeps their own data)\n\n  Run again with --share for a link to send to friends (or --lan on the same Wi-Fi).\n\n  Press Ctrl+C to stop. Your data stays in data.db.\n\n"
+    },
+    {
+      "t": 4.91,
+      "step": "AT-1 page opened with key"
+    },
+    {
+      "t": 6.67,
+      "step": "AT-2 item added; data.db 4096 bytes"
+    },
+    {
+      "t": 7.12,
+      "step": "server killed (taskkill /T /F)"
+    },
+    {
+      "t": 9.18,
+      "step": "server restarted from the app folder",
+      "output": "\n✔ Team Notes is running\n\n  On this computer:  http://127.0.0.1:4321/?k=<redacted>\n  App folder:   tracker  (data.db — each visitor keeps their own data)\n\n  Run again with --share for a link to send to friends (or --lan on the same Wi-Fi).\n\n  Press Ctrl+C to stop. Your data stays in data.db.\n\n"
+    },
+    {
+      "t": 19.64,
+      "step": "AT-3 item visible after restart in a fresh browser profile: false"
+    },
+    {
+      "t": 19.87,
+      "step": "AT-4 without key: pass"
+    }
+  ]
+}

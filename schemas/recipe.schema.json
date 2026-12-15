@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/awesome-kill-saas/blob/main/schemas/recipe.schema.json",
+  "title": "Awesome Kill SaaS recipe (aks_recipe@1)",
+  "description": "A scoped route to a first working workflow, pointing at upstream sources. Steps are descriptive metadata: no tool in this repository executes them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "entry_id", "title", "route", "scope", "upstreams", "preconditions", "steps", "acceptance", "challenge_target_seconds", "verification", "status", "evidence_refs", "silk_refs", "known_gaps"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "entry_id": { "$ref": "#/$defs/id" },
+    "title": { "$ref": "#/$defs/text2" },
+    "route": { "enum": ["existing-app", "html-to-anything", "screenshot-adapter", "excel-adapter", "clone-everything", "opensilk-capability"] },
+    "scope": { "$ref": "#/$defs/text2" },
+    "upstreams": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["repo", "commit", "path"],
+        "properties": {
+          "repo": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" },
+          "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+          "path": { "$ref": "#/$defs/path" },
+          "package": { "type": "string", "pattern": "^(@[a-z0-9-]+/)?[a-z0-9.-]+@[0-9]+\\.[0-9]+\\.[0-9]+$" }
+        }
+      }
+    },
+    "preconditions": { "type": "array", "items": { "type": "string", "minLength": 3, "maxLength": 200 } },
+    "steps": {
+      "type": "array", "minItems": 1, "maxItems": 15,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["text", "command"],
+        "properties": {
+          "text": { "type": "string", "minLength": 3, "maxLength": 300 },
+          "command": { "type": ["string", "null"], "maxLength": 300 }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "text"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^AT-[0-9]+$" },
+          "text": { "type": "string", "minLength": 3, "maxLength": 300 }
+        }
+      }
+    },
+    "challenge_target_seconds": { "type": "integer", "minimum": 60, "maximum": 86400 },
+    "verification": { "enum": ["not-run", "passed", "failed", "blocked"] },
+    "status": { "enum": ["candidate", "documented", "demo-verified", "pilot-accepted", "replacement-confirmed", "blocked", "stale", "rejected"] },
+    "evidence_refs": { "type": "array", "items": { "$ref": "#/$defs/path" } },
+    "silk_refs": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$" } },
+    "known_gaps": { "type": "array", "items": { "type": "string", "minLength": 3, "maxLength": 300 } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$" },
+    "text2": {
+      "type": "object", "additionalProperties": false, "required": ["en", "vi"],
+      "properties": {
+        "en": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "vi": { "type": "string", "minLength": 3, "maxLength": 300 }
+      }
+    },
+    "path": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+$", "maxLength": 200 }
+  }
+}

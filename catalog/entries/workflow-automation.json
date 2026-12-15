@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "workflow-automation",
+  "category": "automation",
+  "workflow": {
+    "en": "Connect apps with automated workflows",
+    "vi": "Nối các ứng dụng bằng luồng tự động"
+  },
+  "saas_examples": [
+    "Zapier",
+    "Make"
+  ],
+  "scope": {
+    "en": "Trigger, steps, run history on your server. Connector coverage varies.",
+    "vi": "Kích hoạt, các bước, lịch sử chạy trên máy chủ của bạn. Số connector khác nhau."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Activepieces",
+      "url": "https://github.com/activepieces/activepieces",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: MIT outside packages/ee and the server ee folder"
+      },
+      "note": "Workflow automation with connectors."
+    },
+    {
+      "name": "n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "kind": "third-party",
+      "license": {
+        "spdx": null,
+        "class": "source-available",
+        "source": "LICENSE file read 2026-12-15: Sustainable Use License; .ee files under the n8n Enterprise License"
+      },
+      "note": "Workflow automation. Fair-code, not OSI: internal business use is allowed, read the terms."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "n8n is fair-code (Sustainable Use License), not OSI."
+  ]
+}

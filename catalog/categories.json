@@ -1,0 +1,75 @@
+{
+  "schema": "aks_categories@1",
+  "categories": [
+    {
+      "id": "work",
+      "title": {
+        "en": "Tasks, projects and files",
+        "vi": "Công việc, dự án và tệp"
+      }
+    },
+    {
+      "id": "docs",
+      "title": {
+        "en": "Forms, documents and signatures",
+        "vi": "Biểu mẫu, tài liệu và chữ ký"
+      }
+    },
+    {
+      "id": "sales",
+      "title": {
+        "en": "Sales, quotes and CRM",
+        "vi": "Bán hàng, báo giá và CRM"
+      }
+    },
+    {
+      "id": "finance",
+      "title": {
+        "en": "Invoices, accounting and ERP",
+        "vi": "Hoá đơn, kế toán và ERP"
+      }
+    },
+    {
+      "id": "operations",
+      "title": {
+        "en": "Inventory, retail and maintenance",
+        "vi": "Kho, bán lẻ và bảo trì"
+      }
+    },
+    {
+      "id": "people",
+      "title": {
+        "en": "People and time",
+        "vi": "Nhân sự và thời gian"
+      }
+    },
+    {
+      "id": "support",
+      "title": {
+        "en": "Customer support and messaging",
+        "vi": "Chăm sóc khách hàng và nhắn tin"
+      }
+    },
+    {
+      "id": "data",
+      "title": {
+        "en": "Data, spreadsheets and dashboards",
+        "vi": "Dữ liệu, bảng tính và dashboard"
+      }
+    },
+    {
+      "id": "automation",
+      "title": {
+        "en": "Automation and scheduling",
+        "vi": "Tự động hoá và đặt lịch"
+      }
+    },
+    {
+      "id": "marketing",
+      "title": {
+        "en": "Marketing and analytics",
+        "vi": "Marketing và phân tích"
+      }
+    }
+  ]
+}

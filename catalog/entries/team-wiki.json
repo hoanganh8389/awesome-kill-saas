@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "team-wiki",
+  "category": "docs",
+  "workflow": {
+    "en": "Write and search team documentation",
+    "vi": "Viết và tìm tài liệu nội bộ"
+  },
+  "saas_examples": [
+    "Notion",
+    "Confluence"
+  ],
+  "scope": {
+    "en": "Pages, search, permissions per space. Not databases or Notion import fidelity.",
+    "vi": "Trang, tìm kiếm, phân quyền theo không gian. Không gồm cơ sở dữ liệu hay độ chính xác khi nhập từ Notion."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Docmost",
+      "url": "https://github.com/docmost/docmost",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Collaborative wiki and documentation."
+    },
+    {
+      "name": "BookStack",
+      "url": "https://github.com/BookStackApp/BookStack",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Wiki organized as shelves, books and pages (PHP)."
+    },
+    {
+      "name": "Outline",
+      "url": "https://github.com/outline/outline",
+      "kind": "third-party",
+      "license": {
+        "spdx": null,
+        "class": "source-available",
+        "source": "LICENSE file read 2026-12-15: Business Source License 1.1"
+      },
+      "note": "Team knowledge base. BSL: read the usage limits before self-hosting for a business."
+    }
+  ],
+  "recipe_ids": [
+    "team-docs-docmost"
+  ],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Outline is source-available (BSL), not OSI."
+  ]
+}

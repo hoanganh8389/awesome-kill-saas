@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "web-analytics",
+  "category": "marketing",
+  "workflow": {
+    "en": "Measure website visits",
+    "vi": "Đo lượt truy cập website"
+  },
+  "saas_examples": [
+    "Fathom Analytics"
+  ],
+  "scope": {
+    "en": "Page views and referrers on your own server.",
+    "vi": "Lượt xem trang và nguồn truy cập trên máy chủ của bạn."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Umami",
+      "url": "https://github.com/umami-software/umami",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Privacy-focused web analytics."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": []
+}

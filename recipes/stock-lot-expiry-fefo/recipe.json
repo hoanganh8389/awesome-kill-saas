@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "stock-lot-expiry-fefo",
+  "entry_id": "stock-lot-expiry",
+  "title": {
+    "en": "Lots and expiry, earliest expiry first, by reusing Open-Kế toán",
+    "vi": "Lô và hạn dùng, xuất hạn gần trước, dùng lại Open-Kế toán"
+  },
+  "route": "opensilk-capability",
+  "scope": {
+    "en": "Reuse the item_lots capability (earliest expiry first, then first in) instead of rewriting it; acceptance from benchmark task B02.",
+    "vi": "Dùng lại năng lực item_lots (hạn gần trước, rồi nhập trước) thay vì viết lại; nghiệm thu theo bài benchmark B02."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/open-ketoan",
+      "commit": "39a864178d58099ad47e6f3e53206b197dc0c7f8",
+      "path": "apps/api/test/lo-hang.test.ts"
+    },
+    {
+      "repo": "hoanganh8389/open-ketoan",
+      "commit": "39a864178d58099ad47e6f3e53206b197dc0c7f8",
+      "path": "db/migrations/0098_lo_hang.sql"
+    },
+    {
+      "repo": "hoanganh8389/opensilk-benchmarks",
+      "commit": "bc520bc843b837862883afd2a26c7d12c441f24c",
+      "path": "tasks/inventory-lot-expiry/TASK.md"
+    }
+  ],
+  "preconditions": [
+    "Docker and the Open-Kế toán stack",
+    "Synthetic items and lots only"
+  ],
+  "steps": [
+    {
+      "text": "Read B02 for the checks; read the open-ketoan lot tests for the existing behaviour.",
+      "command": null
+    },
+    {
+      "text": "Run the Open-Kế toán API tests that cover lots on your machine.",
+      "command": "npm run test -w @ketoan/api"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "Receipt by lot and expiry updates the lot balance per warehouse."
+    },
+    {
+      "id": "AT-2",
+      "text": "An issue takes the earliest-expiry lot and never an expired one."
+    },
+    {
+      "id": "AT-3",
+      "text": "Near-expiry report lists the right lots."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "candidate",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Full open-ketoan stack is heavy for a ten-minute target.",
+    "B02 has no recorded runs."
+  ]
+}

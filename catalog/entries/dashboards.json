@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "dashboards",
+  "category": "data",
+  "workflow": {
+    "en": "Build dashboards on business data",
+    "vi": "Dựng dashboard trên dữ liệu kinh doanh"
+  },
+  "saas_examples": [
+    "Power BI",
+    "Tableau"
+  ],
+  "scope": {
+    "en": "A chart and a dashboard on sample data; feature split between open and commercial editions documented.",
+    "vi": "Một biểu đồ và một dashboard trên dữ liệu mẫu; ghi rõ phần mở và phần thương mại."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Metabase",
+      "url": "https://github.com/metabase/metabase",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: AGPL outside enterprise/, Metabase Commercial License inside"
+      },
+      "note": "Questions and dashboards on your database."
+    },
+    {
+      "name": "Apache Superset",
+      "url": "https://github.com/apache/superset",
+      "kind": "third-party",
+      "license": {
+        "spdx": "Apache-2.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "BI and dashboards; heavier to operate."
+    }
+  ],
+  "recipe_ids": [
+    "dashboards-metabase"
+  ],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": []
+}

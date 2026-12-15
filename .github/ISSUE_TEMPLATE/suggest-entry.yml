@@ -1,0 +1,24 @@
+name: Suggest an alternative or workflow
+description: Propose an open-source app, skill or route for a workflow (OpenSilk or not).
+title: "[entry] "
+labels: [entry]
+body:
+  - type: input
+    id: workflow
+    attributes: { label: Workflow it covers, placeholder: "e.g. collect answers with web forms" }
+    validations: { required: true }
+  - type: input
+    id: repo
+    attributes: { label: Source repository (https on github.com, gitlab.com or codeberg.org) }
+    validations: { required: true }
+  - type: input
+    id: license
+    attributes: { label: License as stated in its LICENSE file, placeholder: "e.g. AGPL-3.0, or 'Business Source License' — say unknown if unsure" }
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes: { label: What it does for this workflow, and what it does not, description: Your own words. No marketing copy. }
+    validations: { required: true }
+  - type: input
+    id: affiliation
+    attributes: { label: Your affiliation with the project, if any }

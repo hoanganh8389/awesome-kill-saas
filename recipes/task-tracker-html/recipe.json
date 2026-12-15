@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "task-tracker-html",
+  "entry_id": "team-task-tracker",
+  "title": {
+    "en": "A task list page that remembers, with HTML to Anything",
+    "vi": "Trang danh sách việc biết nhớ, bằng HTML to Anything"
+  },
+  "route": "html-to-anything",
+  "scope": {
+    "en": "One single-page HTML list (upstream example notes.html) run locally; add an item, restart, it is still there. Personal data mode.",
+    "vi": "Một trang HTML (ví dụ notes.html của upstream) chạy trên máy; thêm một mục, khởi động lại, mục vẫn còn. Chế độ dữ liệu cá nhân."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/html-to-anything",
+      "commit": "2aa0964234e4a3f95daa8a2484b97046e0bb3f22",
+      "path": "examples/notes/notes.html",
+      "package": "@bizcity/html-to-anything@0.3.0"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.13 or newer",
+    "A page you own or are allowed to run (here: the upstream example)",
+    "No sensitive data"
+  ],
+  "steps": [
+    {
+      "text": "Run your page with the pinned package version. It opens at a local address with a private key in the link.",
+      "command": "npx @bizcity/html-to-anything@0.3.0 <your-page.html> --no-open"
+    },
+    {
+      "text": "Open the printed link, add an item.",
+      "command": null
+    },
+    {
+      "text": "Stop the command (Ctrl+C), run the same line again, open the link: the item must still be there.",
+      "command": "npx @bizcity/html-to-anything@0.3.0 <app-folder> --no-open"
+    },
+    {
+      "text": "Back up by copying the app folder, or export all data.",
+      "command": "npx @bizcity/html-to-anything@0.3.0 export <app-folder>"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "The page opens from the local address with its key."
+    },
+    {
+      "id": "AT-2",
+      "text": "An item added in the page is stored by the server (data.db)."
+    },
+    {
+      "id": "AT-3",
+      "text": "After the server restarts, the same item is shown again."
+    },
+    {
+      "id": "AT-4",
+      "text": "Without the key the page refuses access."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "passed",
+  "status": "demo-verified",
+  "evidence_refs": [
+    "cases/case-20261215-task-tracker-html-cold/case.json",
+    "cases/case-20261215-task-tracker-html-warm/case.json"
+  ],
+  "silk_refs": [],
+  "known_gaps": [
+    "--share opens a temporary tunnel through an outside service: opt-in only, never with sensitive data.",
+    "Shared data mode is last write wins."
+  ]
+}

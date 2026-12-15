@@ -1,0 +1,18 @@
+{
+  "name": "awesome-kill-saas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An executable awesome list: open-source alternatives, AI skills and reproducible recipes to own one SaaS workflow. Kill the subscription. Not the software.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/validate.mjs && node scripts/generate.mjs --check",
+    "test": "node --test --no-warnings tests/*.test.mjs",
+    "links": "node scripts/check-links.mjs"
+  }
+}

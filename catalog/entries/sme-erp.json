@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "sme-erp",
+  "category": "finance",
+  "workflow": {
+    "en": "Run sales, purchasing, stock and accounts in one system",
+    "vi": "Bán hàng, mua hàng, kho, kế toán trong một hệ thống"
+  },
+  "saas_examples": [
+    "NetSuite",
+    "SAP Business One"
+  ],
+  "scope": {
+    "en": "Core ERP modules; migration and localization are projects, not a ten-minute task.",
+    "vi": "Các phân hệ ERP chính; chuyển đổi và bản địa hoá là dự án, không phải việc mười phút."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "ERPNext",
+      "url": "https://github.com/frappe/erpnext",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "ERP: accounting, stock, sales, purchasing, manufacturing."
+    },
+    {
+      "name": "Odoo Community",
+      "url": "https://github.com/odoo/odoo",
+      "kind": "third-party",
+      "license": {
+        "spdx": "LGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "This repository is LGPLv3; Odoo Enterprise modules are separate and proprietary."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Odoo Enterprise modules are proprietary and not covered."
+  ]
+}

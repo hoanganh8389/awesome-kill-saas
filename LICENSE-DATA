@@ -1,0 +1,13 @@
+Catalog data license — PROPOSED, NOT YET IN EFFECT
+
+Scope: original records in catalog/, recipes/*/recipe.json and cases/*/case.json.
+Proposal: CC0 1.0 Universal (public domain dedication),
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Status: awaiting the owner's and legal confirmation. Before this repository is
+published, replace this file with the verbatim CC0 1.0 legal code (or the
+license the owner chooses). Until then, no license is granted for the data
+beyond what the repository owner states.
+
+Linked projects, names and trademarks belong to their owners and keep their
+own licenses; this file does not cover them.

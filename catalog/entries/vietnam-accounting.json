@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "vietnam-accounting",
+  "category": "finance",
+  "workflow": {
+    "en": "Vietnamese double-entry bookkeeping",
+    "vi": "Kế toán kép theo chuẩn Việt Nam"
+  },
+  "saas_examples": [
+    "MISA"
+  ],
+  "scope": {
+    "en": "Vouchers to ledger through one intake, reconciliation. Production use needs an accountant's acceptance.",
+    "vi": "Chứng từ vào sổ qua một cửa, đối chiếu. Dùng thật cần kế toán nghiệm thu."
+  },
+  "inputs": [
+    "subscription",
+    "business-document"
+  ],
+  "alternatives": [
+    {
+      "name": "Open-Kế toán",
+      "url": "https://github.com/hoanganh8389/open-ketoan",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Vietnamese double-entry accounting kernel, one ledger intake. Period close partial, FIFO costing planned per README."
+    },
+    {
+      "name": "ERPNext",
+      "url": "https://github.com/frappe/erpnext",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "ERP: accounting, stock, sales, purchasing, manufacturing."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "No MISA parity claim.",
+    "Period close partial and FIFO costing planned upstream.",
+    "Tax compliance not certified."
+  ]
+}

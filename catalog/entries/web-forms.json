@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "web-forms",
+  "category": "docs",
+  "workflow": {
+    "en": "Collect answers with web forms",
+    "vi": "Thu thập câu trả lời bằng biểu mẫu web"
+  },
+  "saas_examples": [
+    "Typeform",
+    "Jotform"
+  ],
+  "scope": {
+    "en": "Publish a form, collect a response, export it. Payments and logic jumps not checked.",
+    "vi": "Đăng biểu mẫu, nhận câu trả lời, xuất dữ liệu. Chưa kiểm thanh toán và rẽ nhánh."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Formbricks",
+      "url": "https://github.com/formbricks/formbricks",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: AGPLv3 outside apps/web/modules/ee, which is under a commercial license"
+      },
+      "note": "Surveys and forms."
+    },
+    {
+      "name": "HeyForm",
+      "url": "https://github.com/heyform/heyform",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Conversational forms. Default branch is next."
+    }
+  ],
+  "recipe_ids": [
+    "forms-formbricks"
+  ],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": []
+}

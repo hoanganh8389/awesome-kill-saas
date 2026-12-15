@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "helpdesk",
+  "category": "support",
+  "workflow": {
+    "en": "Answer customer tickets from a shared inbox",
+    "vi": "Trả lời yêu cầu khách từ hộp thư chung"
+  },
+  "saas_examples": [
+    "Zendesk",
+    "Freshdesk"
+  ],
+  "scope": {
+    "en": "Tickets from e-mail, assignment, status.",
+    "vi": "Yêu cầu từ e-mail, giao người xử lý, trạng thái."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Zammad",
+      "url": "https://github.com/zammad/zammad",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Helpdesk with e-mail, chat and phone channels."
+    },
+    {
+      "name": "FreeScout",
+      "url": "https://github.com/freescout-help-desk/freescout",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Shared mailbox helpdesk (PHP). Many modules are paid add-ons."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": []
+}

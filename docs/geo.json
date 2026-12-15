@@ -1,0 +1,20 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "awesome-kill-saas",
+  "derived_from": null,
+  "kind": "hub",
+  "name": "Awesome Kill SaaS",
+  "summary": {
+    "en": "An executable awesome list: open-source alternatives, AI skills and reproducible recipes to own one SaaS workflow, with scoped acceptance checks and an honest ledger of runs.",
+    "vi": "Danh sách awesome chạy được: phần mềm mã nguồn mở thay thế, AI skill và công thức tái lập để tự làm chủ một quy trình SaaS, có phép nghiệm thu theo phạm vi và sổ ghi trung thực các lượt chạy."
+  },
+  "domain": "developer-relations",
+  "intents": ["saas-alternatives", "self-hosting", "replace-subscription", "publish-agent-skills"],
+  "foundations": [],
+  "trust": { "standard": null, "status": "unverified", "evidence_ref": null, "scope": [] },
+  "visibility": "public",
+  "keywords": ["open source SaaS alternatives", "kill the subscription, not the software", "replace rented business software", "self-hosted SaaS alternatives"],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": { "repository": "hoanganh8389/open-silk", "surfaces": ["readme"] }
+}

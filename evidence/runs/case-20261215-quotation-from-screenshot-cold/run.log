@@ -1,0 +1,8 @@
+[0.4s] timer start; node v24.15.0; docker 29.9.2
+[2.6s] cloned at 06cbf84f319662ca191357ea2a84a85791083e98
+[12.6s] npm install exit 0
+[16.6s] postgres ready (aks-s2a-pg-17775 on 55451)
+[22.9s] upstream app tests exit 0: ℹ tests 25 ℹ pass 25 ℹ fail 0 ℹ skipped 0 
+[26.8s] AKS acceptance tests exit 0: ℹ tests 3 ℹ pass 3 ℹ fail 0 ℹ skipped 0 
+[27.6s] removed aks-s2a-pg-17775
+{"setup_seconds": 16.7, "total_seconds": 26.8, "upstream_exit": 0, "aks_exit": 0}

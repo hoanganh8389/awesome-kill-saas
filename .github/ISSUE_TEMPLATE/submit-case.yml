@@ -1,0 +1,41 @@
+name: Share a run (opt-in case)
+description: Report a run of a recipe — passed, failed or blocked. Failures are as useful as successes.
+title: "[case] "
+labels: [case]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Synthetic or redacted data only. Do **not** attach receipts, exports, screenshots with real data, keys or logs with personal data. Say what proof exists; keep the proof private. A pull request with `cases/<id>/case.json` is preferred (see cases/README.md).
+  - type: input
+    id: recipe
+    attributes: { label: Recipe id, placeholder: task-tracker-html }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: Kind, options: [demo (synthetic data), pilot (limited real use you accepted), replacement (you cancelled or downgraded the SaaS)] }
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes: { label: Result, options: [pass, fail, blocked] }
+    validations: { required: true }
+  - type: input
+    id: acceptance
+    attributes: { label: Acceptance checks passed / failed / skipped / total, placeholder: "4 / 0 / 0 / 4" }
+    validations: { required: true }
+  - type: textarea
+    id: timing
+    attributes: { label: Timing, description: "Where the timer started and stopped, cold or warm start, what was already installed, total seconds. Unknown is fine; do not guess." }
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: Pins, environment, failures, limitations, description: Upstream commits, OS and Node version, model and tokens if an agent was used, what failed and why. }
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: I ran this myself and agree to publish this sanitized record under the repository's data license.
+          required: true
+        - label: This issue contains no personal, customer or confidential data.
+          required: true

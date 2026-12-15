@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "equipment-maintenance-from-document",
+  "entry_id": "equipment-maintenance",
+  "title": {
+    "en": "Equipment maintenance work orders from one business document",
+    "vi": "Phiếu bảo trì thiết bị từ một tài liệu nghiệp vụ"
+  },
+  "route": "clone-everything",
+  "scope": {
+    "en": "Upstream example asset-maintenance.md: work orders, transitions, history.",
+    "vi": "Ví dụ asset-maintenance.md của upstream: phiếu công việc, chuyển trạng thái, lịch sử."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/clone-everything",
+      "commit": "3e4754a716113be0f527c1e62680f4c2eb38fe45",
+      "path": "examples/asset-maintenance.md"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.18 or newer",
+    "A coding agent",
+    "Docker for the built app"
+  ],
+  "steps": [
+    {
+      "text": "Check the example document.",
+      "command": "node clone-everything/cli.ts check clone-everything/examples/asset-maintenance.md"
+    },
+    {
+      "text": "Adapt the document to your equipment and roles, check again until READY, then build with your agent (plan first).",
+      "command": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "check prints READY."
+    },
+    {
+      "id": "AT-2",
+      "text": "A work order is created, moved through its states, and its history is kept."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "documented",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Build not run here."
+  ]
+}

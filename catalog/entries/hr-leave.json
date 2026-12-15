@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "hr-leave",
+  "category": "people",
+  "workflow": {
+    "en": "Manage employees and leave requests",
+    "vi": "Quản lý nhân viên và đơn nghỉ phép"
+  },
+  "saas_examples": [
+    "BambooHR"
+  ],
+  "scope": {
+    "en": "Employee records and leave approval. Payroll excluded.",
+    "vi": "Hồ sơ nhân viên và duyệt nghỉ phép. Không gồm tính lương."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Frappe HR",
+      "url": "https://github.com/frappe/hrms",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "HR and payroll on the Frappe framework. Payroll rules are country-specific."
+    },
+    {
+      "name": "OrangeHRM",
+      "url": "https://github.com/orangehrm/orangehrm",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "HR: employees, leave, time."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Personal data: plan access control and backups before real use."
+  ]
+}

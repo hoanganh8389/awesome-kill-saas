@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "quotation-from-screenshot",
+  "entry_id": "quotation",
+  "title": {
+    "en": "Quotation app rebuilt from screenshots (upstream synthetic example)",
+    "vi": "Ứng dụng báo giá dựng lại từ ảnh chụp màn hình (ví dụ giả của upstream)"
+  },
+  "route": "screenshot-adapter",
+  "scope": {
+    "en": "Upstream synthetic quotation: line amount = qty × price × (1 − discount %), total = sum of lines, discount ≤ 30 %. No tax, no ledger posting.",
+    "vi": "Ví dụ báo giá giả của upstream: thành tiền = SL × đơn giá × (1 − CK %), tổng = cộng các dòng, CK ≤ 30 %. Không thuế, không hạch toán."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/screenshot-to-anything",
+      "commit": "06cbf84f319662ca191357ea2a84a85791083e98",
+      "path": "examples/quotation/"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.18 or newer",
+    "Docker (Postgres 16 for the example app tests)",
+    "Screenshots you own or synthetic ones; never customer data"
+  ],
+  "steps": [
+    {
+      "text": "Clone the pinned commit and install the example app.",
+      "command": "git clone https://github.com/hoanganh8389/screenshot-to-anything && cd screenshot-to-anything/examples/quotation/app && npm install"
+    },
+    {
+      "text": "Start a throwaway Postgres 16 on localhost.",
+      "command": "docker run -d --name s2a-pg -e POSTGRES_USER=s2a -e POSTGRES_PASSWORD=s2a -p 127.0.0.1:55441:5432 postgres:16-alpine"
+    },
+    {
+      "text": "Run the app tests against it (each run creates and drops its own database).",
+      "command": "npm run test:junit"
+    },
+    {
+      "text": "For your own screens: install the skill and ask your agent to show the business document and open questions before building.",
+      "command": "npx skills add hoanganh8389/screenshot-to-anything"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "Two lines, 2 × 100 at 10 % discount and 1 × 50, give 180, 50 and a total of 230."
+    },
+    {
+      "id": "AT-2",
+      "text": "A discount above 30 % is refused."
+    },
+    {
+      "id": "AT-3",
+      "text": "Upstream app tests on a real Postgres pass."
+    },
+    {
+      "id": "AT-4",
+      "text": "A saved quotation is read back unchanged from a new connection (restart persistence)."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "passed",
+  "status": "demo-verified",
+  "evidence_refs": [
+    "cases/case-20261215-quotation-from-screenshot-cold/case.json"
+  ],
+  "silk_refs": [],
+  "known_gaps": [
+    "Upstream example is on OpenSilk 0.7.8; current release is 0.9.0.",
+    "Customer master is free text; tax and e-mail not in scope."
+  ]
+}

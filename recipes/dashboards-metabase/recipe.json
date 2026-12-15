@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "dashboards-metabase",
+  "entry_id": "dashboards",
+  "title": {
+    "en": "Self-host Metabase for a first dashboard",
+    "vi": "Tự host Metabase cho dashboard đầu tiên"
+  },
+  "route": "existing-app",
+  "scope": {
+    "en": "One question and one dashboard on sample data.",
+    "vi": "Một câu hỏi và một dashboard trên dữ liệu mẫu."
+  },
+  "upstreams": [
+    {
+      "repo": "metabase/metabase",
+      "commit": null,
+      "path": "README.md"
+    }
+  ],
+  "preconditions": [
+    "A machine or server you control with Docker, or the upstream's supported install",
+    "Synthetic data only for the first run"
+  ],
+  "steps": [
+    {
+      "text": "Read the upstream README and pick a tagged release; record its commit before running anything.",
+      "command": null
+    },
+    {
+      "text": "Install with the upstream's documented self-hosting method for that release.",
+      "command": null
+    },
+    {
+      "text": "Run the acceptance checks below with synthetic data, then decide whether to migrate.",
+      "command": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "A chart on sample data is saved to a dashboard."
+    },
+    {
+      "id": "AT-2",
+      "text": "The open versus commercial feature split used is written down."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "candidate",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Upstream install not reviewed or run here: candidate only."
+  ]
+}

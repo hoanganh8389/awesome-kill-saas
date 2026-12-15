@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "invoicing",
+  "category": "finance",
+  "workflow": {
+    "en": "Send invoices and track payments",
+    "vi": "Gửi hoá đơn và theo dõi thanh toán"
+  },
+  "saas_examples": [
+    "FreshBooks"
+  ],
+  "scope": {
+    "en": "Invoices, estimates, payment status. Not e-invoice compliance in any country.",
+    "vi": "Hoá đơn, báo giá, trạng thái thanh toán. Chưa kiểm tuân thủ hoá đơn điện tử ở quốc gia nào."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "InvoiceShelf",
+      "url": "https://github.com/InvoiceShelf/InvoiceShelf",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Invoices, estimates, payments."
+    },
+    {
+      "name": "Invoice Ninja",
+      "url": "https://github.com/invoiceninja/invoiceninja",
+      "kind": "third-party",
+      "license": {
+        "spdx": null,
+        "class": "source-available",
+        "source": "LICENSE file read 2026-12-15: Elastic License 2.0"
+      },
+      "note": "Invoicing and quotes. ELv2: no providing it as a managed service."
+    },
+    {
+      "name": "Akaunting",
+      "url": "https://github.com/akaunting/akaunting",
+      "kind": "third-party",
+      "license": {
+        "spdx": null,
+        "class": "source-available",
+        "source": "LICENSE file read 2026-12-15: Business Source License"
+      },
+      "note": "Small-business accounting. BSL: check the additional use grant."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Invoice Ninja (ELv2) and Akaunting (BSL) are source-available, not OSI.",
+    "Tax and e-invoice rules not reviewed."
+  ]
+}

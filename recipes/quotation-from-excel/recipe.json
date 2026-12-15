@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "quotation-from-excel",
+  "entry_id": "quotation",
+  "title": {
+    "en": "Quotation app from a workbook, every amount equal to Excel",
+    "vi": "Ứng dụng báo giá từ file Excel, mọi số tiền khớp Excel"
+  },
+  "route": "excel-adapter",
+  "scope": {
+    "en": "Upstream quotation workbook example: formulas recovered read-only, confirmed, app outputs compared with recalculated workbook values.",
+    "vi": "Ví dụ file báo giá của upstream: công thức đọc chỉ-đọc, được xác nhận, kết quả ứng dụng so với giá trị Excel tính lại."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/excel-to-anything",
+      "commit": "7751d6a18372be69178b0bf61232c27e089fb7f4",
+      "path": "examples/quotation/app/"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.18 or newer",
+    "Docker for Postgres",
+    "A workbook you own; no macros, no external links"
+  ],
+  "steps": [
+    {
+      "text": "Read the rules out of a workbook without AI (structure only, values stay out of the outputs).",
+      "command": "npx -y github:hoanganh8389/excel-to-anything#7751d6a18372be69178b0bf61232c27e089fb7f4 extract <workbook.xlsx> --out .excel-to-anything"
+    },
+    {
+      "text": "Answer the questions on money and identity, then follow the example app README to run it on Postgres.",
+      "command": null
+    },
+    {
+      "text": "Run the example tests: rule tests against workbook values plus tests on a real Postgres.",
+      "command": "npm test"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "Every in-scope output equals the recalculated workbook value."
+    },
+    {
+      "id": "AT-2",
+      "text": "Row counts and totals reconcile after import."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "documented",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Not run here.",
+    "Example app pins open-silk v0.7.0 tarballs."
+  ]
+}

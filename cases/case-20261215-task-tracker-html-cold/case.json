@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-task-tracker-html-cold",
+  "entry_id": "team-task-tracker",
+  "recipe_id": "task-tracker-html",
+  "scope": "Same as run 1 with harness v2: the item text is found in data.db or its WAL after a forced kill, and shown again to the same visitor after restart.",
+  "recorded_at": "2026-12-15T12:13:13Z",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/html-to-anything",
+      "commit": "2aa0964234e4a3f95daa8a2484b97046e0bb3f22",
+      "package": "@bizcity/html-to-anything@0.3.0 (npm)"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Microsoft Edge (headless, through playwright-core 1.57.0) as the acceptance browser"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "npx command launched with an empty npm cache (package downloaded, 268 KB cache)",
+    "end_boundary": "last acceptance check (AT-4) done",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "Microsoft Edge",
+      "playwright-core 1.57.0 (check harness only)"
+    ],
+    "setup_seconds": 2.11,
+    "build_seconds": null,
+    "check_seconds": 7.19,
+    "approval_wait_seconds": null,
+    "total_seconds": 9.3
+  },
+  "acceptance": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "pass",
+  "failures": [],
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-task-tracker-html-cold/harness-v2.mjs",
+      "sha256": "1ebccd70826ad04161ef23afee2f4a849cd7e17397a2cda363803f0cca9937a2"
+    },
+    {
+      "path": "evidence/runs/case-20261215-task-tracker-html-cold/result.json",
+      "sha256": "0a1e2034d24366f1a39d30bfcd77813ebd4c2a33480290d12a8662d03fc31ef9"
+    }
+  ],
+  "limitations": [
+    "Automated harness, no person in the loop: times start at the command, not at choosing a workflow (minutes 0-3 of the challenge are not included).",
+    "Started from an AI coding agent session; no model call inside the timed span; that session's tokens were not measured.",
+    "Personal data mode only; shared mode and the --share tunnel were not exercised.",
+    "One machine, n=1 per mode.",
+    "Observed: another visitor (fresh browser profile) does not see the note, as documented for personal mode."
+  ]
+}

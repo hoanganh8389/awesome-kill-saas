@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "kpi-scorecard-html",
+  "entry_id": "kpi-scorecard",
+  "title": {
+    "en": "Run your KPI scorecard page with persistent data",
+    "vi": "Chạy trang bảng điểm KPI có lưu dữ liệu"
+  },
+  "route": "html-to-anything",
+  "scope": {
+    "en": "Your own scorecard HTML or Claude artifact, run locally, scores reopen after restart. Team mode uses --data shared.",
+    "vi": "Trang bảng điểm HTML hoặc artifact Claude của bạn, chạy trên máy, điểm còn sau khi khởi động lại. Nhóm dùng --data shared."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/html-to-anything",
+      "commit": "2aa0964234e4a3f95daa8a2484b97046e0bb3f22",
+      "path": "README.md",
+      "package": "@bizcity/html-to-anything@0.3.0"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.13 or newer",
+    "A scorecard page you own; no salary or personal data"
+  ],
+  "steps": [
+    {
+      "text": "Run the page; for one shared set of scores add --data shared.",
+      "command": "npx @bizcity/html-to-anything@0.3.0 <scorecard.html> --data shared --no-open"
+    },
+    {
+      "text": "Enter inputs, check the calculated score against a hand calculation, restart and reopen.",
+      "command": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "Score computed from three inputs equals the hand calculation."
+    },
+    {
+      "id": "AT-2",
+      "text": "Inputs and score are shown again after a restart."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "documented",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Not run here; same mechanism as task-tracker-html."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "equipment-maintenance",
+  "category": "operations",
+  "workflow": {
+    "en": "Schedule equipment maintenance and work orders",
+    "vi": "Lập lịch bảo trì thiết bị và phiếu công việc"
+  },
+  "saas_examples": [
+    "UpKeep",
+    "Fiix"
+  ],
+  "scope": {
+    "en": "Create a work order, move it through its states, keep history.",
+    "vi": "Tạo phiếu công việc, chuyển trạng thái, giữ lịch sử."
+  },
+  "inputs": [
+    "business-document",
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Clone Everything",
+      "url": "https://github.com/hoanganh8389/clone-everything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "One business document to a BusinessSpec and acceptance tests, built on OpenSilk. CLI from a git clone; JSR package planned."
+    },
+    {
+      "name": "Atlas CMMS",
+      "url": "https://github.com/Grashjs/cmms",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Maintenance work orders, assets, preventive maintenance."
+    }
+  ],
+  "recipe_ids": [
+    "equipment-maintenance-from-document"
+  ],
+  "status": "documented",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "contract-tracker",
+  "category": "docs",
+  "workflow": {
+    "en": "Track contracts from draft to approval",
+    "vi": "Theo dõi hợp đồng từ nháp tới duyệt"
+  },
+  "saas_examples": [
+    "Ironclad"
+  ],
+  "scope": {
+    "en": "Draft, approve, search contracts with roles and history, from one business document.",
+    "vi": "Nháp, duyệt, tìm hợp đồng có vai trò và lịch sử, từ một tài liệu nghiệp vụ."
+  },
+  "inputs": [
+    "business-document",
+    "intent"
+  ],
+  "alternatives": [
+    {
+      "name": "Clone Everything",
+      "url": "https://github.com/hoanganh8389/clone-everything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "One business document to a BusinessSpec and acceptance tests, built on OpenSilk. CLI from a git clone; JSR package planned."
+    }
+  ],
+  "recipe_ids": [
+    "contract-tracker-from-document"
+  ],
+  "status": "documented",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Upstream example reaches READY in check; the built app was not run here."
+  ]
+}

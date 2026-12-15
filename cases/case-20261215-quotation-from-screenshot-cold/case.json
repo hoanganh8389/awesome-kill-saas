@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-quotation-from-screenshot-cold",
+  "entry_id": "quotation",
+  "recipe_id": "quotation-from-screenshot",
+  "scope": "Upstream synthetic quotation app (rebuilt from screenshots, on OpenSilk 0.7.8) at the pinned commit; declared checks: 2 x 100 at 10 % = 180, 1 x 50 = 50, total 230; discount 31 refused; upstream tests on Postgres; quotation read back by a new app instance and a new connection.",
+  "recorded_at": "2026-12-15T12:14:40Z",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/screenshot-to-anything",
+      "commit": "06cbf84f319662ca191357ea2a84a85791083e98"
+    },
+    {
+      "repo": "hoanganh8389/open-silk",
+      "commit": "b880b16ec656566f672047ff1aaad85533a6d2bf",
+      "package": "@bizcity/* 0.7.8 release tarballs"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Docker 29.9.2",
+      "postgres:16-alpine container on 127.0.0.1:55451 (README uses 55441; changed to avoid a clash)",
+      "Git Bash"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "git clone started, empty npm cache",
+    "end_boundary": "last declared acceptance test finished",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "Docker 29.9.2",
+      "postgres:16-alpine image already pulled",
+      "git"
+    ],
+    "setup_seconds": 16.7,
+    "build_seconds": null,
+    "check_seconds": 10.1,
+    "approval_wait_seconds": null,
+    "total_seconds": 26.8
+  },
+  "acceptance": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "pass",
+  "failures": [],
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-quotation-from-screenshot-cold/aks-tests.log",
+      "sha256": "2fbd2e3e545edd4c2782b467df1945bdc3e57d2c74620850540460e50c751e91"
+    },
+    {
+      "path": "evidence/runs/case-20261215-quotation-from-screenshot-cold/run.log",
+      "sha256": "cc0d2223c376a916c014342fb64f2e691bd2d2d251b68b2cc9c2e589389b18c3"
+    },
+    {
+      "path": "evidence/runs/case-20261215-quotation-from-screenshot-cold/s2a-quotation-230.test.ts",
+      "sha256": "99610b90d766eabb3fce81c76da0ed8909136d71b63046a98775814c56733c77"
+    },
+    {
+      "path": "evidence/runs/case-20261215-quotation-from-screenshot-cold/s2a-run.sh",
+      "sha256": "707efcfab4d66aca2247bb4ba0fa8f60675358208dc21813cc8fb2dfd35fa61f"
+    },
+    {
+      "path": "evidence/runs/case-20261215-quotation-from-screenshot-cold/upstream-tests.log",
+      "sha256": "3732816263b07a56da928899ff4cca259c8d90dc9a457acb8eedffbccbcd549d"
+    }
+  ],
+  "limitations": [
+    "Runs the upstream example app that was already rebuilt from screenshots; it does not time reading new screenshots, owner confirmation or an agent build, which is the real challenge for your own screens.",
+    "Restart persistence = new app instance in the same process plus a new database connection, not an operating-system process restart.",
+    "No tax, no ledger posting, no customer master; synthetic generic currency.",
+    "Automated script, no model call in the timed span; n=1."
+  ]
+}

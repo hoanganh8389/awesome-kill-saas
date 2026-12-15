@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "excel-workflow-app",
+  "category": "data",
+  "workflow": {
+    "en": "Turn a business workbook into an app with the same results",
+    "vi": "Biến file Excel nghiệp vụ thành ứng dụng cho cùng kết quả"
+  },
+  "saas_examples": [],
+  "scope": {
+    "en": "Rules recovered read-only from formulas, confirmed by you, outputs compared with the workbook. Macros and external links refused.",
+    "vi": "Quy tắc đọc từ công thức (chỉ đọc), bạn xác nhận, so kết quả với file Excel. Từ chối macro và liên kết ngoài."
+  },
+  "inputs": [
+    "excel"
+  ],
+  "alternatives": [
+    {
+      "name": "Excel to Anything",
+      "url": "https://github.com/hoanganh8389/excel-to-anything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Reads .xlsx read-only, recalculates formulas independently, rejects macros and external links."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Covered by the quotation-from-excel recipe for one workbook; other workbooks untested."
+  ]
+}

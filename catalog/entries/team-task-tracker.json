@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "team-task-tracker",
+  "category": "work",
+  "workflow": {
+    "en": "Track a small team's tasks",
+    "vi": "Theo dõi việc của một nhóm nhỏ"
+  },
+  "saas_examples": [
+    "Trello",
+    "Asana"
+  ],
+  "scope": {
+    "en": "Add, edit and close tasks; data survives a restart. Not permissions, notifications or integrations.",
+    "vi": "Thêm, sửa, đóng việc; dữ liệu còn sau khi khởi động lại. Không gồm phân quyền, thông báo, tích hợp."
+  },
+  "inputs": [
+    "html",
+    "subscription",
+    "intent"
+  ],
+  "alternatives": [
+    {
+      "name": "HTML to Anything",
+      "url": "https://github.com/hoanganh8389/html-to-anything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Runs one HTML page or Claude artifact locally with persistent data. npm @bizcity/html-to-anything@0.3.0. Hosted web version is announced as coming."
+    },
+    {
+      "name": "Kanboard",
+      "url": "https://github.com/kanboard/kanboard",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Self-hosted Kanban board (PHP)."
+    },
+    {
+      "name": "Vikunja",
+      "url": "https://github.com/go-vikunja/vikunja",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Self-hosted to-do and project app with list, Kanban and Gantt views."
+    }
+  ],
+  "recipe_ids": [
+    "task-tracker-html",
+    "task-board-vikunja"
+  ],
+  "status": "demo-verified",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "HTML route: shared data is last write wins; no roles."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "omnichannel-inbox",
+  "category": "support",
+  "workflow": {
+    "en": "Reply to customers across chat channels in one inbox",
+    "vi": "Trả lời khách trên nhiều kênh chat trong một hộp thư"
+  },
+  "saas_examples": [
+    "Intercom"
+  ],
+  "scope": {
+    "en": "One inbox, one contact identity per customer. Each channel needs its platform's approval and terms.",
+    "vi": "Một hộp thư, một định danh mỗi khách. Mỗi kênh cần nền tảng đó cho phép và tuân thủ điều khoản."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Chatwoot",
+      "url": "https://github.com/chatwoot/chatwoot",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: MIT outside enterprise/, which is under a commercial license"
+      },
+      "note": "Omnichannel customer conversations. Channel availability depends on each platform's terms."
+    },
+    {
+      "name": "Open Cake",
+      "url": "https://github.com/hoanganh8389/open-cake",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Customer framework. Web app uses mock data by default; Zalo not run end to end; order to POS to accounting tested against fakes."
+    },
+    {
+      "name": "Open CRM",
+      "url": "https://github.com/hoanganh8389/open-crm",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": null,
+        "class": "none-declared",
+        "source": "repository read 2026-12-15: no LICENSE file; plugin header says GPL-2.0-or-later; README says Premium add-on"
+      },
+      "note": "WordPress plugin, team arm of a Zalo assistant; needs the bizcity-twin-ai plugin. License to be clarified."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Open Cake: Zalo not run end to end.",
+    "Open CRM: license to be clarified."
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "retail-checkout",
+  "category": "operations",
+  "workflow": {
+    "en": "Sell at the counter and move stock",
+    "vi": "Bán tại quầy và trừ kho"
+  },
+  "saas_examples": [
+    "KiotViet",
+    "Sapo"
+  ],
+  "scope": {
+    "en": "Sale, payment, stock movement and ledger posting, each checked. Not claimed until all are exercised.",
+    "vi": "Bán, thanh toán, trừ kho, hạch toán, kiểm từng bước. Chưa khẳng định khi chưa chạy đủ."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Open-Kiot",
+      "url": "https://github.com/hoanganh8389/open-kiot",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Server-side sale actions and tests exist in code; no checkout screen yet; sales not yet posted to accounting. README still says checkout planned."
+    },
+    {
+      "name": "Open-POS",
+      "url": "https://github.com/hoanganh8389/open-pos",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": null,
+        "class": "none-declared",
+        "source": "repository read 2026-12-15: no LICENSE file, no license line in plugin header"
+      },
+      "note": "WordPress multisite POS (Beta 1.0.5) that requires Open-Kế toán through its bridge. License must be declared before reuse."
+    },
+    {
+      "name": "Odoo Community",
+      "url": "https://github.com/odoo/odoo",
+      "kind": "third-party",
+      "license": {
+        "spdx": "LGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "This repository is LGPLv3; Odoo Enterprise modules are separate and proprietary."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Open-Kiot: no checkout screen; sales not posted to accounting yet.",
+    "Open-POS: no license declared."
+  ]
+}

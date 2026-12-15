@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you cite this list, please cite it as below.
+title: "Awesome Kill SaaS"
+abstract: "An executable awesome list of open source SaaS alternatives, AI skills and reproducible recipes, with scoped acceptance checks and a ledger of recorded runs."
+type: software
+authors:
+  - name: "Johnny Chu (Chu Hoàng Anh)"
+  - name: "Awesome Kill SaaS contributors"
+repository-code: "https://github.com/hoanganh8389/awesome-kill-saas"
+license: MIT
+version: 0.1.0
+keywords: [awesome-list, saas-alternatives, self-hosted, open-source, agent-skills]

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "crm-contacts-opensilk",
+  "entry_id": "crm-contacts",
+  "title": {
+    "en": "Shared contact list on OpenSilk with the CRM kit",
+    "vi": "Danh sách liên hệ chung trên OpenSilk với CRM kit"
+  },
+  "route": "opensilk-capability",
+  "scope": {
+    "en": "One contact_id across channels; create and search contacts. Inspect live endpoints versus mocks before any claim.",
+    "vi": "Một contact_id cho mọi kênh; tạo và tìm liên hệ. Kiểm endpoint thật và mock trước khi khẳng định."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/opensilk-crm-kit",
+      "commit": "ebb63514fd79e0198f73bea98b2b3e69fbac27b0",
+      "path": "README.md"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.12 or newer",
+    "A coding agent"
+  ],
+  "steps": [
+    {
+      "text": "Follow the kit README: install the skill into your project and run its plan command for the contacts need.",
+      "command": "node tools/opensilk.mjs install-skill --project ../my-app"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "A contact is created and found by phone or name search."
+    },
+    {
+      "id": "AT-2",
+      "text": "Its contact_id stays the same after an edit and a restart."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "candidate",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Kit pins open-silk v0.8.0-beta.22, behind the 0.9.0 release.",
+    "Open Cake screens default to mock data."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "quotation",
+  "category": "sales",
+  "workflow": {
+    "en": "Prepare customer quotations",
+    "vi": "Lập báo giá cho khách"
+  },
+  "saas_examples": [
+    "PandaDoc"
+  ],
+  "scope": {
+    "en": "Lines, quantity, unit price, discount, totals. Not tax invoices or ledger posting.",
+    "vi": "Dòng hàng, số lượng, đơn giá, chiết khấu, tổng. Không phải hoá đơn thuế, không hạch toán."
+  },
+  "inputs": [
+    "screenshot",
+    "excel",
+    "business-document"
+  ],
+  "alternatives": [
+    {
+      "name": "Screenshot to Anything",
+      "url": "https://github.com/hoanganh8389/screenshot-to-anything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Input adapter: screenshots become evidence and a business document you confirm; builds on OpenSilk via Clone Everything. Not on npm; git or skill install."
+    },
+    {
+      "name": "Excel to Anything",
+      "url": "https://github.com/hoanganh8389/excel-to-anything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Reads .xlsx read-only, recalculates formulas independently, rejects macros and external links."
+    },
+    {
+      "name": "InvoiceShelf",
+      "url": "https://github.com/InvoiceShelf/InvoiceShelf",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Invoices, estimates, payments."
+    }
+  ],
+  "recipe_ids": [
+    "quotation-from-screenshot",
+    "quotation-from-excel"
+  ],
+  "status": "demo-verified",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Customer master is free text in the upstream screenshot example."
+  ]
+}

@@ -1,0 +1,37 @@
+
+> test:junit
+> node --test --no-warnings --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=.reports/node.xml test/*.test.ts
+
+✔ AT-1: valid until defaults to quote date + 15 days; an earlier date is refused (1527.6175ms)
+✔ AT-2: total follows the lines (8.190.000, then 4.790.000 after removing a line) (125.0486ms)
+✔ AT-3: line amounts are computed by the server, rounded to whole đồng (96.4387ms)
+✔ AT-4: discount 30 accepted, 35 refused with the message seen on the screenshot (71.8454ms)
+✔ AT-5: a sent quotation is locked (app and database) (92.6163ms)
+✔ AT-6: a quotation without customer is refused and names the field (1.9661ms)
+✔ AT-7: quotation number is unique and has the BG-#### format (30.566ms)
+✔ AT-8: a quotation without lines cannot be sent (40.4219ms)
+✔ AT-9: an item missing from the price list, or priced 0, is refused (45.3382ms)
+✔ AT-10: delete = archive, only for drafts (110.0188ms)
+✔ AT-11: won / lost only from sent (105.1563ms)
+✔ AT-12: only the sales manager edits the price list (16.3417ms)
+✔ security: another tenant sees none of these quotations (35.9297ms)
+✔ security: without a key nothing is readable (1.4409ms)
+✔ integrity: status and total cannot be typed (63.5525ms)
+✔ integrity: the same Idempotency-Key adds a line once (50.4656ms)
+✔ integration: sending writes quote.quotation.sent to the outbox and evidence to the audit log (56.832ms)
+✔ AT-1 (domain): valid until defaults to quote date + 15 days and may not be before it (4.6161ms)
+✔ AT-2 (domain): total = sum of the line amounts (03-chi-tiet-bao-gia-nhap.png: 8.190.000) (0.7762ms)
+✔ AT-3 (domain): amount = qty × price × (1 − discount%), rounded to whole đồng, half up (0.5417ms)
+✔ AT-4 (domain): discount 0 to 30 is accepted, above 30 refused with the screenshot message (0.3971ms)
+✔ AT-5 (domain): only a draft can change (0.3852ms)
+✔ AT-8 (domain): a quotation without lines cannot be sent (0.3964ms)
+✔ AT-9 (domain): an item without a price is refused (0.4245ms)
+✔ AT-11 (domain): won / lost only from sent (0.3558ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4997.8475

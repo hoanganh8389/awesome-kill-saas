@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "spreadsheet-database",
+  "category": "data",
+  "workflow": {
+    "en": "Turn a shared spreadsheet into a small database",
+    "vi": "Biến bảng tính dùng chung thành cơ sở dữ liệu nhỏ"
+  },
+  "saas_examples": [
+    "Airtable"
+  ],
+  "scope": {
+    "en": "Tables, views, forms, API. Not Airtable automation parity.",
+    "vi": "Bảng, view, form, API. Không tương đương tự động hoá của Airtable."
+  },
+  "inputs": [
+    "subscription",
+    "excel"
+  ],
+  "alternatives": [
+    {
+      "name": "Grist",
+      "url": "https://github.com/gristlabs/grist-core",
+      "kind": "third-party",
+      "license": {
+        "spdx": "Apache-2.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Spreadsheet-database with formulas in Python."
+    },
+    {
+      "name": "Teable",
+      "url": "https://github.com/teableio/teable",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: community edition AGPLv3, some parts MIT, commercial parts separate"
+      },
+      "note": "Spreadsheet-database on Postgres."
+    },
+    {
+      "name": "NocoDB",
+      "url": "https://github.com/nocodb/nocodb",
+      "kind": "third-party",
+      "license": {
+        "spdx": null,
+        "class": "source-available",
+        "source": "LICENSE file read 2026-12-15: Sustainable Use License (updated 2026-01-29)"
+      },
+      "note": "Spreadsheet UI over a database. No longer OSI-licensed per its LICENSE.md."
+    },
+    {
+      "name": "Excel to Anything",
+      "url": "https://github.com/hoanganh8389/excel-to-anything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Reads .xlsx read-only, recalculates formulas independently, rejects macros and external links."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "NocoDB moved to the Sustainable Use License: not OSI."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "forms-formbricks",
+  "entry_id": "web-forms",
+  "title": {
+    "en": "Self-host Formbricks for a feedback form",
+    "vi": "Tự host Formbricks cho biểu mẫu phản hồi"
+  },
+  "route": "existing-app",
+  "scope": {
+    "en": "One form, one response, one export; enterprise features excluded.",
+    "vi": "Một biểu mẫu, một câu trả lời, một lần xuất; không gồm tính năng enterprise."
+  },
+  "upstreams": [
+    {
+      "repo": "formbricks/formbricks",
+      "commit": null,
+      "path": "README.md"
+    }
+  ],
+  "preconditions": [
+    "A machine or server you control with Docker, or the upstream's supported install",
+    "Synthetic data only for the first run"
+  ],
+  "steps": [
+    {
+      "text": "Read the upstream README and pick a tagged release; record its commit before running anything.",
+      "command": null
+    },
+    {
+      "text": "Install with the upstream's documented self-hosting method for that release.",
+      "command": null
+    },
+    {
+      "text": "Run the acceptance checks below with synthetic data, then decide whether to migrate.",
+      "command": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "A test response is submitted and exported."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "candidate",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Upstream install not reviewed or run here: candidate only."
+  ]
+}

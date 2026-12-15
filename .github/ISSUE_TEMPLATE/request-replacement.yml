@@ -1,0 +1,43 @@
+name: Request a replacement
+description: Tell us one SaaS workflow you would like to own. We look for an existing app or the shortest safe route.
+title: "[request] "
+labels: [request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One workflow per issue. **Do not include personal data, customer data, credentials, invoices or private screenshots.** Keeping the SaaS may be the right answer, and we will say so.
+  - type: input
+    id: saas
+    attributes: { label: Which paid product or workflow?, placeholder: "e.g. Trello for a 5-person team's task list" }
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes: { label: What must work on day one?, description: The smallest useful scope. Leave out everything that is nice to have. }
+    validations: { required: true }
+  - type: input
+    id: check
+    attributes: { label: One check that proves it works, placeholder: "e.g. add a task, restart, it is still there" }
+    validations: { required: true }
+  - type: dropdown
+    id: input
+    attributes:
+      label: What do you already have?
+      multiple: true
+      options: [Nothing but the subscription, An HTML page or Claude artifact I own, Screenshots I am allowed to use, An Excel workbook, A written business document]
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: It involves money, tax or accounting
+        - label: It involves personal data (customers, employees)
+        - label: Several people or roles must use it
+        - label: It must run on our own server
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Confirmation
+      options:
+        - label: This issue contains no personal, customer or confidential data.
+          required: true

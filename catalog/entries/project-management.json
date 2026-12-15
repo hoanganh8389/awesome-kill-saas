@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "project-management",
+  "category": "work",
+  "workflow": {
+    "en": "Plan projects with milestones and boards",
+    "vi": "Lập kế hoạch dự án với mốc và bảng"
+  },
+  "saas_examples": [
+    "Jira",
+    "Monday.com"
+  ],
+  "scope": {
+    "en": "Projects, issues, boards; no migration of history or automations.",
+    "vi": "Dự án, đầu việc, bảng; không chuyển lịch sử hay tự động hoá."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Plane",
+      "url": "https://github.com/makeplane/plane",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Project tracking (issues, cycles, modules). Default branch is preview."
+    },
+    {
+      "name": "OpenProject",
+      "url": "https://github.com/opf/openproject",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Project management with Gantt, boards and time; enterprise add-ons are separate."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "No recipe yet; features not exercised here."
+  ]
+}

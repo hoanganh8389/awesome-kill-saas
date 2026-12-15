@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "email-newsletter",
+  "category": "marketing",
+  "workflow": {
+    "en": "Send newsletters to a subscriber list",
+    "vi": "Gửi bản tin tới danh sách đăng ký"
+  },
+  "saas_examples": [
+    "Mailchimp"
+  ],
+  "scope": {
+    "en": "Lists, campaigns, unsubscribe. Deliverability depends on your mail provider.",
+    "vi": "Danh sách, chiến dịch, huỷ đăng ký. Khả năng vào hộp thư phụ thuộc nhà cung cấp mail."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "listmonk",
+      "url": "https://github.com/knadh/listmonk",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Newsletter and mailing list manager. Sending still needs an SMTP or mail provider."
+    },
+    {
+      "name": "Mautic",
+      "url": "https://github.com/mautic/mautic",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Marketing automation. License read from LICENSE.txt (GPL version 3 or later)."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Consent and anti-spam law are your responsibility."
+  ]
+}

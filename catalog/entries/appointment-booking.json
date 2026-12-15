@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "appointment-booking",
+  "category": "automation",
+  "workflow": {
+    "en": "Let customers book appointments",
+    "vi": "Cho khách đặt lịch hẹn"
+  },
+  "saas_examples": [
+    "Calendly"
+  ],
+  "scope": {
+    "en": "Services, providers, booking page, calendar sync where supported.",
+    "vi": "Dịch vụ, người phục vụ, trang đặt lịch, đồng bộ lịch nếu hỗ trợ."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Easy!Appointments",
+      "url": "https://github.com/alextselegidis/easyappointments",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Appointment booking with services and providers."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "source_reviewed_on": "2026-12-15",
+  "evidence_refs": [],
+  "known_gaps": []
+}
