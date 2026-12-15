@@ -140,7 +140,7 @@ function heroSection(k, appById, cats, lang) {
   return [
     `<p align="center"><img src="${h.image}" alt="${esc(h.alt)}" width="820"></p>`,
     '',
-    `**${h.headline.join(' ')}**`,
+    ...h.headline.map((l) => `**${l}**<br>`).join('\n').replace(/<br>$/, '').split('\n'),
     '',
     `**${h.economic}**`,
     '',

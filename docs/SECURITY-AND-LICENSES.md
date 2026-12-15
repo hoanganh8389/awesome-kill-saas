@@ -18,12 +18,12 @@ Report a vulnerability privately as described in [SECURITY.md](../SECURITY.md).
 
 ## Licenses: decisions still open (owner and legal)
 
-| Decision | Proposal | Status |
+| Decision | License | Status |
 | --- | --- | --- |
-| Scripts, schemas, tests | MIT ([LICENSE](../LICENSE)) | **proposed**: matches the OpenSilk tool repositories |
-| Original catalog data (`catalog/`, `recipes/*/recipe.json`, `cases/`) | CC0-1.0 ([LICENSE-DATA](../LICENSE-DATA)) so anyone, including other awesome lists, can reuse the records | **proposed**: needs owner confirmation; the official CC0 legal code must be added verbatim before publication |
-| Recipe prose (`recipes/*/README.md`, generated) and docs | follow the data license (CC0) or CC BY 4.0 | **open** |
-| Contributed cases | contributor keeps rights, grants CC0 by the act of the pull request (stated in CONTRIBUTING.md) | **proposed**: needs legal review |
+| Scripts, schemas, tests | MIT ([LICENSE](../LICENSE)) | **adopted** by the owner, 2026-12-15; matches the OpenSilk tool repositories |
+| Original catalog data (`catalog/`, `recipes/*/recipe.json`, `cases/`) | CC0-1.0 ([LICENSE-DATA](../LICENSE-DATA)) so anyone, including other awesome lists, can reuse the records | **adopted** by the owner, 2026-12-15; CC0 legal code added verbatim from creativecommons.org |
+| Recipe prose (`recipes/*/README.md`, generated) and docs | follow the data license (CC0) | **adopted** with the data license, 2026-12-15 |
+| Contributed cases | contributor keeps rights, grants CC0 by the act of the pull request (stated in CONTRIBUTING.md) | **adopted** by the owner, 2026-12-15; no separate legal review was done |
 
 Each linked project keeps its own license. The catalog records what each LICENSE file says on the review date, and the class it falls into. That record is not legal advice.
 

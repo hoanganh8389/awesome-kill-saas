@@ -1,11 +1,11 @@
 # Claims policy
 
-The campaign copy lives in one file, [catalog/campaign.json](../catalog/campaign.json), and the README hero is generated from it. Spec v0.3 lines: **"10 minutes. Kill one SaaS. If you want."**, **"Start with 90% done. Aim for up to 90% fewer AI tokens."**, **"Kill the subscription. Own your business."** Each part is limited:
+The campaign copy lives in one file, [catalog/campaign.json](../catalog/campaign.json), and the README hero is generated from it. Hero (owner decision, 2026-12-15): **"KILL SAAS NOW. / 10 minutes. 90% done. / If you want."**; VI **"Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn."**; then **"Aim for up to 90% fewer AI tokens."** and **"Kill the subscription. Own your business."** The earlier line "10 minutes. Kill one SaaS. If you want." stays as a CTA. Each part is limited:
 
 - **10 minutes** is a challenge **target** for a scoped first workflow. It becomes a measured statement only for a recipe that has recorded passing runs, and then it is quoted with n, the start mode (cold or warm), what was preinstalled, and a link to the [ledger](LEDGER.md). Never "guaranteed", never for a full migration.
 - **Kill one SaaS** means stop renting one workflow when that is right for you. It never means sabotage, scraping a service, bypassing access controls, or claiming affiliation. Some hosted products are the best choice.
 - **If you want**: no forced sign-up, star, telemetry, framework or cloud.
-- **Start with 90% done** is a **design target** for how much common groundwork the reusable foundation covers in a typical scope. It is not a measured fraction of any application.
+- **90% done** (also "Start with 90% done") is a **design target** for how much common groundwork the reusable foundation covers in a typical scope. It is not a measured fraction of any application.
 - **Aim for up to 90% fewer AI tokens** is a **benchmark target** on selected comparable accepted workflows. It becomes a number only from opensilk-benchmarks receipts with ≥ 5 passing runs per arm, on the same task, model, tools and acceptance, net of skill loading, retrieval, retries and verification. It is **never inferred from the 90% foundation target**.
 - **Kill the subscription. Own your business.** A synthetic demo is never called a cancelled SaaS; only a `replacement` case with proof counts.
 - **Customers, sales and numbers** are where this list starts. Nothing here says these categories are a majority of all SaaS ([market research](research/MARKET-ENTRY.md)).

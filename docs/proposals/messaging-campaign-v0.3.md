@@ -1,6 +1,8 @@
 # Proposal: campaign messaging (spec v0.3), as text for opensilk-growth
 
-Status: **proposal, not applied.** This repository does not edit opensilk-growth `brand/messaging.json` or `automation/`. A separate session owns that file.
+Status: **decided by the owner on 2026-12-15.** Hero EN "KILL SAAS NOW. / 10 minutes. 90% done. / If you want."; VI "Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn."; "Aim for up to 90% fewer AI tokens." kept. Applied here in `catalog/campaign.json`, with the target note under the hero. The growth canon VI line ("BỎ SAAS NGAY. / 10 phút. 90% đã xong. / Nếu bạn muốn.") differs from the owner's VI line and needs updating in opensilk-growth.
+
+Original proposal follows. This repository does not edit opensilk-growth `brand/messaging.json` or `automation/`. A separate session owns that file.
 
 ## The conflict to resolve
 

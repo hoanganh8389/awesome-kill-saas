@@ -36,4 +36,4 @@ Node ≥ 22, no install needed. CI never runs commands from your contribution, a
 
 A maintainer checks the license class, the source's trust and maintenance, the paid/free distinction, and the scope wording. Status moves up only with evidence (see [docs/CLAIMS.md](docs/CLAIMS.md)).
 
-By contributing you agree that your contribution is shared under the repository's licenses (scripts MIT; data license **proposed** as CC0, see [docs/SECURITY-AND-LICENSES.md](docs/SECURITY-AND-LICENSES.md)), and you follow the [code of conduct](CODE_OF_CONDUCT.md).
+By contributing you agree that your contribution is shared under the repository's licenses (scripts MIT; data CC0-1.0, see [docs/SECURITY-AND-LICENSES.md](docs/SECURITY-AND-LICENSES.md)), and you follow the [code of conduct](CODE_OF_CONDUCT.md).

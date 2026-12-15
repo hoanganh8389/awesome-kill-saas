@@ -3,13 +3,15 @@
 **English** · [Tiếng Việt](README.vi.md)
 
 <!-- aks:hero:start -->
-<p align="center"><img src="assets/hero.svg" alt="Awesome Kill SaaS: 10 minutes. Kill one SaaS. If you want. Start with 90% done. Aim for up to 90% fewer AI tokens. Kill the subscription. Own your business." width="820"></p>
+<p align="center"><img src="assets/hero.svg" alt="Awesome Kill SaaS: KILL SAAS NOW. 10 minutes. 90% done. If you want. Aim for up to 90% fewer AI tokens. Kill the subscription. Own your business." width="820"></p>
 
-**10 minutes. Kill one SaaS. If you want.**
+**KILL SAAS NOW.**<br>
+**10 minutes. 90% done.**<br>
+**If you want.**
 
-**Start with 90% done. Aim for up to 90% fewer AI tokens.**
+**Aim for up to 90% fewer AI tokens.**
 
-> Both 90% figures are targets: 90% is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow.
+> 90% done is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow.
 
 **Kill the subscription. Own your business.**
 
@@ -326,7 +328,7 @@ _The more we build, the less we need to build again._
 
 ## License
 
-Proposed, pending owner and legal confirmation ([docs/SECURITY-AND-LICENSES.md](docs/SECURITY-AND-LICENSES.md)): scripts under [MIT](LICENSE), original catalog data under [CC0-1.0](LICENSE-DATA). Every linked project keeps its own license.
+Scripts under [MIT](LICENSE), original catalog data under [CC0-1.0](LICENSE-DATA) ([details](docs/SECURITY-AND-LICENSES.md)). Every linked project keeps its own license.
 
 <!-- opensilk:footer:start -->
 ---

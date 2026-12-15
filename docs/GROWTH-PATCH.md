@@ -9,7 +9,7 @@ Status: **proposal, nothing published.** No repository was created, no remote me
 | 1 | Registry: `awesome-kill-saas`, role `hub` (precedent: awesome-ke-toan), `description: null` plus `proposedDescription`, metadata unmanaged until the repo exists | [growth-patches/0001](proposals/growth-patches/0001-feat-registry-register-awesome-kill-saas-role-hub-me.patch) | Local commit `2121c69` |
 | 2 | Keywords: cluster `kill-saas`, primary phrase "open source SaaS alternatives" | [growth-patches/0002](proposals/growth-patches/0002-feat-keywords-kill-saas-cluster-primary-phrase-open-.patch) | Local commit `01470ef` |
 | 3 | Skills: `kill-one-saas`, home `awesome-kill-saas`, need `solution-choice` | [growth-patches/0003](proposals/growth-patches/0003-feat-skills-kill-one-saas-home-awesome-kill-saas-nee.patch) | Local commit `7d18cdd` |
-| 4 | Canonical messaging (campaign hero, qualifier) | [proposals/messaging-campaign-v0.3.md](proposals/messaging-campaign-v0.3.md), text only | Owner decision: v0.3 hero vs KILL SAAS NOW |
+| 4 | Canonical messaging (campaign hero, qualifier) | [proposals/messaging-campaign-v0.3.md](proposals/messaging-campaign-v0.3.md), text only | Decided 2026-12-15: KILL SAAS NOW; VI "Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn."; "up to 90% fewer AI tokens" kept |
 | 5 | Domain SEO/GEO pages and funnel | §3 below, text only | Proposal |
 | 6 | Distribution (repo creation, sync, post) | §5 below | After approval only |
 

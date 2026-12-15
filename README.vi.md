@@ -3,13 +3,13 @@
 [English](README.md) · **Tiếng Việt**
 
 <!-- aks:hero:start -->
-<p align="center"><img src="assets/hero.vi.svg" alt="Awesome Kill SaaS: 10 phút. Bỏ một SaaS. Nếu bạn muốn. Bắt đầu với 90% đã làm sẵn. Hướng tới giảm tới 90% token AI. Bỏ tiền thuê bao. Làm chủ việc kinh doanh." width="820"></p>
+<p align="center"><img src="assets/hero.vi.svg" alt="Awesome Kill SaaS: Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn. Hướng tới giảm tới 90% token AI. Bỏ tiền thuê bao. Làm chủ việc kinh doanh." width="820"></p>
 
-**10 phút. Bỏ một SaaS. Nếu bạn muốn.**
+**Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn.**
 
-**Bắt đầu với 90% đã làm sẵn. Hướng tới giảm tới 90% token AI.**
+**Hướng tới giảm tới 90% token AI.**
 
-> Cả hai con số 90% đều là mục tiêu: 90% là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi.
+> 90% đã xong là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi.
 
 **Bỏ tiền thuê bao. Làm chủ việc kinh doanh.**
 
@@ -326,7 +326,7 @@ _Càng xây nhiều, càng ít phải xây lại._
 
 ## License
 
-Đề xuất, chờ chủ sở hữu và pháp lý xác nhận ([docs/SECURITY-AND-LICENSES.md](docs/SECURITY-AND-LICENSES.md)): script theo [MIT](LICENSE), dữ liệu danh mục gốc theo [CC0-1.0](LICENSE-DATA). Mỗi dự án được liên kết giữ license riêng.
+Script theo [MIT](LICENSE), dữ liệu danh mục gốc theo [CC0-1.0](LICENSE-DATA) ([chi tiết](docs/SECURITY-AND-LICENSES.md)). Mỗi dự án được liên kết giữ license riêng.
 
 <!-- opensilk:footer:start -->
 ---
