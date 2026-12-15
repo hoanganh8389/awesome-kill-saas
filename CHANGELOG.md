@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.2.0 — unreleased (local release candidate, spec v0.3, 2026-12-15)
+## 0.2.0 — published 2026-12-15 (spec v0.3)
+
+- Hero (owner decision): KILL SAAS NOW. The banner and the ownership list come from the opensilk-growth `campaign` block; the target note, where to start, and Three Less come from `catalog/campaign.json`. The repo's own hero SVGs were removed.
+- Licenses adopted: MIT for scripts, CC0-1.0 for data (verbatim legal code).
 
 - Domain-first catalog: Customers (CRM), Sales (POS) and Numbers (accounting) first, 5 entries each; 30 entries and 19 recipes in total. file-sharing, web-analytics and time-tracking were dropped.
 - Campaign copy lives in one file, `catalog/campaign.json`: the hero, figures with claim states, the four ownership promises and the Three Less table. The README hero is generated from it, with an SVG card in EN and VI.

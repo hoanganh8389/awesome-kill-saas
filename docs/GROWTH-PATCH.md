@@ -2,6 +2,8 @@
 
 Status (2026-12-15, owner approved): the repository is public with description and topics synced; growth PR [#63](https://github.com/hoanganh8389/opensilk-growth/pull/63) is open (patches 1–3 plus a registry update), not merged. GitHub Actions do not start on this account (billing lock), so CI here has not run on GitHub; the same checks pass locally. No paid AI was used.
 
+Update, same day: growth main `c4eea7a` has the owner's VI line. PR #63 adds `campaign.published = true` (commit `abd6262`; the branch was merged with main, not force-pushed). The README now takes the `opensilk:campaign` block at the top and the new footer. The growth audit scores this repo 97/100 with 0 errors; the one warning left is `skill-brand`, kept on purpose. The numbers in §1 below are from before this update.
+
 ## 1. Separate patches
 
 | # | Patch | Where | Status |

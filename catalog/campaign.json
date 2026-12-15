@@ -2,30 +2,24 @@
   "schema": "aks_campaign@1",
   "source": {
     "spec": "AWESOME-KILL-SAAS-BUILD-SPEC v0.3, hero changed by the owner on 2026-12-15 to KILL SAAS NOW",
-    "note": "Single place for campaign copy: the README hero, the ownership promises and the Three Less table are generated from this file. A later owner decision (for example the v0.4 KILL SAAS NOW canon) changes this file only."
+    "note": "Campaign copy for this repository. The banner, headline, promise and ownership list are rendered by the opensilk:campaign block from opensilk-growth brand/messaging.json (canon); this file keeps the economic line, its target note, the ownership-to-app mapping and Three Less, and must stay word-for-word with the canon where they overlap."
   },
   "hero": {
     "en": {
-      "image": "assets/hero.svg",
-      "alt": "Awesome Kill SaaS: KILL SAAS NOW. 10 minutes. 90% done. If you want. Aim for up to 90% fewer AI tokens. Kill the subscription. Own your business.",
       "headline": [
         "KILL SAAS NOW.",
         "10 minutes. 90% done.",
         "If you want."
       ],
       "economic": "Aim for up to 90% fewer AI tokens.",
-      "qualifier": "90% done is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow.",
-      "promise": "Kill the subscription. Own your business."
+      "qualifier": "90% done is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow."
     },
     "vi": {
-      "image": "assets/hero.vi.svg",
-      "alt": "Awesome Kill SaaS: Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn. Hướng tới giảm tới 90% token AI. Bỏ tiền thuê bao. Làm chủ việc kinh doanh.",
       "headline": [
         "Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn."
       ],
-      "economic": "Hướng tới giảm tới 90% token AI.",
-      "qualifier": "90% đã xong là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi.",
-      "promise": "Bỏ tiền thuê bao. Làm chủ việc kinh doanh."
+      "economic": "Hướng tới giảm đến 90% token AI.",
+      "qualifier": "90% đã xong là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi."
     }
   },
   "figures": [
@@ -54,7 +48,7 @@
   "ownership": {
     "title": {
       "en": "Kill one SaaS. Own your business.",
-      "vi": "Bỏ một SaaS. Làm chủ việc kinh doanh."
+      "vi": "Bỏ một SaaS. Làm chủ doanh nghiệp của bạn."
     },
     "items": [
       {
@@ -64,7 +58,7 @@
           "open-cake"
         ],
         "en": "Own your customers",
-        "vi": "Làm chủ khách hàng"
+        "vi": "Sở hữu khách hàng"
       },
       {
         "id": "sales",
@@ -74,7 +68,7 @@
           "open-pos"
         ],
         "en": "Own your sales",
-        "vi": "Làm chủ bán hàng"
+        "vi": "Sở hữu bán hàng"
       },
       {
         "id": "numbers",
@@ -83,7 +77,7 @@
           "open-ketoan"
         ],
         "en": "Own your numbers",
-        "vi": "Làm chủ số liệu"
+        "vi": "Sở hữu số liệu"
       },
       {
         "id": "technology",
@@ -92,7 +86,7 @@
           "open-silk"
         ],
         "en": "Own your technology",
-        "vi": "Làm chủ công nghệ"
+        "vi": "Sở hữu công nghệ"
       }
     ]
   },

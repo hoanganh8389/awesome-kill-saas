@@ -13,6 +13,8 @@ Research for the domain-first catalog (spec v0.3, Stage 0A). All pages were acce
 | 5 | EU enterprise ERP / CRM use, 2025 | Eurostat, 20 May 2026: ERP use ranges from 41% (small enterprises) to 89% (large); CRM from 25% to 65%. | [Eurostat](https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20260520-1) | Verified (official statistics) |
 | 6 | Vietnam POS software market | IMARC: USD 68.49 million in 2025, a forecast of USD 131.82 million by 2034, CAGR 7.55%. The methodology is not public. | [IMARC](https://www.imarcgroup.com/vietnam-pos-software-market) | IMARC's own claim; not independently checked |
 
+**Not the same 90%:** VECOM's 90–91% are survey results about how many enterprises use accounting software. They have nothing to do with the campaign's "90% done" (a design target for reusable groundwork) or "up to 90% fewer AI tokens" (a benchmark target). Neither campaign figure is a measured result.
+
 **What these sources do not show:**
 - They do **not** show that CRM, POS/Sales and accounting together form a majority of all SaaS. Gartner's 51.4% + 20.2% describes one Gartner market (enterprise application SaaS), not all SaaS, and Gartner does not isolate POS.
 - **Adoption is not market share.** VECOM's 90–91% counts any accounting software: desktop or cloud, paid or free. Its respondents are enterprises answering an e-commerce survey; household businesses are not covered.

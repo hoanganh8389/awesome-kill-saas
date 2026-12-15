@@ -135,22 +135,16 @@ export function build(root) {
 
 function heroSection(k, appById, cats, lang) {
   const h = k.hero[lang];
-  const link = (id) => { const a = appById.get(id); return `[${a.name}](${a.url})`; };
   const head = lang === 'en' ? ['Lever', 'What is reused', 'What the agent no longer redoes'] : ['Đòn bẩy', 'Dùng lại gì', 'Agent không phải làm lại'];
+  // The banner, headline, promise and ownership list come from the opensilk:campaign block above (growth canon).
+  // This section adds what the canon block leaves out: the economic line with its target note, where to start, and Three Less.
+  const start = lang === 'en' ? 'Where to start' : 'Bắt đầu từ đâu';
   return [
-    `<p align="center"><img src="${h.image}" alt="${esc(h.alt)}" width="820"></p>`,
-    '',
-    ...h.headline.map((l) => `**${l}**<br>`).join('\n').replace(/<br>$/, '').split('\n'),
-    '',
     `**${h.economic}**`,
     '',
     `> ${h.qualifier}`,
     '',
-    `**${h.promise}**`,
-    '',
-    `### ${k.ownership.title[lang]}`,
-    '',
-    ...k.ownership.items.map((it) => `- **${it[lang]}** — ${it.apps.map(link).join(' & ')}${it.domain ? ` · [${lang === 'en' ? 'workflows' : 'quy trình'}](#${anchorFor(cats.find((c) => c.id === it.domain).title[lang])})` : ''} · ${it.apps.map((id) => `[${lang === 'en' ? 'profile' : 'hồ sơ'}](docs/apps/${id}.md)`).join(' · ')}`),
+    `**${start}:** ` + k.ownership.items.map((it) => `${it[lang]} (${it.domain ? `[${lang === 'en' ? 'workflows' : 'quy trình'}](#${anchorFor(cats.find((c) => c.id === it.domain).title[lang])}) · ` : ''}${it.apps.map((id) => `[${appById.get(id).name}](docs/apps/${id}.md)`).join(' · ')})`).join(' · '),
     '',
     `| ${head.join(' | ')} |`, '| --- | --- | --- |',
     ...k.three_less.map((x) => `| **${x[lang].name}** | ${esc(x[lang].reuse)} | ${esc(x[lang].avoided)} |`),
@@ -162,7 +156,7 @@ function anchorFor(title) { return title.toLowerCase().replace(/[^\p{L}\p{N} -]/
 const CAP = { en: { ready: 'ready', partial: 'partial', planned: 'planned', mock: 'mock only', 'not-run': 'not run', blocked: 'blocked' }, vi: { ready: 'sẵn sàng', partial: 'một phần', planned: 'dự kiến', mock: 'chỉ giả lập', 'not-run': 'chưa chạy', blocked: 'bị chặn' } };
 function appsSection(apps, cases, lang) {
   const head = lang === 'en' ? ['App', 'Promise', 'Release', 'Ready / partial / planned', 'Checked here', 'License'] : ['Ứng dụng', 'Lời hứa', 'Bản', 'Sẵn sàng / một phần / dự kiến', 'Đã kiểm ở đây', 'License'];
-  const P = { en: { customers: 'Own your customers', sales: 'Own your sales', numbers: 'Own your numbers', technology: 'Own your technology' }, vi: { customers: 'Làm chủ khách hàng', sales: 'Làm chủ bán hàng', numbers: 'Làm chủ số liệu', technology: 'Làm chủ công nghệ' } };
+  const P = { en: { customers: 'Own your customers', sales: 'Own your sales', numbers: 'Own your numbers', technology: 'Own your technology' }, vi: { customers: 'Sở hữu khách hàng', sales: 'Sở hữu bán hàng', numbers: 'Sở hữu số liệu', technology: 'Sở hữu công nghệ' } };
   const V = { en: { passed: '✅ passed', failed: '✖ failed', partial: '◐ partial (see cases)', 'not-run': 'not run', blocked: '⛔ blocked' }, vi: { passed: '✅ đạt', failed: '✖ không đạt', partial: '◐ một phần (xem ca)', 'not-run': 'chưa chạy', blocked: '⛔ bị chặn' } };
   const rows = apps.map((a) => {
     const n = (s) => a.capabilities.filter((c) => c.status === s).length;

@@ -2,23 +2,27 @@
 
 [English](README.md) · **Tiếng Việt**
 
-<!-- aks:hero:start -->
-<p align="center"><img src="assets/hero.vi.svg" alt="Awesome Kill SaaS: Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn. Hướng tới giảm tới 90% token AI. Bỏ tiền thuê bao. Làm chủ việc kinh doanh." width="820"></p>
+<!-- opensilk:campaign:start -->
+<p align="center"><a href="https://github.com/hoanganh8389/awesome-kill-saas"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn." width="720"></a></p>
 
 **Bỏ SaaS chỉ trong 10 phút, 90% đã xong, nếu bạn muốn.**
 
-**Hướng tới giảm tới 90% token AI.**
+**Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.**
+
+- **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
+- **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
+- **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
+- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+
+<sub>Bỏ nghĩa là tự chọn dừng thuê bao, sau khi đã chuyển dữ liệu, sao lưu và nghiệm thu. Thấy SaaS vẫn hợp thì cứ giữ.</sub>
+<!-- opensilk:campaign:end -->
+
+<!-- aks:hero:start -->
+**Hướng tới giảm đến 90% token AI.**
 
 > 90% đã xong là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi.
 
-**Bỏ tiền thuê bao. Làm chủ việc kinh doanh.**
-
-### Bỏ một SaaS. Làm chủ việc kinh doanh.
-
-- **Làm chủ khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake) · [quy trình](#khách-hàng--crm-và-chăm-sóc-khách) · [hồ sơ](docs/apps/open-cake.md)
-- **Làm chủ bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos) · [quy trình](#bán-hàng--pos-báo-giá-danh-mục-và-giá) · [hồ sơ](docs/apps/open-kiot.md) · [hồ sơ](docs/apps/open-pos.md)
-- **Làm chủ số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) · [quy trình](#số-liệu--kế-toán-hoá-đơn-và-đối-chiếu) · [hồ sơ](docs/apps/open-ketoan.md)
-- **Làm chủ công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk) · [hồ sơ](docs/apps/open-silk.md)
+**Bắt đầu từ đâu:** Sở hữu khách hàng ([quy trình](#khách-hàng--crm-và-chăm-sóc-khách) · [Open Cake](docs/apps/open-cake.md)) · Sở hữu bán hàng ([quy trình](#bán-hàng--pos-báo-giá-danh-mục-và-giá) · [Open-Kiot](docs/apps/open-kiot.md) · [Open POS](docs/apps/open-pos.md)) · Sở hữu số liệu ([quy trình](#số-liệu--kế-toán-hoá-đơn-và-đối-chiếu) · [Open-Kế toán](docs/apps/open-ketoan.md)) · Sở hữu công nghệ ([OpenSilk](docs/apps/open-silk.md))
 
 | Đòn bẩy | Dùng lại gì | Agent không phải làm lại |
 | --- | --- | --- |
@@ -160,11 +164,11 @@ Bốn lời hứa làm chủ dẫn tới các ứng dụng này. Mỗi hồ sơ 
 <!-- aks:apps:start -->
 | Ứng dụng | Lời hứa | Bản | Sẵn sàng / một phần / dự kiến | Đã kiểm ở đây | License |
 | --- | --- | --- | --- | --- | --- |
-| [Open Cake](docs/apps/open-cake.md) | Làm chủ khách hàng | 0.1.0 | 7 / 0 / 0 (+1 chỉ giả lập) | ✅ đạt | GPL-2.0-or-later |
-| [Open-Kế toán](docs/apps/open-ketoan.md) | Làm chủ số liệu | 0.6.1 | 6 / 3 / 0 | ◐ một phần (xem ca) | GPL-2.0-or-later |
-| [Open-Kiot](docs/apps/open-kiot.md) | Làm chủ bán hàng | 0.0.0 | 6 / 0 / 3 | ✅ đạt | GPL-2.0-or-later |
-| [Open POS](docs/apps/open-pos.md) | Làm chủ bán hàng | Beta 1.0.5 | 2 / 3 / 0 (+1 chỉ giả lập) | ⛔ bị chặn | chưa khai |
-| [OpenSilk](docs/apps/open-silk.md) | Làm chủ công nghệ | 0.9.0 | 2 / 1 / 0 | chưa chạy | GPL-2.0-or-later |
+| [Open Cake](docs/apps/open-cake.md) | Sở hữu khách hàng | 0.1.0 | 7 / 0 / 0 (+1 chỉ giả lập) | ✅ đạt | GPL-2.0-or-later |
+| [Open-Kế toán](docs/apps/open-ketoan.md) | Sở hữu số liệu | 0.6.1 | 6 / 3 / 0 | ◐ một phần (xem ca) | GPL-2.0-or-later |
+| [Open-Kiot](docs/apps/open-kiot.md) | Sở hữu bán hàng | 0.0.0 | 6 / 0 / 3 | ✅ đạt | GPL-2.0-or-later |
+| [Open POS](docs/apps/open-pos.md) | Sở hữu bán hàng | Beta 1.0.5 | 2 / 3 / 0 (+1 chỉ giả lập) | ⛔ bị chặn | chưa khai |
+| [OpenSilk](docs/apps/open-silk.md) | Sở hữu công nghệ | 0.9.0 | 2 / 1 / 0 | chưa chạy | GPL-2.0-or-later |
 
 <sub>Số năng lực lấy từ việc đọc mã và test ở commit đã ghim; "sẵn sàng" là có mã và test, không phải đã nghiệm thu dùng thật. "Đã kiểm ở đây" dẫn tới các lượt chạy test của upstream trên dữ liệu giả.</sub>
 <!-- aks:apps:end -->
@@ -331,21 +335,24 @@ Script theo [MIT](LICENSE), dữ liệu danh mục gốc theo [CC0-1.0](LICENSE-
 <!-- opensilk:footer:start -->
 ---
 
-## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
+## [Bỏ SaaS chỉ trong 10 phút](https://github.com/hoanganh8389/awesome-kill-saas)
 
-**Bắt đầu với 90% đã hoàn tất** (mục tiêu).
+**90% đã xong, nếu bạn muốn.**
 
-Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút (mục tiêu).
+Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.
 
-Không cần xây dựng mọi thứ từ đầu. Chỉ cần tập trung vào nghiệp vụ đặc thù của bạn.
+- **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
+- **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
+- **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
+- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
 
-Phát triển nhanh. Tin cậy. Kết nối xuyên suốt.
+Bắt đầu với 90% đã làm sẵn. Hướng tới giảm đến 90% token AI.
+
+Công cụ của chiến dịch: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
 ⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/awesome-kill-saas/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
-
-<sub>90% là mục tiêu thiết kế cho phần nền móng dùng lại được.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
