@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "sales-pipeline",
+  "category": "crm",
+  "workflow": {
+    "en": "Track deals through a sales pipeline",
+    "vi": "Theo dõi cơ hội bán hàng qua các bước"
+  },
+  "saas_examples": [
+    "HubSpot",
+    "Pipedrive",
+    "Getfly"
+  ],
+  "scope": {
+    "en": "Deals with stages, owner and expected value; move a deal and see the board. Not forecasting or e-mail sync.",
+    "vi": "Cơ hội với bước, người phụ trách và giá trị dự kiến; chuyển bước và xem bảng. Không gồm dự báo hay đồng bộ e-mail."
+  },
+  "inputs": [
+    "subscription",
+    "intent"
+  ],
+  "alternatives": [
+    {
+      "name": "Twenty",
+      "url": "https://github.com/twentyhq/twenty",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: mostly AGPLv3; files marked as commercial are under a commercial license"
+      },
+      "note": "Opportunities with a Kanban pipeline."
+    },
+    {
+      "name": "Krayin CRM",
+      "url": "https://github.com/krayin/laravel-crm",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Laravel CRM with leads and pipelines."
+    },
+    {
+      "name": "Frappe CRM",
+      "url": "https://github.com/frappe/crm",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Leads and deals on the Frappe framework."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "evidence_refs": [],
+  "known_gaps": [
+    "No OpenSilk pipeline module yet; Open Cake covers customers and touches, not deals."
+  ],
+  "source_reviewed_on": "2026-12-15"
+}

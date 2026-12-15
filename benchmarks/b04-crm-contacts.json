@@ -1,0 +1,56 @@
+{
+  "schema": "aks_bench_config@1",
+  "note": "A run config for opensilk-benchmarks. This repository runs no benchmark engine and stores no receipts; results stay in opensilk-benchmarks/results/ and are only projected into catalog/scoreboard.json.",
+  "upstream": {
+    "repo": "hoanganh8389/opensilk-benchmarks",
+    "commit": "bc520bc843b837862883afd2a26c7d12c441f24c",
+    "task_dir": "tasks/crm-contacts/",
+    "acceptance": "tasks/crm-contacts/acceptance.mjs (10 checks, black-box HTTP)",
+    "limit_minutes": 90
+  },
+  "comparison": {
+    "baseline": {
+      "arm": "baseline",
+      "abcde": "A — no OpenSilk"
+    },
+    "reuse": {
+      "arm": "opensilk",
+      "abcde": "runner arm \"opensilk\": kit opensilk-crm-kit cloned next to the app plus its skill. Not one of the ABCDE arms B–E exactly; tools/run.mjs supports baseline, opensilk-core (B), opensilk and discovery, and not C–E yet."
+    },
+    "held_constant": [
+      "task, PROMPT.md and acceptance.mjs unchanged",
+      "same model and effort",
+      "same tools and permissions",
+      "same profile and cache state (cold)",
+      "same time limit"
+    ]
+  },
+  "runs_per_arm": 5,
+  "publication_rule": "A reduction is stated only with >= 5 accepted runs on both arms (upstream METHODOLOGY: preliminary below 10). Cost per accepted run includes failed and timed-out runs.",
+  "tokens": "tools/tokens.mjs: input, output, cache-write and cache-read per API response, subagents included, each response counted once. Reuse-arm totals include skill loading, retrieval, retries and verification. Missing data is unknown, never zero.",
+  "formula": "token_reduction_pct = 100 × (1 − reuse_tokens / baseline_tokens), on medians of accepted runs, computed per token class and in total",
+  "requirements": [
+    "claude CLI and ANTHROPIC_API_KEY (paid usage)",
+    "a throwaway VM or the upstream container/Dockerfile: the agent runs with bypassPermissions",
+    "the app must start with npm start on PORT",
+    "owner-approved model, effort and --max-usd cap"
+  ],
+  "dry_run": [
+    "npm run bench -- --task crm-contacts --arm baseline --run 1 --profile linux-ref --max-usd <cap> --dry-run",
+    "npm run bench -- --task crm-contacts --arm opensilk --run 1 --profile linux-ref --max-usd <cap> --dry-run"
+  ],
+  "commands": [
+    "npm run bench -- --task crm-contacts --arm baseline --run 1 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm opensilk --run 1 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm baseline --run 2 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm opensilk --run 2 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm baseline --run 3 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm opensilk --run 3 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm baseline --run 4 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm opensilk --run 4 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm baseline --run 5 --profile linux-ref --max-usd <cap>",
+    "npm run bench -- --task crm-contacts --arm opensilk --run 5 --profile linux-ref --max-usd <cap>"
+  ],
+  "status": "not-run",
+  "blocker": "Not run: a real run calls a paid model through the claude CLI with ANTHROPIC_API_KEY, which needs the owner's approval and a budget. Dry-run plans were printed on 2026-12-15."
+}

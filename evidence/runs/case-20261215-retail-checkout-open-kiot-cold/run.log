@@ -1,0 +1,7 @@
+[0.7s] timer start; node v24.15.0; pnpm 11.17.0
+[2.6s] cloned hoanganh8389/open-kiot at 5d788aac142aab12cd9107090efc466a8038d7cf
+[13.3s] pnpm install exit 0
+[18.1s] postgres ready on 127.0.0.1:55642 db kiot_test
+[37.6s] tests exit 0:  Test Files 5 passed (5)  Tests 53 passed (53) 
+[38.5s] postgres container removed
+{"setup_seconds": 18.2, "total_seconds": 38.6, "install_exit": 0, "tests_exit": 0}

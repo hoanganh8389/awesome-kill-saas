@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "id": "open-ketoan",
+  "name": "Open-Kế toán",
+  "url": "https://github.com/hoanganh8389/open-ketoan",
+  "promise": "numbers",
+  "domains": [
+    "accounting",
+    "pos-sales"
+  ],
+  "license": {
+    "spdx": "GPL-2.0-or-later",
+    "class": "osi",
+    "source": "GitHub API license + LICENSE file, read 2026-12-15"
+  },
+  "scope": {
+    "en": "Vietnamese double-entry accounting on OpenSilk: one ledger intake, vouchers, receivables and payables, lots, monthly weighted-average costing, period close, statutory reports, a POS module.",
+    "vi": "Kế toán kép Việt Nam trên OpenSilk: một cửa nạp sổ, chứng từ, công nợ phải thu / phải trả, lô hàng, giá vốn bình quân tháng, khoá kỳ, báo cáo, phân hệ POS."
+  },
+  "adoption": {
+    "use": "Install (bash scripts/cai-nhanh.sh, :8088) or docker compose.",
+    "configure": "Chart of accounts, periods, modules (ENABLED_MODULES).",
+    "extend": "Modules and bizcity_ledger_intake@1 from other apps.",
+    "build": "Only what the modules do not cover; production use needs an accountant's acceptance."
+  },
+  "release": {
+    "version": "0.6.1",
+    "commit": "39a864178d58099ad47e6f3e53206b197dc0c7f8",
+    "opensilk": "0.9.0",
+    "note": "Version from CHANGELOG (2026-12-14)."
+  },
+  "quickstart": [
+    {
+      "text": "Install and start Postgres.",
+      "command": "npm install && docker compose up -d db"
+    },
+    {
+      "text": "Seed and run API (:4100) and web (:4180).",
+      "command": "npm run db:seed && npm run dev"
+    },
+    {
+      "text": "Tests (build @ketoan/contracts and @bizcity/mua-hang-domain first, as CI does).",
+      "command": "npm test"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Ledger intake bizcity_ledger_intake@1",
+      "status": "ready",
+      "source": "docs/contracts/BIZCITY-LEDGER-INTAKE-v1.md",
+      "tests": "apps/api/test/ledger-flow.test.ts, intake-inbox.test.ts",
+      "verified_by": "case-20261215-ledger-vouchers-open-ketoan-run2"
+    },
+    {
+      "name": "Receipt / payment vouchers",
+      "status": "ready",
+      "source": "apps/api/src",
+      "tests": "apps/api/test/voucher.test.ts, ledger-vouchers.test.ts",
+      "verified_by": "case-20261215-ledger-vouchers-open-ketoan-run2"
+    },
+    {
+      "name": "Lots and expiry (FEFO picking partial)",
+      "status": "partial",
+      "source": "apps/api/src/modules/lots/lots.service.ts",
+      "tests": "apps/api/test/lo-hang.test.ts",
+      "verified_by": "case-20261215-ledger-vouchers-open-ketoan-run2"
+    },
+    {
+      "name": "Receivables and payables",
+      "status": "ready",
+      "source": null,
+      "tests": "debt-items.test.ts, debt-vouchers.test.ts, debt-confirmation.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Bank accounts and reconciliation",
+      "status": "partial",
+      "source": null,
+      "tests": "bank-accounts.test.ts, doi-chieu-tu-dong.test.ts; no statement-matching test found",
+      "verified_by": null
+    },
+    {
+      "name": "Monthly weighted-average costing (FIFO spec only)",
+      "status": "partial",
+      "source": null,
+      "tests": "costing.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Period close and locks",
+      "status": "ready",
+      "source": null,
+      "tests": "period-locks.test.ts, closing-controls.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Reports (B01-DN, sales, debt)",
+      "status": "ready",
+      "source": null,
+      "tests": "financial-reports.test.ts, debt-reports.test.ts, sales-report.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "POS module (sale, returns, promotions)",
+      "status": "ready",
+      "source": "modules/pos",
+      "tests": "nt-bh-003/004/005 tests (may not be in npm test)",
+      "verified_by": null
+    }
+  ],
+  "contracts": [
+    "bizcity_spine@1",
+    "bizcity_sync@1",
+    "bizcity_ledger_intake@1",
+    "bizcity_item_master@1",
+    "bizcity_master_data@1",
+    "bizcity_document@1",
+    "bizcity_event@1",
+    "bizcity_mcp@1"
+  ],
+  "silk_refs": [
+    "accounting.debt-reconciliation",
+    "accounting.posting-traceability",
+    "catalog.combo-identity",
+    "catalog.item-identity",
+    "inventory.fefo-picking",
+    "inventory.fifo-costing",
+    "inventory.fifo-picking",
+    "inventory.short-receipt-return",
+    "inventory.stock-transfer",
+    "inventory.transfer-request",
+    "pricing.fixed-selling-price"
+  ],
+  "integrations": [
+    {
+      "to": "open-pos",
+      "mechanism": "bridge and ledger mirror; modules/pos",
+      "status": "actual"
+    },
+    {
+      "to": "open-kiot",
+      "mechanism": "bizcity_ledger_intake@1 from the Kiot outbox",
+      "status": "planned"
+    },
+    {
+      "to": "open-cake",
+      "mechanism": "stock read and balances for Cake",
+      "status": "mocked"
+    }
+  ],
+  "known_gaps": [
+    "Append-only test fails under the app database role used by its own CI (case run1).",
+    "Tax compliance not certified; production needs an accountant's acceptance.",
+    "FIFO costing and fixed selling price are spec-only Silks."
+  ],
+  "verification": {
+    "status": "partial",
+    "cases": [
+      "case-20261215-ledger-vouchers-open-ketoan-run0",
+      "case-20261215-ledger-vouchers-open-ketoan-run1",
+      "case-20261215-ledger-vouchers-open-ketoan-run2"
+    ]
+  },
+  "reviewed_on": "2026-12-15"
+}

@@ -2,22 +2,43 @@
 
 **English** · [Tiếng Việt](README.vi.md)
 
+<!-- aks:hero:start -->
+<p align="center"><img src="assets/hero.svg" alt="Awesome Kill SaaS: 10 minutes. Kill one SaaS. If you want. Start with 90% done. Aim for up to 90% fewer AI tokens. Kill the subscription. Own your business." width="820"></p>
+
 **10 minutes. Kill one SaaS. If you want.**
+
+**Start with 90% done. Aim for up to 90% fewer AI tokens.**
+
+> Both 90% figures are targets: 90% is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow.
+
+**Kill the subscription. Own your business.**
+
+### Kill one SaaS. Own your business.
+
+- **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake) · [workflows](#customers--crm-and-customer-care) · [profile](docs/apps/open-cake.md)
+- **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos) · [workflows](#sales--pos-quotes-catalog-and-pricing) · [profile](docs/apps/open-kiot.md) · [profile](docs/apps/open-pos.md)
+- **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) · [workflows](#numbers--accounting-invoices-and-reconciliation) · [profile](docs/apps/open-ketoan.md)
+- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk) · [profile](docs/apps/open-silk.md)
+
+| Lever | What is reused | What the agent no longer redoes |
+| --- | --- | --- |
+| **Less Rebuilding** | OpenSilk core: app runner, item and document frameworks, views, authorization, master data, migrations, sync and trust checks, where the pinned release has them | Generating and debugging common infrastructure |
+| **Less Rewriting** | Open Library functions, modules, contracts and skills, plus what Open Cake, Open-Kiot / Open POS and Open-Kế toán already do | Reimplementing functionality and integrations that exist |
+| **Less Rediscovery** | Business Silks, the draft Open Neuralese standard, business rules, prior failures and acceptance evidence | Re-exploring repositories, re-inferring rules, reloading context, repeating the same debugging |
+<!-- aks:hero:end -->
 
 A curated, executable list of open source SaaS alternatives, AI skills and reproducible recipes to help you own the software your business depends on.
 
-**Kill the subscription. Not the software.**
+Start where most small businesses pay every month: **customers, sales and numbers**. Already have an alternative? Run it. Have a screenshot, a spreadsheet, an HTML artifact or a business document? Reuse what exists and build only what is missing.
 
-Already have an alternative? Run it. Have a screenshot, a spreadsheet, an HTML artifact or a business document? Reuse what exists and build only what is missing.
-
-[Browse alternatives](#catalog) · [Take the 10-minute challenge](#the-10-minute-challenge) · [Submit a recipe](CONTRIBUTING.md) · [For AI agents](#for-ai-agents)
+[Browse alternatives](#catalog) · [Core apps](#core-apps) · [Take the 10-minute challenge](#the-10-minute-challenge) · [Token scoreboard](#token-efficiency-scoreboard) · [Submit a recipe](CONTRIBUTING.md) · [For AI agents](#for-ai-agents)
 
 > Ten minutes is a challenge **target** for a scoped first workflow, not a guarantee of production readiness and not a measured result until a recorded run proves it ([ledger](docs/LEDGER.md)). Hosting, maintenance and migration can cost money. Keep a SaaS when it is the right choice.
 
 ## How it works
 
-1. **Name one workflow** you pay for, or bring one artifact you own: an HTML page, screenshots, a workbook, a business document.
-2. **Pick the simplest safe route.** An existing open-source app often wins. If something is missing, reuse an adapter or a foundation, and build only the gap.
+1. **Name one workflow** you pay for, starting with customers (CRM), sales (POS) or numbers (accounting), or bring one artifact you own: an HTML page, screenshots, a workbook, a business document.
+2. **Pick the simplest safe route**, in this order: **USE** an existing app → **CONFIGURE** it → **EXTEND / COMPOSE** with modules and skills → **BUILD** only the gap. HTML, screenshots and spreadsheets are ways in, not the destination.
 3. **Define one acceptance check before you start**, run it, and stop when it passes.
 4. **Record what happened**, if you want to: a sanitized case, failures included.
 
@@ -49,13 +70,42 @@ CI refuses a verified label without a passing case file, and refuses a pinned la
 Licenses come from each repository's LICENSE file, read on the date in each entry. This is not legal advice. "Source-available" means the license is not OSI-approved, so read it before relying on it. Each product name only describes the workflow's scope. We claim no affiliation or equivalence.
 
 <!-- aks:catalog:start -->
-<sub>27 workflows · 14 recipes · 2 recipe(s) demo-verified on synthetic data · 22 candidate entries · 0 confirmed replacements</sub>
+<sub>30 workflows · 19 recipes · 6 recipe(s) demo-verified on synthetic data · 20 candidate entries · 0 confirmed replacements</sub>
 
-### Tasks, projects and files
+### Customers — CRM and customer care
 
 | Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
 | --- | --- | --- | --- | --- |
-| **Share and sync team files**<br><sub>Self-hosted file sync and links; backups and storage are yours to run.</sub> | Dropbox, Box | [Nextcloud Server](https://github.com/nextcloud/server) <sub>AGPL-3.0</sub> | — | 🔎 candidate |
+| **Keep one customer list for the team**<br><sub>Create and search contacts with a stable identity; export. Not pipelines, e-mail sync or full CRM parity.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, core + commercial parts</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[OpenSilk CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[SuiteCRM](https://github.com/SuiteCRM/SuiteCRM) <sub>AGPL-3.0</sub> | [crm-contacts-open-cake](recipes/crm-contacts-open-cake/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md)<br>[crm-contacts-twenty](recipes/crm-contacts-twenty/README.md) | ✅ demo-verified (synthetic) |
+| **One customer history across chat channels**<br><sub>Comments and messages from one person land on one customer with evidence; tags and assignment are recorded; nothing is edited in place.</sub> | Pancake, Zendesk | [Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, core + commercial parts</sub> | — | 🔎 candidate |
+| **Send newsletters to a subscriber list**<br><sub>Lists, campaigns, unsubscribe. Deliverability depends on your mail provider.</sub> | Mailchimp | [listmonk](https://github.com/knadh/listmonk) <sub>AGPL-3.0</sub><br>[Mautic](https://github.com/mautic/mautic) <sub>GPL-3.0-or-later</sub> | — | 🔎 candidate |
+| **Reply to customers across chat channels in one inbox**<br><sub>One inbox, one contact identity per customer. Each channel needs its platform's approval and terms.</sub> | Intercom | [Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, core + commercial parts</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Open CRM](https://github.com/hoanganh8389/open-crm) <sub>no license file</sub> | — | 🔎 candidate |
+| **Track deals through a sales pipeline**<br><sub>Deals with stages, owner and expected value; move a deal and see the board. Not forecasting or e-mail sync.</sub> | HubSpot, Pipedrive, Getfly | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, core + commercial parts</sub><br>[Krayin CRM](https://github.com/krayin/laravel-crm) <sub>MIT</sub><br>[Frappe CRM](https://github.com/frappe/crm) <sub>AGPL-3.0</sub> | — | 🔎 candidate |
+
+### Sales — POS, quotes, catalog and pricing
+
+| Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
+| --- | --- | --- | --- | --- |
+| **Keep the item catalog, prices and tax rates**<br><sub>Items with units, a price list and a tax rate per item, used by the sale. Not promotions or multi-branch price rules.</sub> | KiotViet, Sapo, Square | [Open-Kiot](https://github.com/hoanganh8389/open-kiot) <sub>GPL-2.0-or-later</sub><br>[Open Source POS](https://github.com/opensourcepos/opensourcepos) <sub>MIT</sub><br>[Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) <sub>MIT</sub> | — | 🔎 candidate |
+| **Run counter promotions and discounts**<br><sub>Rule-based discounts applied to a cart, with a refusal when a rule does not apply. Not loyalty points.</sub> | KiotViet, Nhanh.vn | [Open-POS](https://github.com/hoanganh8389/open-pos) <sub>no license file</sub><br>[Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[NexoPOS](https://github.com/Blair2004/NexoPOS) <sub>GPL-3.0</sub> | — | 🔎 candidate |
+| **Prepare customer quotations**<br><sub>Lines, quantity, unit price, discount, totals. Not tax invoices or ledger posting.</sub> | PandaDoc | [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) <sub>MIT</sub><br>[Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) <sub>MIT</sub><br>[InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub><br>[Open Source POS](https://github.com/opensourcepos/opensourcepos) <sub>MIT</sub> | [quotation-from-screenshot](recipes/quotation-from-screenshot/README.md)<br>[quotation-from-excel](recipes/quotation-from-excel/README.md) | ✅ demo-verified (synthetic) |
+| **Sell at the counter and move stock**<br><sub>Counter sale: quote, payment settlement and stock decrement in one transaction. Ledger posting is a separate link, checked separately.</sub> | KiotViet, Sapo | [Open-Kiot](https://github.com/hoanganh8389/open-kiot) <sub>GPL-2.0-or-later</sub><br>[Open-POS](https://github.com/hoanganh8389/open-pos) <sub>no license file</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub><br>[Open Source POS](https://github.com/opensourcepos/opensourcepos) <sub>MIT</sub><br>[NexoPOS](https://github.com/Blair2004/NexoPOS) <sub>GPL-3.0</sub> | [retail-checkout-open-kiot](recipes/retail-checkout-open-kiot/README.md) | ✅ demo-verified (synthetic) |
+| **Track stock by lot and expiry date**<br><sub>Receive by lot, issue earliest expiry first, never issue expired, report near expiry.</sub> | Zoho Inventory | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[InvenTree](https://github.com/inventree/InvenTree) <sub>MIT</sub> | [stock-lot-expiry-fefo](recipes/stock-lot-expiry-fefo/README.md) | 🔎 candidate |
+
+### Numbers — accounting, invoices and reconciliation
+
+| Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
+| --- | --- | --- | --- | --- |
+| **Reconcile the bank statement with the books**<br><sub>Match statement lines to book lines, list differences, never auto-match ambiguous pairs, leave inputs unchanged. Not posting adjustments.</sub> | MISA, Xero, QuickBooks | [Awesome Kế toán](https://github.com/hoanganh8389/awesome-ke-toan) <sub>MIT</sub><br>[GnuCash](https://github.com/Gnucash/gnucash) <sub>GPL-2.0-or-later</sub> | [bank-reconciliation-skill](recipes/bank-reconciliation-skill/README.md) | ✅ demo-verified (synthetic) |
+| **Send invoices and track payments**<br><sub>Invoices, estimates, payment status. Not e-invoice compliance in any country.</sub> | FreshBooks | [InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub><br>[Invoice Ninja](https://github.com/invoiceninja/invoiceninja) <sub>source-available, not OSI</sub><br>[Akaunting](https://github.com/akaunting/akaunting) <sub>source-available, not OSI</sub> | — | 🔎 candidate |
+| **Age receivables and chase overdue customers**<br><sub>Aging buckets per customer from invoices and receipts; a list of overdue customers. Not dunning e-mails.</sub> | MISA, QuickBooks, Xero | [Awesome Kế toán](https://github.com/hoanganh8389/awesome-ke-toan) <sub>MIT</sub><br>[Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub> | [receivables-aging-skill](recipes/receivables-aging-skill/README.md) | 📄 documented |
+| **Run sales, purchasing, stock and accounts in one system**<br><sub>Core ERP modules; migration and localization are projects, not a ten-minute task.</sub> | NetSuite, SAP Business One | [ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub> | — | 🔎 candidate |
+| **Vietnamese double-entry bookkeeping**<br><sub>Vouchers to an append-only ledger through one intake; lots. Production use needs an accountant's acceptance.</sub> | MISA | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub><br>[GnuCash](https://github.com/Gnucash/gnucash) <sub>GPL-2.0-or-later</sub> | [ledger-vouchers-open-ketoan](recipes/ledger-vouchers-open-ketoan/README.md) | ✅ demo-verified (synthetic) |
+
+### Tasks and projects
+
+| Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
+| --- | --- | --- | --- | --- |
 | **Keep a KPI scorecard the team fills in**<br><sub>One page that calculates scores from inputs and remembers them. Not HR evaluation or payroll.</sub> | Airtable | [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) <sub>MIT</sub><br>[Grist](https://github.com/gristlabs/grist-core) <sub>Apache-2.0</sub> | [kpi-scorecard-html](recipes/kpi-scorecard-html/README.md) | 📄 documented |
 | **Plan projects with milestones and boards**<br><sub>Projects, issues, boards; no migration of history or automations.</sub> | Jira, Monday.com | [Plane](https://github.com/makeplane/plane) <sub>AGPL-3.0</sub><br>[OpenProject](https://github.com/opf/openproject) <sub>GPL-3.0</sub> | — | 🔎 candidate |
 | **Track a small team's tasks**<br><sub>Add, edit and close tasks; data survives a restart. Not permissions, notifications or integrations.</sub> | Trello, Asana | [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) <sub>MIT</sub><br>[Kanboard](https://github.com/kanboard/kanboard) <sub>MIT</sub><br>[Vikunja](https://github.com/go-vikunja/vikunja) <sub>AGPL-3.0</sub> | [task-tracker-html](recipes/task-tracker-html/README.md)<br>[task-board-vikunja](recipes/task-board-vikunja/README.md) | ✅ demo-verified (synthetic) |
@@ -69,42 +119,23 @@ Licenses come from each repository's LICENSE file, read on the date in each entr
 | **Write and search team documentation**<br><sub>Pages, search, permissions per space. Not databases or Notion import fidelity.</sub> | Notion, Confluence | [Docmost](https://github.com/docmost/docmost) <sub>AGPL-3.0</sub><br>[BookStack](https://github.com/BookStackApp/BookStack) <sub>MIT</sub><br>[Outline](https://github.com/outline/outline) <sub>source-available, not OSI</sub> | [team-docs-docmost](recipes/team-docs-docmost/README.md) | 🔎 candidate |
 | **Collect answers with web forms**<br><sub>Publish a form, collect a response, export it. Payments and logic jumps not checked.</sub> | Typeform, Jotform | [Formbricks](https://github.com/formbricks/formbricks) <sub>AGPL-3.0, core + commercial parts</sub><br>[HeyForm](https://github.com/heyform/heyform) <sub>AGPL-3.0</sub> | [forms-formbricks](recipes/forms-formbricks/README.md) | 🔎 candidate |
 
-### Sales, quotes and CRM
-
-| Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
-| --- | --- | --- | --- | --- |
-| **Keep one customer list for the team**<br><sub>Create and search contacts with a stable identity; export. Not pipelines, e-mail sync or full CRM parity.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, core + commercial parts</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[OpenSilk CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub> | [crm-contacts-twenty](recipes/crm-contacts-twenty/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md) | 🔎 candidate |
-| **Prepare customer quotations**<br><sub>Lines, quantity, unit price, discount, totals. Not tax invoices or ledger posting.</sub> | PandaDoc | [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) <sub>MIT</sub><br>[Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) <sub>MIT</sub><br>[InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub> | [quotation-from-screenshot](recipes/quotation-from-screenshot/README.md)<br>[quotation-from-excel](recipes/quotation-from-excel/README.md) | ✅ demo-verified (synthetic) |
-
-### Invoices, accounting and ERP
-
-| Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
-| --- | --- | --- | --- | --- |
-| **Send invoices and track payments**<br><sub>Invoices, estimates, payment status. Not e-invoice compliance in any country.</sub> | FreshBooks | [InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub><br>[Invoice Ninja](https://github.com/invoiceninja/invoiceninja) <sub>source-available, not OSI</sub><br>[Akaunting](https://github.com/akaunting/akaunting) <sub>source-available, not OSI</sub> | — | 🔎 candidate |
-| **Run sales, purchasing, stock and accounts in one system**<br><sub>Core ERP modules; migration and localization are projects, not a ten-minute task.</sub> | NetSuite, SAP Business One | [ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub> | — | 🔎 candidate |
-| **Vietnamese double-entry bookkeeping**<br><sub>Vouchers to ledger through one intake, reconciliation. Production use needs an accountant's acceptance.</sub> | MISA | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub> | — | 🔎 candidate |
-
-### Inventory, retail and maintenance
+### Operations and maintenance
 
 | Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
 | --- | --- | --- | --- | --- |
 | **Schedule equipment maintenance and work orders**<br><sub>Create a work order, move it through its states, keep history.</sub> | UpKeep, Fiix | [Clone Everything](https://github.com/hoanganh8389/clone-everything) <sub>MIT</sub><br>[Atlas CMMS](https://github.com/Grashjs/cmms) <sub>AGPL-3.0</sub> | [equipment-maintenance-from-document](recipes/equipment-maintenance-from-document/README.md) | 📄 documented |
-| **Sell at the counter and move stock**<br><sub>Sale, payment, stock movement and ledger posting, each checked. Not claimed until all are exercised.</sub> | KiotViet, Sapo | [Open-Kiot](https://github.com/hoanganh8389/open-kiot) <sub>GPL-2.0-or-later</sub><br>[Open-POS](https://github.com/hoanganh8389/open-pos) <sub>no license file</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub> | — | 🔎 candidate |
-| **Track stock by lot and expiry date**<br><sub>Receive by lot, issue earliest expiry first, never issue expired, report near expiry.</sub> | Zoho Inventory | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[InvenTree](https://github.com/inventree/InvenTree) <sub>MIT</sub> | [stock-lot-expiry-fefo](recipes/stock-lot-expiry-fefo/README.md) | 🔎 candidate |
 
-### People and time
+### People
 
 | Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
 | --- | --- | --- | --- | --- |
 | **Manage employees and leave requests**<br><sub>Employee records and leave approval. Payroll excluded.</sub> | BambooHR | [Frappe HR](https://github.com/frappe/hrms) <sub>GPL-3.0</sub><br>[OrangeHRM](https://github.com/orangehrm/orangehrm) <sub>GPL-3.0</sub> | — | 🔎 candidate |
-| **Track time per client and project**<br><sub>Timesheets, projects, export for billing.</sub> | Harvest, Toggl Track | [Kimai](https://github.com/kimai/kimai) <sub>AGPL-3.0</sub> | — | 🔎 candidate |
 
-### Customer support and messaging
+### Customer support
 
 | Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
 | --- | --- | --- | --- | --- |
 | **Answer customer tickets from a shared inbox**<br><sub>Tickets from e-mail, assignment, status.</sub> | Zendesk, Freshdesk | [Zammad](https://github.com/zammad/zammad) <sub>AGPL-3.0</sub><br>[FreeScout](https://github.com/freescout-help-desk/freescout) <sub>AGPL-3.0</sub> | — | 🔎 candidate |
-| **Reply to customers across chat channels in one inbox**<br><sub>One inbox, one contact identity per customer. Each channel needs its platform's approval and terms.</sub> | Intercom | [Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, core + commercial parts</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Open CRM](https://github.com/hoanganh8389/open-crm) <sub>no license file</sub> | — | 🔎 candidate |
 
 ### Data, spreadsheets and dashboards
 
@@ -120,14 +151,23 @@ Licenses come from each repository's LICENSE file, read on the date in each entr
 | --- | --- | --- | --- | --- |
 | **Let customers book appointments**<br><sub>Services, providers, booking page, calendar sync where supported.</sub> | Calendly | [Easy!Appointments](https://github.com/alextselegidis/easyappointments) <sub>GPL-3.0</sub> | — | 🔎 candidate |
 | **Connect apps with automated workflows**<br><sub>Trigger, steps, run history on your server. Connector coverage varies.</sub> | Zapier, Make | [Activepieces](https://github.com/activepieces/activepieces) <sub>MIT, core + commercial parts</sub><br>[n8n](https://github.com/n8n-io/n8n) <sub>source-available, not OSI</sub> | — | 🔎 candidate |
-
-### Marketing and analytics
-
-| Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
-| --- | --- | --- | --- | --- |
-| **Send newsletters to a subscriber list**<br><sub>Lists, campaigns, unsubscribe. Deliverability depends on your mail provider.</sub> | Mailchimp | [listmonk](https://github.com/knadh/listmonk) <sub>AGPL-3.0</sub><br>[Mautic](https://github.com/mautic/mautic) <sub>GPL-3.0-or-later</sub> | — | 🔎 candidate |
-| **Measure website visits**<br><sub>Page views and referrers on your own server.</sub> | Fathom Analytics | [Umami](https://github.com/umami-software/umami) <sub>MIT</sub> | — | 🔎 candidate |
 <!-- aks:catalog:end -->
+
+## Core apps
+
+The four ownership promises link to these apps. Each profile lists scope, quick start, a capability index read from code and tests, contracts and Silks, integration paths, known gaps and what this repository ran. How the apps connect, link by link: [docs/JOURNEY.md](docs/JOURNEY.md).
+
+<!-- aks:apps:start -->
+| App | Promise | Release | Ready / partial / planned | Checked here | License |
+| --- | --- | --- | --- | --- | --- |
+| [Open Cake](docs/apps/open-cake.md) | Own your customers | 0.1.0 | 7 / 0 / 0 (+1 mock only) | ✅ passed | GPL-2.0-or-later |
+| [Open-Kế toán](docs/apps/open-ketoan.md) | Own your numbers | 0.6.1 | 6 / 3 / 0 | ◐ partial (see cases) | GPL-2.0-or-later |
+| [Open-Kiot](docs/apps/open-kiot.md) | Own your sales | 0.0.0 | 6 / 0 / 3 | ✅ passed | GPL-2.0-or-later |
+| [Open POS](docs/apps/open-pos.md) | Own your sales | Beta 1.0.5 | 2 / 3 / 0 (+1 mock only) | ⛔ blocked | none declared |
+| [OpenSilk](docs/apps/open-silk.md) | Own your technology | 0.9.0 | 2 / 1 / 0 | not run | GPL-2.0-or-later |
+
+<sub>Capability counts come from reading code and tests at the pinned commit; "ready" means code plus tests, never production-accepted. "Checked here" links to recorded runs of the upstream tests on synthetic data.</sub>
+<!-- aks:apps:end -->
 
 ## The 10-minute challenge
 
@@ -150,17 +190,37 @@ A real replacement is a separate step. It needs a lawful export, a migration tes
 <!-- aks:ledger:start -->
 | Measure | Value |
 | --- | --- |
-| Cases recorded | 4 (4 synthetic demos, 0 pilots, 0 replacements) |
-| Passed / failed or blocked | 3 / 1 |
+| Cases recorded | 10 (10 synthetic demos, 0 pilots, 0 replacements) |
+| Passed / failed or blocked | 7 / 3 |
+| Run time, command to last check: bank-reconciliation-skill (cold start) | n=1, p50 14 s, p90 14 s, not passed 0 |
+| Run time, command to last check: crm-contacts-open-cake (cold start) | n=1, p50 45 s, p90 45 s, not passed 0 |
+| Run time, command to last check: ledger-vouchers-open-ketoan (cold start) | n=3, p50 3.0 min, p90 3.0 min, not passed 2 |
 | Run time, command to last check: quotation-from-screenshot (cold start) | n=1, p50 27 s, p90 27 s, not passed 0 |
+| Run time, command to last check: retail-checkout-open-kiot (cold start) | n=1, p50 39 s, p90 39 s, not passed 0 |
 | Run time, command to last check: task-tracker-html (cold start) | n=2, p50 9 s, p90 9 s, not passed 1 |
 | Run time, command to last check: task-tracker-html (warm start) | n=1, p50 7 s, p90 7 s, not passed 0 |
-| Passing runs within the recipe's challenge target | 3 |
+| Passing runs within the recipe's challenge target | 7 |
 | Confirmed replacements (independent / self-reported) | 0 / 0 |
 | Measured savings | none recorded (no estimate is shown as a saving) |
 
 <sub>Projection of [cases/](cases/) by `scripts/generate.mjs`; full table in [docs/LEDGER.md](docs/LEDGER.md). Small n: observations, not benchmarks. Run time excludes choosing a workflow and any human or agent work unless the case says otherwise.</sub>
 <!-- aks:ledger:end -->
+
+## Token Efficiency Scoreboard
+
+Whether reuse saves AI tokens is measured in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks), not here: same task, model, tools and acceptance, from scratch versus with reuse. This table only projects its receipts. Run configs: [benchmarks/](benchmarks/).
+
+<!-- aks:tokens:start -->
+**Target:** Aim for up to 90% fewer AI tokens on selected comparable accepted workflows. A target, not a result.
+
+| Domain | Benchmark task | Arms | Passing runs (baseline / reuse) | Token reduction | State | Run config |
+| --- | --- | --- | --- | --- | --- | --- |
+| Customers | B04 crm-contacts | baseline vs opensilk | 0 / 0 | not stated | not run | [b04-crm-contacts](benchmarks/b04-crm-contacts.json) |
+| Sales | B01 pos-simple | baseline vs opensilk | 0 / 0 | not stated | not run | [b01-pos-simple](benchmarks/b01-pos-simple.json) |
+| Numbers | B03 pos-to-ledger | baseline vs opensilk | 0 / 0 | not stated | not run | [b03-pos-to-ledger](benchmarks/b03-pos-to-ledger.json) |
+
+<sub>Formula: `token_reduction_pct = 100 × (1 − reuse_tokens / baseline_tokens)`. Method and receipts: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) at `bc520bc843b8`. A reduction is shown only with ≥ 5 passing runs per arm on the same task, model, tools and acceptance; CI refuses anything else. Foundation readiness (the "90% done" design target) is never used to infer token savings.</sub>
+<!-- aks:tokens:end -->
 
 ## Upstream quick starts
 

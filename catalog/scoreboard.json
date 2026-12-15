@@ -1,0 +1,94 @@
+{
+  "schema": "aks_scoreboard@1",
+  "methodology": {
+    "repo": "hoanganh8389/opensilk-benchmarks",
+    "commit": "bc520bc843b837862883afd2a26c7d12c441f24c",
+    "arms": [
+      "A baseline — no OpenSilk",
+      "B opensilk-core — OpenSilk core / app runner",
+      "C + Open Library (not in the runner yet)",
+      "D + Business Silks (not in the runner yet)",
+      "E + AgentLess skill (not in the runner yet)",
+      "runner arm \"opensilk\" — kit + skill, used below as the reuse arm"
+    ],
+    "note": "Upstream has no formal runs for these tasks (only B05 has three exploratory receipts). Rows stay not-run until receipts exist upstream."
+  },
+  "formula": "token_reduction_pct = 100 × (1 − reuse_tokens / baseline_tokens)",
+  "target": {
+    "pct": 90,
+    "state": "target",
+    "en": "Aim for up to 90% fewer AI tokens on selected comparable accepted workflows. A target, not a result.",
+    "vi": "Hướng tới giảm tới 90% token AI trên các quy trình tương đương đã nghiệm thu. Là mục tiêu, chưa phải kết quả."
+  },
+  "rows": [
+    {
+      "id": "b04-crm-contacts",
+      "domain": "crm",
+      "task": "B04 crm-contacts",
+      "baseline_arm": "baseline",
+      "reuse_arm": "opensilk",
+      "state": "not-run",
+      "model": null,
+      "baseline": {
+        "passing_runs": 0,
+        "run_ids": [],
+        "tokens": null
+      },
+      "reuse": {
+        "passing_runs": 0,
+        "run_ids": [],
+        "tokens": null
+      },
+      "reduction_pct": null,
+      "same_scope": null,
+      "reason": "Not run: a real run calls a paid model through the claude CLI with ANTHROPIC_API_KEY, which needs the owner's approval and a budget. Dry-run plans were printed on 2026-12-15.",
+      "config": "benchmarks/b04-crm-contacts.json"
+    },
+    {
+      "id": "b01-pos-simple",
+      "domain": "pos-sales",
+      "task": "B01 pos-simple",
+      "baseline_arm": "baseline",
+      "reuse_arm": "opensilk",
+      "state": "not-run",
+      "model": null,
+      "baseline": {
+        "passing_runs": 0,
+        "run_ids": [],
+        "tokens": null
+      },
+      "reuse": {
+        "passing_runs": 0,
+        "run_ids": [],
+        "tokens": null
+      },
+      "reduction_pct": null,
+      "same_scope": null,
+      "reason": "Not run: a real run calls a paid model through the claude CLI with ANTHROPIC_API_KEY, which needs the owner's approval and a budget. Dry-run plans were printed on 2026-12-15.",
+      "config": "benchmarks/b01-pos-simple.json"
+    },
+    {
+      "id": "b03-pos-to-ledger",
+      "domain": "accounting",
+      "task": "B03 pos-to-ledger",
+      "baseline_arm": "baseline",
+      "reuse_arm": "opensilk",
+      "state": "not-run",
+      "model": null,
+      "baseline": {
+        "passing_runs": 0,
+        "run_ids": [],
+        "tokens": null
+      },
+      "reuse": {
+        "passing_runs": 0,
+        "run_ids": [],
+        "tokens": null
+      },
+      "reduction_pct": null,
+      "same_scope": null,
+      "reason": "Not run: a real run calls a paid model through the claude CLI with ANTHROPIC_API_KEY, which needs the owner's approval and a budget. Dry-run plans were printed on 2026-12-15.",
+      "config": "benchmarks/b03-pos-to-ledger.json"
+    }
+  ]
+}

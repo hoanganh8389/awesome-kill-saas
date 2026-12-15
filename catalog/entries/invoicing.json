@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "invoicing",
-  "category": "finance",
+  "category": "accounting",
   "workflow": {
     "en": "Send invoices and track payments",
     "vi": "Gửi hoá đơn và theo dõi thanh toán"

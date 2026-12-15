@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "stock-lot-expiry",
-  "category": "operations",
+  "category": "pos-sales",
   "workflow": {
     "en": "Track stock by lot and expiry date",
     "vi": "Theo dõi tồn kho theo lô và hạn dùng"

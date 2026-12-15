@@ -82,6 +82,14 @@ export function load(root) {
     if (!existsSync(f)) { errors.push(err('layout', `cases/${d}`, 'missing case.json')); continue; }
     repo.cases.push({ file: `cases/${d}/case.json`, dir: d, data: parse(f, errors) });
   }
+  repo.apps = [];
+  for (const f of dir('catalog/apps')) {
+    if (!/^[a-z0-9][a-z0-9-]{1,62}\.json$/.test(f)) { errors.push(err('layout', `catalog/apps/${f}`, 'unexpected file name')); continue; }
+    repo.apps.push({ file: `catalog/apps/${f}`, data: parse(join(root, 'catalog/apps', f), errors) });
+  }
+  for (const [k, f] of [['campaign', 'catalog/campaign.json'], ['scoreboard', 'catalog/scoreboard.json']]) {
+    repo[k] = existsSync(join(root, f)) ? { file: f, data: parse(join(root, f), errors) } : null;
+  }
   return { repo, errors };
 }
 
@@ -259,6 +267,74 @@ export function check(root, schemas) {
     }
     if (c.result === 'pass' && !(c.evidence ?? []).length) errors.push(err('evidence', file, 'a pass needs at least one evidence file'));
   }
+
+  // ---------- app profiles ----------
+  const appIds = new Set();
+  for (const item of repo.apps) {
+    const { file, data: a } = item;
+    if (!a) continue;
+    for (const m of validateSchema(schemas.app, a)) errors.push(err('schema', file, m));
+    seen('app', a.id, file); appIds.add(a.id);
+    if (a.id && `catalog/apps/${a.id}.json` !== file) errors.push(err('layout', file, `id "${a.id}" does not match its file name`));
+    contentChecks(item, errors);
+    for (const q of a.quickstart ?? []) if (q.command) for (const re of UNSAFE_COMMAND) if (re.test(q.command)) errors.push(err('unsafe-command', file, `"${q.command}" matches ${re}`));
+    for (const cap of a.capabilities ?? []) {
+      if (!cap.verified_by) continue;
+      const c = cases.get(cap.verified_by);
+      if (!c) errors.push(err('ref', file, `${cap.name}: unknown case ${cap.verified_by}`));
+      else if (c.data.result !== 'pass') errors.push(err('claim', file, `${cap.name}: verified_by must name a passing case`));
+      if (!['ready', 'partial'].includes(cap.status)) errors.push(err('claim', file, `${cap.name}: a ${cap.status} capability cannot be verified by a case`));
+    }
+    const v = a.verification ?? {};
+    for (const id of v.cases ?? []) if (!cases.has(id)) errors.push(err('ref', file, `unknown case ${id}`));
+    if (v.status === 'passed' && !(v.cases ?? []).some((id) => cases.get(id)?.data.result === 'pass')) errors.push(err('claim', file, 'verification passed needs a passing case'));
+    if (a.license?.class === 'none-declared' && v.status === 'passed') errors.push(err('license', file, 'an app with no declared license cannot be marked passed for reuse'));
+  }
+  for (const item of repo.apps) for (const i of item.data?.integrations ?? []) if (!appIds.has(i.to)) errors.push(err('ref', item.file, `integration to unknown app ${i.to}`));
+
+  // ---------- campaign: figures are targets until evidence says otherwise ----------
+  if (repo.campaign?.data) {
+    const { file, data: k } = repo.campaign;
+    contentChecks(repo.campaign, errors);
+    for (const f of k.figures ?? []) {
+      if (!['target', 'measured', 'estimated', 'unknown'].includes(f.state)) errors.push(err('schema', file, `figure ${f.id}: unknown state ${f.state}`));
+      if (f.state === 'measured' && !(f.evidence ?? []).length) errors.push(err('claim', file, `figure ${f.id}: measured needs evidence`));
+      for (const p of f.evidence ?? []) pathRef(root, file, p, errors);
+    }
+    if ((k.figures ?? []).some((f) => f.state !== 'measured')) {
+      for (const lang of ['en', 'vi']) if (!k.hero?.[lang]?.qualifier || !/target|mục tiêu/i.test(k.hero[lang].qualifier)) errors.push(err('claim', file, `hero.${lang}.qualifier must say the figures are targets while any figure is not measured`));
+    }
+    for (const it of k.ownership?.items ?? []) for (const id of it.apps ?? []) if (!appIds.has(id)) errors.push(err('ref', file, `ownership ${it.id}: unknown app ${id}`));
+    const less = (k.three_less ?? []).map((x) => x.id).join(',');
+    if (less !== 'rebuilding,rewriting,rediscovery') errors.push(err('claim', file, 'three_less must be exactly rebuilding, rewriting, rediscovery in that order'));
+  }
+
+  // ---------- token scoreboard: no measured claim without the runs behind it ----------
+  if (repo.scoreboard?.data) {
+    const { file, data: s } = repo.scoreboard;
+    for (const m of validateSchema(schemas.scoreboard, s)) errors.push(err('schema', file, m));
+    contentChecks(repo.scoreboard, errors);
+    for (const row of s.rows ?? []) {
+      const w = `row ${row.id}`;
+      if (row.config) pathRef(root, file, row.config, errors);
+      for (const side of ['baseline', 'reuse']) {
+        const a = row[side] ?? {};
+        if (a.passing_runs > (a.run_ids ?? []).length) errors.push(err('scoreboard', file, `${w}: ${side} counts more passing runs than run ids`));
+        if (row.state !== 'measured' && a.tokens === 0) errors.push(err('scoreboard', file, `${w}: ${side} tokens 0 without a measurement; unknown is null, not zero`));
+      }
+      if (row.state === 'measured') {
+        const b = row.baseline ?? {}; const r = row.reuse ?? {};
+        if (b.passing_runs < 5 || r.passing_runs < 5) errors.push(err('scoreboard', file, `${w}: measured needs >= 5 passing runs per arm`));
+        if (!(b.tokens > 0) || r.tokens == null) errors.push(err('scoreboard', file, `${w}: measured needs baseline and reuse token totals (baseline > 0)`));
+        if (row.same_scope !== true) errors.push(err('scoreboard', file, `${w}: measured needs the same task, model, tools and acceptance (same_scope true)`));
+        if (!row.model) errors.push(err('scoreboard', file, `${w}: measured needs the model name`));
+        if (b.tokens > 0 && r.tokens != null) {
+          const want = Math.round(1000 * (1 - r.tokens / b.tokens)) / 10;
+          if (row.reduction_pct == null || Math.abs(row.reduction_pct - want) > 0.1) errors.push(err('scoreboard', file, `${w}: reduction_pct must be ${want} by the formula`));
+        }
+      } else if (row.reduction_pct != null) errors.push(err('scoreboard', file, `${w}: only a measured row may state a reduction`));
+    }
+  }
   return { repo, errors };
 }
 
@@ -283,5 +359,7 @@ export function loadSchemas(root) {
     entry: readJson(join(root, 'schemas/entry.schema.json')),
     recipe: readJson(join(root, 'schemas/recipe.schema.json')),
     case: readJson(join(root, 'schemas/case.schema.json')),
+    app: readJson(join(root, 'schemas/app.schema.json')),
+    scoreboard: readJson(join(root, 'schemas/scoreboard.schema.json')),
   };
 }

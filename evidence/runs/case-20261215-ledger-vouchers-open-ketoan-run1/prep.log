@@ -1,0 +1,294 @@
+
+> @ketoan/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @bizcity/mua-hang-domain@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> tgs-ketoan@0.6.1 db:seed
+> npm run db:seed -w @ketoan/api
+
+
+> @ketoan/api@0.6.1 db:seed
+> tsx --conditions=development src/db/seed.ts
+
+→ Áp migration 0001_goc_nen_tang.sql
+→ 0001_platform_nen_tang.sql (platform) đã có ở 0001_goc_* … 0067 (26 bảng nền) — ghi nhận, không chạy
+→ Áp migration 0002_goc_danh_muc.sql
+→ 0002_platform_vai_theo_app.sql (platform) đã có ở ràng buộc vai của open-ketoan (giữ vai kế toán, ketoanAuthzPreset) — ghi nhận, không chạy
+→ Áp migration 0003_goc_cau_hinh_dinh_khoan.sql
+→ 0003_platform_external_sub.sql (platform) đã có ở 0183_nguoi_dung_external_sub.sql — ghi nhận, không chạy
+→ Áp migration 0004_goc_ky_ke_toan.sql
+→ 0004_platform_secrets.sql (platform) đã có ở 0184_tenant_secrets.sql — ghi nhận, không chạy
+→ Áp migration 0005_goc_chung_tu.sql
+→ 0005_platform_truc_chung_tu.sql (platform) hoãn: chờ open-ketoan 0187_truc_chung_tu.sql (sau 0156) — PHASE-004 S004-W1-4, R-FLOW — không chạy, không ghi nhận
+→ Áp migration 0006_goc_so_cai.sql
+→ 0006_platform_bac_cai_dat_mo.sql (platform) đã có ở không chạy — ràng buộc cũ của open-ketoan vẫn hợp lệ (PHASE-004 Q-P4-4) — ghi nhận, không chạy
+→ Áp migration 0007_goc_kho_ban_hang.sql
+→ 0007_platform_danh_muc_co_che.sql (platform) hoãn: chờ open-ketoan lên lõi (NC-008 W5, R-FLOW) — kế toán là chủ danh mục, chưa dùng entity_links / data_authority — không chạy, không ghi nhận
+→ Áp migration 0008_goc_thue.sql
+→ 0008_platform_gia_tri_truong_mo_rong.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán khai trường bằng cột của bảng chủ, chưa dùng entity_field_values — không chạy, không ghi nhận
+→ Áp migration 0009_goc_tai_san.sql
+→ 0009_platform_hoat_dong_thuc_the.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán có nhật ký thao tác riêng, chưa dùng entity_activities — không chạy, không ghi nhận
+→ Áp migration 0010_mua_hang.sql
+→ 0010_platform_viec_co_han.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán chưa dùng việc có hạn của lõi — không chạy, không ghi nhận
+→ Áp migration 0011_mua_hang_ncc.sql
+→ 0011_platform_quy_tac_thong_bao.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán chưa dùng quy tắc thông báo / kênh ngoài của lõi — không chạy, không ghi nhận
+→ Áp migration 0012_mua_hang_chi_muc.sql
+→ Áp migration 0013_mat_hang_ncc_gia_mua.sql
+→ 0013_platform_so_nhan.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán nhận qua cửa nạp riêng, chưa dùng sổ nhận chung (ADR-0003) — không chạy, không ghi nhận
+→ Áp migration 0014_danh_muc_dvt.sql
+→ 0014_platform_so_nhan_dong_bo.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán là chủ trục danh mục, không là bản chiếu nên chưa dùng sổ nhận đồng bộ — không chạy, không ghi nhận
+→ 0015_platform_xu_ly_so_nhan.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — đi cùng 0012 / 0013 (ADR-0003) — không chạy, không ghi nhận
+→ Áp migration 0016_chu_thich_chinh_sach.sql
+→ 0016_platform_loi_moi_chuyen_chu.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — đi cùng 0007 (kế toán chưa dùng data_authority) — không chạy, không ghi nhận
+→ Áp migration 0017_bo_nhan_hang_ncc.sql
+→ 0017_platform_tuy_chon_ca_nhan.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán chưa dùng tuỳ chọn cá nhân của lõi — không chạy, không ghi nhận
+→ Áp migration 0018_chu_thich_tep_dinh_kem.sql
+→ 0018_platform_nhat_ky_thay_doi.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán chưa phục vụ feed bizcity_sync@1 qua lõi (ADR-0003 §2.6) — không chạy, không ghi nhận
+→ Áp migration 0019_doi_tuong_nhieu_vai_tro.sql
+→ 0019_platform_chi_muc_nhat_ky.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — đi cùng 0018 — không chạy, không ghi nhận
+→ 0020_platform_viec_nhap.sql (platform) hoãn: chờ open-ketoan lên lõi (R-FLOW) — kế toán chưa dùng nhập từ tệp / nhập nền của lõi (S005-F8-3) — không chạy, không ghi nhận
+→ Áp migration 0020_ton_max_dat_hang.sql
+→ Áp migration 0021_tat_chinh_sach_min_max_cu.sql
+→ Áp migration 0022_ly_do_giam_gia_hang_mua.sql
+→ 0023_platform_chi_muc_khoa_ngoai.sql (platform) hoãn: chờ lõi 0013 (event_inbox, đợt 4) + 0017 (user_meta_values) — chỉ mục khoá ngoại của các bảng lõi (DB Lean v0 · LEAN-3) — không chạy, không ghi nhận
+→ Áp migration 0023_qua_ntd_khong_tinh_gia_von.sql
+→ 0024_platform_huong_dan_mau_in.sql (platform) đã có ở 0028_cau_hinh_mau_in.sql + 0103_ho_so_in.sql + 0113_the_huong_dan.sql (bốn bảng hướng dẫn / mẫu in, lõi nhận chủ — Q046-7) — ghi nhận, không chạy
+→ Áp migration 0024_ton_qua_ntd_gia_0.sql
+→ Áp migration 0025_bo_chinh_sach_min_max.sql
+→ Áp migration 0026_ma_hang_cha.sql
+→ Áp migration 0027_thue_kct_mua_vao.sql
+→ Áp migration 0028_cau_hinh_mau_in.sql
+→ Áp migration 0029_them_session_version.sql
+→ Áp migration 0030_hoa_don_ncc.sql
+→ Áp migration 0031_thue_kkkn.sql
+→ Áp migration 0032_vai_tro_ung_dung.sql
+→ Áp migration 0033_ma_hang_cha_sua_tay.sql
+→ Áp migration 0034_chan_doan.sql
+→ Áp migration 0035_action_requests.sql
+→ Áp migration 0036_bang_chung.sql
+→ Áp migration 0037_mcp_xac_nhan.sql
+→ Áp migration 0038_phien_ban_su_viec_noi_bo.sql
+→ Áp migration 0039_su_kien_mien.sql
+→ Áp migration 0040_chinh_sach_phien_ban.sql
+→ Áp migration 0041_co_lap_don_vi_rls.sql
+→ Áp migration 0042_goi_dinh_khoan.sql
+→ Áp migration 0043_doc_so_cai.sql
+→ Áp migration 0044_doc_danh_muc.sql
+→ Áp migration 0045_chung_tu_chung.sql
+→ Áp migration 0046_dinh_kem_mua_hang.sql
+→ Áp migration 0047_truy_vet.sql
+→ Áp migration 0048_ky_chung_tu_chung.sql
+→ Áp migration 0049_khoa_dau_but_toan.sql
+→ Áp migration 0050_vai_tro_nha_phat_trien.sql
+→ Áp migration 0051_ung_dung_ngoai.sql
+→ Áp migration 0052_registry_module.sql
+→ Áp migration 0053_migration_module.sql
+→ Áp migration 0054_ho_so_ke_toan.sql
+→ Áp migration 0055_kiem_chuan.sql
+→ Áp migration 0056_duyet_rulepack.sql
+→ Áp migration 0057_vai_tro_kiem_soat.sql
+→ Áp migration 0058_ly_do_phieu_ke_toan.sql
+→ Áp migration 0059_be_cho_dau_vao.sql
+→ Áp migration 0060_thong_bao.sql
+→ Áp migration 0061_mat_hang_nhap.sql
+→ Áp migration 0062_so_do_to_chuc.sql
+→ Áp migration 0063_quy_dinh_danh_muc.sql
+→ Áp migration 0064_truy_vet_mat_hang.sql
+→ Áp migration 0065_mat_hang_dinh_danh.sql
+→ Áp migration 0066_item_id_so_kho.sql
+→ Áp migration 0067_bien_the_dinh_danh.sql
+→ Áp migration 0068_xuong_ca_dinh_danh.sql
+→ Áp migration 0069_ma_hien_hanh_bao_cao.sql
+→ Áp migration 0070_item_id_phu_kin.sql
+→ Áp migration 0071_tim_mat_hang.sql
+→ Áp migration 0072_ten_luc_ghi_so_cai.sql
+→ Áp migration 0073_vai_tro_bo_sung.sql
+→ Áp migration 0074_gia_tri_cau_hinh.sql
+→ Áp migration 0075_vai_tro_don_vi.sql
+→ Áp migration 0076_hang_viec.sql
+→ Áp migration 0077_event_id_but_toan_bat_buoc.sql
+→ Áp migration 0078_setting_values_can_cu.sql
+→ Áp migration 0079_so_dang_ky_chinh_sach.sql
+→ Áp migration 0080_kiem_chinh_sach_su_viec.sql
+→ Áp migration 0081_nguoi_tao_su_viec_bat_buoc.sql
+→ Áp migration 0082_khoa_ky_o_csdl.sql
+→ Áp migration 0083_thu_vien_su_dung.sql
+→ Áp migration 0084_xem_lai_chinh_sach.sql
+→ Áp migration 0085_ma_thuc_the.sql
+→ Áp migration 0086_go_co_thoat_so_cai.sql
+→ Áp migration 0087_thuoc_tinh_thuc_the.sql
+→ Áp migration 0088_cau_hinh_thu_vien.sql
+→ Áp migration 0089_vet_dau_but_toan.sql
+→ Áp migration 0090_khung_nhin_ten_doi_tuong.sql
+→ Áp migration 0091_ghi_gia_von_qua_ham.sql
+→ Áp migration 0092_bien_the_mat_hang.sql
+→ Áp migration 0093_gui_len_thue.sql
+→ Áp migration 0094_bien_the_can_date.sql
+→ Áp migration 0095_ly_do_theo_man.sql
+→ Áp migration 0096_quy_tac_dinh_khoan.sql
+→ Áp migration 0097_chuong_trinh_ban_item_id.sql
+→ Áp migration 0098_lo_hang.sql
+→ Áp migration 0099_phieu_chuyen_kho.sql
+→ Áp migration 0100_tai_khoan_ngam_dinh_mat_hang.sql
+→ Áp migration 0101_tai_khoan_dien_giai.sql
+→ Áp migration 0102_doc_bien_the_gui_thue.sql
+→ Áp migration 0103_ho_so_in.sql
+→ Áp migration 0104_muc_thu_chi.sql
+→ Áp migration 0105_muc_thu_chi_chuan.sql
+→ Áp migration 0106_lap_bctc.sql
+→ Áp migration 0107_to_khai_thong_tin.sql
+→ Áp migration 0108_ho_so_in_rls.sql
+→ Áp migration 0109_doc_gia_ton_chi_nhanh.sql
+→ Áp migration 0110_kiem_ke_kho.sql
+→ Áp migration 0111_ma_hang_tu_suy_duoi.sql
+→ Áp migration 0112_ma_cha_tu_suy.sql
+→ Áp migration 0113_the_huong_dan.sql
+→ Áp migration 0114_mat_hang_nguoi_tao.sql
+→ Áp migration 0115_ma_bien_the_hai_dau.sql
+→ Áp migration 0116_nhom_hang_truy_vet.sql
+→ Áp migration 0117_nguoi_tao_theo_ten.sql
+→ Áp migration 0118_nhom_hang_ten_day_du.sql
+→ Áp migration 0119_nhom_hang_ghi_chu.sql
+→ Áp migration 0120_mat_hang_nguoi_sua.sql
+→ Áp migration 0121_mst_phien_ban_theo_ngay.sql
+→ Áp migration 0122_guard_so_cai_gia_von.sql
+→ Áp migration 0123_bo_phan_chuc_nang.sql
+→ Áp migration 0124_lam_sach_mat_hang_mau.sql
+→ Áp migration 0125_bo_phan_mac_dinh_chi_nhanh.sql
+→ Áp migration 0126_tai_khoan_ngam_dinh_theo_loai.sql
+→ Áp migration 0127_bo_phan_theo_so_do.sql
+→ Áp migration 0128_loai_kho.sql
+→ Áp migration 0129_phong_ban_theo_shop.sql
+→ Áp migration 0130_dinh_danh_phong_ban.sql
+→ Áp migration 0131_co_cau_nhieu_goc.sql
+→ Áp migration 0132_doi_tuong_cha_con.sql
+→ Áp migration 0133_loai_kho_thung_rac.sql
+→ Áp migration 0134_but_toan_gop_tai_khoan.sql
+→ Áp migration 0135_but_toan_gop_ma_hang.sql
+→ Áp migration 0136_but_toan_gop_dinh_danh.sql
+→ Áp migration 0137_default_data_backups.sql
+→ Áp migration 0138_dinh_danh_phu_kin.sql
+→ Áp migration 0139_sample_runs.sql
+→ Áp migration 0140_quy_tac_hach_toan.sql
+→ Áp migration 0141_gia_von_hang_tang.sql
+→ Áp migration 0142_but_toan_dinh_danh_bat_bien.sql
+→ Áp migration 0143_bo_ly_do_theo_man.sql
+→ Áp migration 0144_chiet_khau_thanh_toan.sql
+→ Áp migration 0145_chuyen_kho_nhap_dieu_chinh.sql
+→ Áp migration 0146_thung_rac_danh_muc.sql
+→ Áp migration 0147_bo_ten_tieng_anh_tai_khoan.sql
+→ Áp migration 0148_tenant_is_sample.sql
+→ Áp migration 0149_vai_tro_nhan_vien.sql
+→ Áp migration 0150_pham_vi_so_do_to_chuc.sql
+→ Áp migration 0151_don_vi_gia_von_theo_co_cau.sql
+→ Áp migration 0152_lan_tinh_gia_von.sql
+→ Áp migration 0153_pham_vi_gia_von_tuy_chon.sql
+→ Áp migration 0154_gia_von_chi_tiet_dau_ky.sql
+→ Áp migration 0155_cong_thuc_gia_von_tuy_chon.sql
+→ Áp migration 0156_chenh_lech_tra_ncc.sql
+→ Áp migration 0157_gia_von_theo_loai_kho.sql
+→ Áp migration 0158_so_chung_tu_chung.sql
+→ Áp migration 0159_gom_bang_vao_loi.sql
+→ Áp migration 0160_phien_ban_chinh_sach_mua_chung.sql
+→ Áp migration 0161_nguong_duyet_tt_vao_cau_hinh.sql
+→ Áp migration 0162_dau_xoa_va_sao_luu_vao_thung_rac.sql
+→ Áp migration 0163_bo_bang_van_hanh.sql
+→ Áp migration 0164_so_chung_tu_duyet_lien_ket.sql
+→ Áp migration 0165_hop_dong_mua_xuyen_suot.sql
+→ Áp migration 0166_chuan_loai_va_vong_doi_chung_tu.sql
+→ Áp migration 0167_so_chung_tu_quyen_module.sql
+→ Áp migration 0168_ngay_hieu_luc_thuoc_tinh_doi_tuong.sql
+→ Áp migration 0169_loai_thue_co_dinh.sql
+→ Áp migration 0170_ma_bien_the_duoi_so.sql
+→ Áp migration 0173_co_cau_mot_bang.sql
+→ Áp migration 0174_bo_cay_cu.sql
+→ Áp migration 0175_dinh_danh_bo_phan_don_vi_hach_toan.sql
+→ Áp migration 0176_chi_nhanh_dang_lam_viec.sql
+→ Áp migration 0177_chi_nhanh_lam_viec_moi_chung_tu.sql
+→ Áp migration 0178_kho_khuyen_mai_nhan_tra.sql
+→ Áp migration 0179_hoa_don_ncc_vao_so_chung_tu.sql
+→ Áp migration 0180_khoa_cai_dat_open_pos.sql
+→ Áp migration 0181_chu_thich_cot_con_thieu.sql
+→ Áp migration 0182_dong_bo_danh_muc_updated_at.sql
+→ Áp migration 0183_nguoi_dung_external_sub.sql
+→ Áp migration 0184_tenant_secrets.sql
+→ Áp migration 0185_ly_do_chenh_lech_ket.sql
+→ Áp migration 0186_doc_bao_cao_pos.sql
+→ Áp migration 0187_loai_hop_dong.sql
+→ Áp migration 0188_phu_luc_hop_dong.sql
+→ Áp migration 0189_dang_ky_ap_dung_hop_dong.sql
+→ Áp migration 0190_tach_han_muc_dang_ky.sql
+→ Áp migration 0191_mua_le_dang_ky.sql
+→ Áp migration 0192_ky_hop_dong_nghiem_thu_doi_soat.sql
+→ Áp migration 0193_gia_mua_theo_don_vi.sql
+→ Áp migration 0194_thoi_han_su_dung.sql
+→ Áp migration 0195_thue_dong_gia_mua.sql
+→ Áp migration 0196_ma_khong_cap_lai.sql
+→ Áp migration 0197_ai_nhan_dien.sql
+→ Áp migration 0198_bang_gia_mua_phien_ban.sql
+→ Áp migration 0199_doc_chi_nhanh_cap_tren_co_cau.sql
+→ Áp migration 0200_muc_rang_buoc_chi_tiet_tai_khoan.sql
+→ Áp migration 0201_muc_dich_mua_vao_loai_hang.sql
+→ Áp migration 0202_tk_loai_kho_chi_tiet.sql
+→ Áp migration 0203_muc_dich_nhap_kho_tk_loai_kho.sql
+→ Áp migration 0204_hang_ncc_chua_ghep.sql
+→ Áp migration 0205_the_tai_san_chung_tu_nguon.sql
+→ Áp migration 0206_the_nguoi_giu_cap_phat_thu_hoi.sql
+→ Áp migration 0207_phieu_ghep_ma_hang_ncc.sql
+→ Áp migration 0208_phieu_ghep_ma_so_chung_tu.sql
+→ Áp migration 0209_loai_hang_chi_phi_tra_truoc.sql
+→ Áp migration 0210_muc_dich_nhom_tk_kho.sql
+→ Áp migration 0211_supplier_items_rls.sql
+→ Áp migration 0212_quy_ke_toan_vao_so_chung_tu.sql
+→ Áp migration 0213_tai_san_vao_so_chung_tu.sql
+→ Áp migration 0214_phieu_nhap_xuat_kho_vao_so_chung_tu.sql
+→ Áp migration 0215_so_rieng_phieu_kho.sql
+→ Áp migration 0216_doi_ten_chi_phi_cho_phan_bo.sql
+→ Áp migration 0217_kho_nhap_truoc_xuat_truoc.sql
+→ Áp migration 0218_kho_ly_do_thanh_ly.sql
+→ Áp migration 0219_kho_bo_xuat_cho_ban.sql
+→ Áp migration 0220_mua_ccdc_su_dung_ngay.sql
+→ Áp migration 0221_tra_tien_ncc_thanh_toan_cho.sql
+→ Áp migration 0222_nhom_hang_co_dinh_ma_linh_dong.sql
+→ Áp migration 0223_seri_item_id_doi_tuong.sql
+→ Áp migration 0224_muc_dich_mua_4_loai.sql
+→ Áp migration 0225_seri_item_id_so_chung_tu_tai_san.sql
+→ Áp migration 0226_phuong_phap_phan_bo.sql
+→ Áp migration 0227_chung_tu_kiem_nhap_xuat.sql
+→ Áp migration 0228_chuyen_kho_tra_nhan_thieu.sql
+→ Áp migration 0230_ly_do_ship_thu_ho.sql
+→ Áp migration 0231_co_hoa_don_dong_kho.sql
+→ Áp migration 0232_doc_ton_theo_lo.sql
+→ Áp migration 0233_co_hoa_don_dong_bill_z.sql
+→ Áp migration 0234_ty_le_lai_nhom_hang.sql
+→ Áp migration 0235_doc_ton_z_chi_nhanh.sql
+→ Áp migration 0236_chu_thich_cot_bang_nen.sql
+→ Áp migration 0237_chu_thich_cot_so_cai.sql
+→ Áp migration 0238_chu_thich_cot_su_kien_cau_hinh.sql
+→ Áp migration 0239_doc_the_kho_pos.sql
+→ Áp migration 0240_chu_thich_cot_danh_muc.sql
+→ Áp migration 0241_chu_thich_cot_chung_tu_kho_thue_tai_san.sql
+→ Áp migration 0242_gia_ban_tu_dong.sql
+→ Áp migration 0243_doc_chuyen_tien_ca_pos.sql
+→ Áp migration 0244_chi_phi_cho_phan_bo_theo_hop_dong.sql
+→ Áp migration 0245_gia_tu_dong_hang_chinh.sql
+→ Áp migration 0246_khai_thue_mat_hang.sql
+→ Áp migration 0247_xuat_vat_dong.sql
+→ Áp migration 0248_hang_shop.sql
+→ Áp migration 0249_vong_doi_chinh_sach_mua.sql
+→ Áp migration 0250_khoa_tai_khoan_luong.sql
+→ Áp migration 0012_platform_giao_ban_cai_khac.sql (platform)
+→ Áp migration 0021_platform_nguoi_dung_phien.sql (platform)
+→ Áp migration 0022_platform_ma_mot_lan_bo_ham.sql (platform)
+→ Áp migration 0025_platform_item_serials.sql (platform)
+→ Áp migration 0026_platform_phien_quyen_cap_ngoai.sql (platform)
+→ Áp migration 0229_don_vi_tai_san_vao_loi.sql
++ Đơn vị demo
++ Người dùng admin@ketoan.local — mật khẩu tự sinh (chỉ in lần này, lưu lại rồi đổi sau khi đăng nhập): BcCJ_OfmsUAOn4#7
++ Khoá API (chỉ hiện một lần): kt_wK7Htkow5_djUcDzj_58_6IbGaY-Xbqr
++ Gói định khoản bizcity.vn-tt99.nen@1.2.0: thêm 68 mục
+✓ Đã khởi tạo dữ liệu cho đơn vị demo (503 tài khoản)

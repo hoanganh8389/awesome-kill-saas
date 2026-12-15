@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-ledger-vouchers-open-ketoan-run0",
+  "entry_id": "vietnam-accounting",
+  "recipe_id": "ledger-vouchers-open-ketoan",
+  "scope": "First attempt: Open-Kế toán tests run right after npm ci, without the build step its CI runs first.",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/open-ketoan",
+      "commit": "39a864178d58099ad47e6f3e53206b197dc0c7f8"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Git Bash",
+      "Docker 29.9.2, throwaway postgres:16-alpine container (image already pulled), removed after the run",
+      "npm 11.12.1"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "git clone started",
+    "end_boundary": "last named test file finished; container removal excluded from checks but included in total",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "Docker 29.9.2",
+      "postgres:16-alpine image",
+      "git"
+    ],
+    "setup_seconds": 43.3,
+    "build_seconds": null,
+    "check_seconds": 4.2,
+    "approval_wait_seconds": null,
+    "total_seconds": 47.5
+  },
+  "acceptance": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 4,
+    "total": 4
+  },
+  "result": "fail",
+  "failures": [
+    "Harness error: no test ran because @ketoan/contracts resolves to dist/, which the upstream CI builds before testing; the harness had skipped that step."
+  ],
+  "limitations": [
+    "Records a harness mistake, not an upstream defect.",
+    "The harness version used lacked the PREP option; otherwise identical to the copy in run1."
+  ],
+  "recorded_at": "2026-12-15T12:35:20Z",
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run0/run.log",
+      "sha256": "2c74cb024a43fad19b5d9749265415c6ad32d30230a631319f6bcdcf39ccfe4a"
+    },
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run0/tests.log",
+      "sha256": "f8a3e4dfa80a4c9c4cdd896e2088ce42a853654c9ab91a9dcccf86a00c3fb218"
+    }
+  ]
+}

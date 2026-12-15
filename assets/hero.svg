@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" aria-labelledby="t d">
+  <title id="t">10 minutes. Kill one SaaS. If you want.</title>
+  <desc id="d">Start with 90% done. Aim for up to 90% fewer AI tokens. Kill the subscription. Own your business. 90% is a design and benchmark target, not a measured result. 10 minutes is a scoped challenge.</desc>
+  <rect width="820" height="440" rx="16" fill="#B30818"/>
+  <g fill="#ffffff" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="36" y="58" font-size="15" font-weight="700" letter-spacing="0.5">AWESOME KILL SAAS</text>
+    <text x="36" y="122" font-size="46" font-weight="700">10 minutes.</text>
+    <text x="36" y="180" font-size="46" font-weight="700">Kill one SaaS.</text>
+    <text x="36" y="238" font-size="46" font-weight="700">If you want.</text>
+    <rect x="36" y="266" width="748" height="1" fill="#ffffff" opacity="0.8"/>
+    <text x="36" y="306" font-size="20" font-weight="700">Start with 90% done.</text>
+    <text x="36" y="342" font-size="20" font-weight="700">Aim for up to 90% fewer AI tokens.</text>
+    <text x="36" y="376" font-size="17">Kill the subscription. Own your business.</text>
+    <text x="36" y="410" font-size="13">90% is a design and benchmark target, not a measured result. 10 minutes is a scoped challenge.</text>
+  </g>
+</svg>

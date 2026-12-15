@@ -3,7 +3,7 @@
 //   catalog/index.json · llms.txt · docs/LEDGER.md · the marked sections of README.md and README.vi.md
 // Usage: node scripts/generate.mjs [--root <dir>] [--check]
 // --check writes nothing and exits 1 when a generated file differs from what is committed.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { check, loadSchemas, STATUS_RANK } from './lib.mjs';
@@ -60,6 +60,9 @@ export function build(root) {
       recipes: e.recipe_ids.map((id) => ({ id, route: recipes.get(id).route, status: recipes.get(id).status, verification: recipes.get(id).verification, path: `recipes/${id}/recipe.json` })),
       entry: `catalog/entries/${e.id}.json`,
     })),
+    apps: (repo.apps ?? []).map((x) => x.data).sort((a, b) => (a.id < b.id ? -1 : 1)).map((a) => ({ id: a.id, name: a.name, url: a.url, promise: a.promise, domains: a.domains, verification: a.verification.status, profile: `catalog/apps/${a.id}.json` })),
+    scoreboard: repo.scoreboard ? 'catalog/scoreboard.json' : null,
+    campaign: repo.campaign ? 'catalog/campaign.json' : null,
   }, null, 2) + '\n';
 
   // README sections
@@ -86,6 +89,17 @@ export function build(root) {
     out[`section:${lang}:ledger`] = ledgerSummary(cases, recipes, lang);
   }
 
+  const apps = [...(repo.apps ?? [])].map((x) => x.data).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const appById = new Map(apps.map((a) => [a.id, a]));
+  const campaign = repo.campaign?.data ?? null;
+  const board = repo.scoreboard?.data ?? null;
+  for (const lang of ['en', 'vi']) {
+    if (campaign) out[`section:${lang}:hero`] = heroSection(campaign, appById, cats, lang);
+    out[`section:${lang}:apps`] = appsSection(apps, cases, lang);
+    if (board) out[`section:${lang}:tokens`] = tokensSection(board, lang);
+  }
+  for (const a of apps) out[`docs/apps/${a.id}.md`] = appDoc(a, appById, cases);
+
   out['docs/LEDGER.md'] = ledgerDoc(cases, recipes);
   for (const r of recipes.values()) out[`recipes/${r.id}/README.md`] = recipeDoc(r, entries.find((e) => e.id === r.entry_id), cases);
 
@@ -102,6 +116,8 @@ export function build(root) {
     `- [Agent guide](${RAW}/AGENTS.md): how to use this catalog, rules for untrusted input`,
     `- [Skill: kill-one-saas](${RAW}/skills/kill-one-saas/SKILL.md): thin entry point, routes with AgentLess`,
     `- [Catalog index (JSON)](${RAW}/catalog/index.json): every entry with status, inputs, alternatives and recipes`,
+    `- [Core app profiles](${RAW}/docs/apps/): Open Cake (customers), Open-Kiot and Open POS (sales), Open-Kế toán (numbers), OpenSilk (technology); capability status from code and tests`,
+    `- [Connected journey](${RAW}/docs/JOURNEY.md) · [Market research](${RAW}/docs/research/MARKET-ENTRY.md) · [Token scoreboard (JSON)](${RAW}/catalog/scoreboard.json): all rows not-run until opensilk-benchmarks has receipts`,
     `- [Claims policy](${RAW}/docs/CLAIMS.md) · [Sources and pins](${RAW}/docs/SOURCES.md) · [SaaS Kill Ledger](${RAW}/docs/LEDGER.md)`,
     '',
     '## Recipes',
@@ -115,6 +131,87 @@ export function build(root) {
   ];
   out['llms.txt'] = ll.join('\n');
   return out;
+}
+
+function heroSection(k, appById, cats, lang) {
+  const h = k.hero[lang];
+  const link = (id) => { const a = appById.get(id); return `[${a.name}](${a.url})`; };
+  const head = lang === 'en' ? ['Lever', 'What is reused', 'What the agent no longer redoes'] : ['Đòn bẩy', 'Dùng lại gì', 'Agent không phải làm lại'];
+  return [
+    `<p align="center"><img src="${h.image}" alt="${esc(h.alt)}" width="820"></p>`,
+    '',
+    `**${h.headline.join(' ')}**`,
+    '',
+    `**${h.economic}**`,
+    '',
+    `> ${h.qualifier}`,
+    '',
+    `**${h.promise}**`,
+    '',
+    `### ${k.ownership.title[lang]}`,
+    '',
+    ...k.ownership.items.map((it) => `- **${it[lang]}** — ${it.apps.map(link).join(' & ')}${it.domain ? ` · [${lang === 'en' ? 'workflows' : 'quy trình'}](#${anchorFor(cats.find((c) => c.id === it.domain).title[lang])})` : ''} · ${it.apps.map((id) => `[${lang === 'en' ? 'profile' : 'hồ sơ'}](docs/apps/${id}.md)`).join(' · ')}`),
+    '',
+    `| ${head.join(' | ')} |`, '| --- | --- | --- |',
+    ...k.three_less.map((x) => `| **${x[lang].name}** | ${esc(x[lang].reuse)} | ${esc(x[lang].avoided)} |`),
+  ].join('\n');
+}
+// GitHub heading anchors: lower case, spaces to '-', punctuation dropped (letters with diacritics kept).
+function anchorFor(title) { return title.toLowerCase().replace(/[^\p{L}\p{N} -]/gu, '').replace(/ /g, '-'); }
+
+const CAP = { en: { ready: 'ready', partial: 'partial', planned: 'planned', mock: 'mock only', 'not-run': 'not run', blocked: 'blocked' }, vi: { ready: 'sẵn sàng', partial: 'một phần', planned: 'dự kiến', mock: 'chỉ giả lập', 'not-run': 'chưa chạy', blocked: 'bị chặn' } };
+function appsSection(apps, cases, lang) {
+  const head = lang === 'en' ? ['App', 'Promise', 'Release', 'Ready / partial / planned', 'Checked here', 'License'] : ['Ứng dụng', 'Lời hứa', 'Bản', 'Sẵn sàng / một phần / dự kiến', 'Đã kiểm ở đây', 'License'];
+  const P = { en: { customers: 'Own your customers', sales: 'Own your sales', numbers: 'Own your numbers', technology: 'Own your technology' }, vi: { customers: 'Làm chủ khách hàng', sales: 'Làm chủ bán hàng', numbers: 'Làm chủ số liệu', technology: 'Làm chủ công nghệ' } };
+  const V = { en: { passed: '✅ passed', failed: '✖ failed', partial: '◐ partial (see cases)', 'not-run': 'not run', blocked: '⛔ blocked' }, vi: { passed: '✅ đạt', failed: '✖ không đạt', partial: '◐ một phần (xem ca)', 'not-run': 'chưa chạy', blocked: '⛔ bị chặn' } };
+  const rows = apps.map((a) => {
+    const n = (s) => a.capabilities.filter((c) => c.status === s).length;
+    const lic = a.license.class === 'osi' ? a.license.spdx : lang === 'en' ? 'none declared' : 'chưa khai';
+    return `| [${a.name}](docs/apps/${a.id}.md) | ${P[lang][a.promise]} | ${esc(a.release.version ?? '—')} | ${n('ready')} / ${n('partial')} / ${n('planned')}${n('mock') ? ` (+${n('mock')} ${CAP[lang].mock})` : ''} | ${V[lang][a.verification.status]} | ${lic} |`;
+  });
+  const note = lang === 'en'
+    ? '<sub>Capability counts come from reading code and tests at the pinned commit; "ready" means code plus tests, never production-accepted. "Checked here" links to recorded runs of the upstream tests on synthetic data.</sub>'
+    : '<sub>Số năng lực lấy từ việc đọc mã và test ở commit đã ghim; "sẵn sàng" là có mã và test, không phải đã nghiệm thu dùng thật. "Đã kiểm ở đây" dẫn tới các lượt chạy test của upstream trên dữ liệu giả.</sub>';
+  return [`| ${head.join(' | ')} |`, '| --- | --- | --- | --- | --- | --- |', ...rows, '', note].join('\n');
+}
+function appDoc(a, appById, cases) {
+  const L = [
+    `# ${a.name}`, '',
+    '<!-- Generated by scripts/generate.mjs from catalog/apps/*.json. Edit the JSON, then run npm run generate. -->', '',
+    `**Repository:** [${a.url.replace('https://github.com/', '')}](${a.url}) · **License:** ${a.license.spdx ?? 'none declared'} · **Release:** ${a.release.version ?? '—'} · **Commit read:** \`${a.release.commit}\`${a.release.opensilk ? ` · **OpenSilk:** ${a.release.opensilk}` : ''} · **Reviewed:** ${a.reviewed_on}`, '',
+    a.scope.en, '', `*${a.scope.vi}*`, '',
+    `> ${a.release.note}`, '',
+    '## Adoption path', '',
+    '| Step | How |', '| --- | --- |',
+    `| USE | ${esc(a.adoption.use)} |`, `| CONFIGURE | ${esc(a.adoption.configure)} |`, `| EXTEND / COMPOSE | ${esc(a.adoption.extend)} |`, `| BUILD (only the gap) | ${esc(a.adoption.build)} |`, '',
+    '## Quick start', '',
+    '> From the upstream README at the commit above. Read before running; nothing here runs it for you.', '',
+  ];
+  for (const q of a.quickstart) { L.push(`- ${q.text}`); if (q.command) L.push('', '  ```sh', `  ${q.command}`, '  ```', ''); }
+  L.push('', '## Capability index', '', '| Capability | Status | Source | Tests | Checked here |', '| --- | --- | --- | --- | --- |');
+  for (const c of a.capabilities) L.push(`| ${esc(c.name)} | ${CAP.en[c.status]} | ${c.source ? `\`${esc(c.source)}\`` : '—'} | ${c.tests ? esc(c.tests) : '—'} | ${c.verified_by ? `[${c.verified_by}](../../cases/${c.verified_by}/case.json)` : '—'} |`);
+  L.push('', '## Contracts and Silks', '', `- Contracts: ${a.contracts.length ? a.contracts.map((x) => `\`${x}\``).join(', ') : '—'}`, `- Business Silks: ${a.silk_refs.length ? a.silk_refs.map((x) => `\`${x}\``).join(', ') : 'none published yet'}`, '');
+  L.push('## Integration paths', '');
+  if (a.integrations.length) { L.push('| To | Mechanism | Status |', '| --- | --- | --- |', ...a.integrations.map((i) => `| [${appById.get(i.to)?.name ?? i.to}](${i.to}.md) | ${esc(i.mechanism)} | ${i.status} |`)); } else L.push('None recorded.');
+  L.push('', '## Known gaps', '', ...a.known_gaps.map((g) => `- ${g}`), '');
+  L.push('## Verification here', '', `Status: **${a.verification.status}**.`, '');
+  const cs = a.verification.cases.map((id) => cases.find((c) => c.id === id)).filter(Boolean);
+  if (cs.length) L.push(...cs.map((c) => `- [${c.id}](../../cases/${c.id}/case.json): ${c.result}, ${c.acceptance.passed}/${c.acceptance.total} acceptance${c.failures.length ? ` — ${esc(c.failures.join('; '))}` : ''}`), '');
+  else L.push('No run recorded by this repository.', '');
+  return L.join('\n');
+}
+function tokensSection(s, lang) {
+  const ST = { en: { measured: 'measured', estimated: 'estimated', unknown: 'unknown', 'not-run': 'not run', blocked: 'blocked' }, vi: { measured: 'đã đo', estimated: 'ước tính', unknown: 'chưa biết', 'not-run': 'chưa chạy', blocked: 'bị chặn' } };
+  const D = { en: { crm: 'Customers', 'pos-sales': 'Sales', accounting: 'Numbers' }, vi: { crm: 'Khách hàng', 'pos-sales': 'Bán hàng', accounting: 'Số liệu' } };
+  const head = lang === 'en' ? ['Domain', 'Benchmark task', 'Arms', 'Passing runs (baseline / reuse)', 'Token reduction', 'State', 'Run config'] : ['Lĩnh vực', 'Đề bài benchmark', 'Nhánh', 'Lượt đạt (gốc / dùng lại)', 'Giảm token', 'Trạng thái', 'Cấu hình chạy'];
+  const rows = s.rows.map((r) => `| ${D[lang][r.domain]} | ${r.task} | ${r.baseline_arm} vs ${r.reuse_arm} | ${r.baseline.passing_runs} / ${r.reuse.passing_runs} | ${r.state === 'measured' ? `${r.reduction_pct}%` : lang === 'en' ? 'not stated' : 'chưa nêu'} | ${ST[lang][r.state]} | [${r.id}](${r.config}) |`);
+  return [
+    `**${lang === 'en' ? 'Target' : 'Mục tiêu'}:** ${s.target[lang]}`, '',
+    `| ${head.join(' | ')} |`, '| --- | --- | --- | --- | --- | --- | --- |', ...rows, '',
+    lang === 'en'
+      ? `<sub>Formula: \`${s.formula}\`. Method and receipts: [opensilk-benchmarks](https://github.com/${s.methodology.repo}) at \`${s.methodology.commit.slice(0, 12)}\`. A reduction is shown only with ≥ 5 passing runs per arm on the same task, model, tools and acceptance; CI refuses anything else. Foundation readiness (the "90% done" design target) is never used to infer token savings.</sub>`
+      : `<sub>Công thức: \`${s.formula}\`. Phương pháp và biên nhận: [opensilk-benchmarks](https://github.com/${s.methodology.repo}) ở \`${s.methodology.commit.slice(0, 12)}\`. Chỉ nêu mức giảm khi có ≥ 5 lượt đạt mỗi nhánh trên cùng đề bài, mô hình, công cụ và nghiệm thu; CI từ chối mọi trường hợp khác. Không suy ra tiết kiệm token từ mục tiêu thiết kế "90% làm sẵn" của nền tảng.</sub>`,
+  ].join('\n');
 }
 
 function recipeDoc(r, entry, cases) {
@@ -238,7 +335,8 @@ export function apply(root, out) {
     const p = join(root, f);
     if (!existsSync(p)) throw new Error(`${f} missing`);
     let text = readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
-    for (const kind of ['catalog', 'ledger']) {
+    for (const kind of ['hero', 'catalog', 'apps', 'ledger', 'tokens']) {
+      if (out[`section:${lang}:${kind}`] == null) continue;
       const re = new RegExp(`(<!-- aks:${kind}:start -->)[\\s\\S]*?(<!-- aks:${kind}:end -->)`);
       if (!re.test(text)) throw new Error(`${f}: markers aks:${kind} not found`);
       text = text.replace(re, `$1\n${out[`section:${lang}:${kind}`]}\n$2`);
@@ -257,7 +355,7 @@ function main() {
     const p = join(root, f);
     const now = existsSync(p) ? readFileSync(p, 'utf8').replace(/\r\n/g, '\n') : null;
     if (now === content) continue;
-    if (args.includes('--check')) drift.push(f); else writeFileSync(p, content);
+    if (args.includes('--check')) drift.push(f); else { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, content); }
   }
   if (drift.length) { console.error(`generated files are out of date: ${drift.join(', ')}\nrun: npm run generate`); process.exit(1); }
   console.log(args.includes('--check') ? `generated files up to date (${Object.keys(files).length})` : `wrote ${Object.keys(files).length} generated files`);

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "ledger-vouchers-open-ketoan",
+  "entry_id": "vietnam-accounting",
+  "title": {
+    "en": "Vouchers to an append-only ledger with Open-Kế toán",
+    "vi": "Chứng từ vào sổ cái chỉ thêm với Open-Kế toán"
+  },
+  "route": "existing-app",
+  "scope": {
+    "en": "Open-Kế toán's own tests for ledger flow (posting, append-only ledger), receipt / payment vouchers and lots on a fresh Postgres, run the way its CI prepares them. Synthetic data; no accountant acceptance.",
+    "vi": "Test của chính Open-Kế toán cho luồng sổ cái (ghi sổ, sổ chỉ thêm), phiếu thu / chi và lô hàng trên Postgres mới, chuẩn bị như CI của dự án. Dữ liệu giả; chưa có kế toán nghiệm thu."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/open-ketoan",
+      "commit": "39a864178d58099ad47e6f3e53206b197dc0c7f8",
+      "path": "apps/api/test/ledger-flow.test.ts"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.12 or newer",
+    "Docker for a throwaway Postgres 16 with user ketoan and database ketoan_test",
+    "Environment as in the upstream CI test job: NODE_ENV=test, JWT_SECRET (16+ characters), ENABLED_MODULES=*, TZ=Asia/Ho_Chi_Minh"
+  ],
+  "steps": [
+    {
+      "text": "Clone the pinned commit and install.",
+      "command": "git clone https://github.com/hoanganh8389/open-ketoan && cd open-ketoan && npm ci"
+    },
+    {
+      "text": "Start a throwaway Postgres 16 and set DATABASE_URL to it.",
+      "command": "docker run -d --name ketoan-test-pg -e POSTGRES_USER=ketoan -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=ketoan_test -p 127.0.0.1:55643:5432 postgres:16-alpine"
+    },
+    {
+      "text": "Build the two packages the tests import from dist, then seed, as the upstream CI does.",
+      "command": "npm run build -w @ketoan/contracts && npm run build -w @bizcity/mua-hang-domain && npm run db:seed"
+    },
+    {
+      "text": "Run the ledger, voucher and lot tests from apps/api.",
+      "command": "npx vitest run test/ledger-flow.test.ts test/voucher.test.ts test/lo-hang.test.ts"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "Ledger-flow tests pass, including the database refusing an edit to a posted ledger line."
+    },
+    {
+      "id": "AT-2",
+      "text": "Receipt and payment voucher tests pass."
+    },
+    {
+      "id": "AT-3",
+      "text": "Lot tests pass."
+    },
+    {
+      "id": "AT-4",
+      "text": "No test in the three files is skipped."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "passed",
+  "status": "demo-verified",
+  "evidence_refs": [
+    "cases/case-20261215-ledger-vouchers-open-ketoan-run2/case.json",
+    "cases/case-20261215-ledger-vouchers-open-ketoan-run1/case.json"
+  ],
+  "silk_refs": [
+    "inventory.fefo-picking"
+  ],
+  "known_gaps": [
+    "With DB_SET_ROLE=ketoan_app (as the upstream CI test step sets it) one append-only test fails: the edit is refused with \"permission denied\" before the trigger, not with the expected message. Passes as the database owner. Reported as an upstream gap, not fixed here.",
+    "Not timed against the 10-minute target: setup alone took about two minutes cold.",
+    "Tax compliance not certified; no accountant acceptance."
+  ]
+}

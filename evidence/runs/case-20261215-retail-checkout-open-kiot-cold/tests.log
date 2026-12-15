@@ -1,0 +1,68 @@
+
+ RUN  v2.1.5 <work>/app
+
+(node:32972) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 báo giá (máy chủ tính tiền) > G01 một dòng VAT 8%: 430.000 = 398.148 + 31.852, không ghi gì
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 báo giá (máy chủ tính tiền) > thu ngân không được giảm giá tay
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 xác nhận đơn (một giao dịch) > G01 ghi đủ: đơn, dòng, thanh toán, kho −1, đầu phiếu, phiên bản chứng từ, sự kiện outbox
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 xác nhận đơn (một giao dịch) > G06 TM 230.000 (đưa 250.000) + QR 200.000 + một dòng quà: thối 20.000, quà 0 đồng vẫn xuất kho
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 xác nhận đơn (một giao dịch) > G08 gửi lại cùng khoá (bấm đôi / mạng chập): cùng biên nhận, chỉ một đơn
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 xác nhận đơn (một giao dịch) > G09 hai thu ngân cùng bán món cuối: một đơn thành, một đơn báo thiếu tồn; tồn không âm
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 xác nhận đơn (một giao dịch) > thanh toán lệch tổng, giá đổi so với màn hình: từ chối, không ghi
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 xác nhận đơn (một giao dịch) > cửa hàng B không bán được hàng / quầy của cửa hàng A
+ ✓ apps/api/test/ban-hang.test.ts > P3-1 G09 tranh chấp tồn ở tầng CSDL > A giữ khoá món cuối; B chờ rồi báo thiếu tồn; tồn dừng ở 0 668ms
+(node:36716) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 màn thuế suất mặt hàng > quản lý khai R08; khai lần hai cho cùng mặt hàng bị chặn
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 màn thuế suất mặt hàng > mặt hàng lạ / mã thuế lạ bị từ chối; cửa hàng khác không gắn được mặt hàng của A
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 màn giá bán > giá công ty cho Lon, giá chi nhánh cho Lốc_6; ĐVT không thuộc mặt hàng bị từ chối
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 màn giá bán > một giá cho mỗi (mặt hàng, ĐVT, phạm vi)
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 màn giá bán > thu ngân xem được, không sửa được
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 màn giá bán > sửa sang ĐVT không thuộc mặt hàng ⇒ 400; sửa trùng khoá (mặt hàng, ĐVT, phạm vi) ⇒ 4xx, không 500
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 bán bằng giá / thuế khai trên màn (không SQL tay) > báo giá theo DM14: hàng thường quy đổi giá chi nhánh; bật hàng chính ⇒ chỉ giá công ty; sửa giá ⇒ báo giá đổi theo
+ ✓ apps/api/test/gia-thue.test.ts > P2-6 bán bằng giá / thuế khai trên màn (không SQL tay) > menu của quản lý có hai màn mới
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L01 Đơn bán mẫu của bridge: 3 cái 25.000đ (8%) + 2 lốc_6 lon 10.000đ (8%) chiết khấu, tổng 193.920
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L02 Đơn React dự phòng: 2 hộp × 108.000đ (8%) giảm CTKM 10.800đ, chia tiền 100.000 tiền mặt + 105.200 QR
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L03 Hoàn tiền làm tròn luỹ kế: dòng 1.330.000đ, SL 3, trả 1 + 1 + 1
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L04 Làm tròn từng dòng rồi mới cộng: 46.000 + 36.000 + 36.000 + 64.000 gồm 8% = 182.000
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 1 hàng chính: chi nhánh {"Hộp":"7500","Lốc_4":"29000"} · công ty {"Hộp":"8500","Lốc_4":"32000"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 2 hàng chính: chi nhánh {"Hộp":"7500"} · công ty {"Lốc_4":"32000"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 3 hàng chính: chi nhánh {} · công ty {"Hộp":"9000","Lốc_4":"32000"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 4 hàng chính: chi nhánh {"Hộp":"7500","Lốc_4":"29000","Thùng_24":"170000"} · công ty {}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 5 hàng chính: chi nhánh {"Hộp":"7500"} · công ty {"Hộp":"0"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 6 hàng thường: chi nhánh {"Hộp":"7500"} · công ty {"Hộp":"8500"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 7 hàng thường: chi nhánh {"Lốc_4":"30000"} · công ty {"Hộp":"8000"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 8 hàng thường: chi nhánh {} · công ty {"Hộp":"8000"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 9 hàng thường: chi nhánh {"Hộp":"0"} · công ty {"Lốc_4":"32000"}
+ ✓ packages/retail-kernel/test/golden.test.ts > golden hệ cũ (tests/golden/legacy) > G-L05 ca 10 hàng thường: chi nhánh {} · công ty {}
+ ✓ packages/retail-kernel/test/golden.test.ts > ví dụ vàng open-ketoan (tests/golden/ketoan) — không sửa số mẫu > ban-hang.json: mỗi dòng ra đúng amountBeforeTax + taxAmount, tổng khớp
+ ✓ packages/retail-kernel/test/golden.test.ts > ví dụ vàng open-ketoan (tests/golden/ketoan) — không sửa số mẫu > tra-hang-ban.json: mỗi dòng ra đúng amountBeforeTax + taxAmount, tổng khớp
+ ✓ packages/retail-kernel/test/golden.test.ts > biên và lỗi > KCT và 0%: thuế 0, mã khác nhau
+ ✓ packages/retail-kernel/test/golden.test.ts > biên và lỗi > không nhận số kiểu mũ / hex / quá số lẻ
+ ✓ packages/retail-kernel/test/golden.test.ts > biên và lỗi > chiết khấu lớn hơn thành tiền ⇒ lỗi, không ra âm
+ ✓ packages/retail-kernel/test/golden.test.ts > biên và lỗi > thuế suất lẻ (3.5%) không có mã kế toán ⇒ lỗi rõ
+ ✓ packages/retail-kernel/test/golden.test.ts > biên và lỗi > trả vượt số đã bán ⇒ lỗi
+ ✓ packages/retail-kernel/test/golden.test.ts > biên và lỗi > số rất lớn không mất chính xác (vượt 2^53)
+ ✓ packages/retail-kernel/test/golden.test.ts > giá DM14 — biên > Lốc_3 = 10.000 ⇒ Hộp = 3333.3333 (4 số lẻ, làm tròn nửa xa 0)
+ ✓ packages/retail-kernel/test/golden.test.ts > giá DM14 — biên > tỉ lệ ĐVT 0 ⇒ lỗi rõ
+(node:32740) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ apps/api/test/danh-muc.test.ts > P2-2a danh mục cục bộ (@bizcity/catalog) > quản lý tạo mặt hàng: item_id là ULID bất biến (SPINE), ĐVT gốc Lon
+ ✓ apps/api/test/danh-muc.test.ts > P2-2a danh mục cục bộ (@bizcity/catalog) > thêm ĐVT quy đổi Lốc_6 = 6 Lon
+ ✓ apps/api/test/danh-muc.test.ts > P2-2a danh mục cục bộ (@bizcity/catalog) > lần ghi đầu ⇒ đơn vị là chủ dữ liệu LOCAL của trục hàng (bất biến S-2)
+ ✓ apps/api/test/danh-muc.test.ts > P2-2a danh mục cục bộ (@bizcity/catalog) > thu ngân xem được danh mục (tìm hàng khi bán) nhưng không sửa
+ ✓ apps/api/test/danh-muc.test.ts > P2-2a danh mục cục bộ (@bizcity/catalog) > cửa hàng B không thấy hàng của cửa hàng A
+ ✓ apps/api/test/danh-muc.test.ts > P2-2a danh mục cục bộ (@bizcity/catalog) > menu của quản lý có các màn danh mục (web tự hiện, không sửa web)
+ ✓ packages/retail-kernel/test/quote.test.ts > P3-1 quoteSale > G01 một dòng VAT 8%: 430.000 = 398.148 + 31.852 (khớp ban-hang.json)
+ ✓ packages/retail-kernel/test/quote.test.ts > P3-1 quoteSale > ĐVT quy đổi lấy giá DM14 (Lốc_6 = 6 × 430.000), số lượng quy về Lon
+ ✓ packages/retail-kernel/test/quote.test.ts > P3-1 quoteSale > quà tặng: 0 đồng, vẫn xuất kho
+ ✓ packages/retail-kernel/test/quote.test.ts > P3-1 quoteSale > lỗi nói đúng dòng: không giá, ĐVT lạ, SL 0, trùng dòng, hàng không bán
+ ✓ packages/retail-kernel/test/quote.test.ts > P3-1 settlePayments > G06 TM 230.000 (khách đưa 250.000) + QR 200.000 cho 430.000: thối 20.000
+ ✓ packages/retail-kernel/test/quote.test.ts > P3-1 settlePayments > thiếu / thừa tiền, phương thức lạ, tiền khách đưa ở QR đều bị từ chối
+
+ Test Files  5 passed (5)
+      Tests  53 passed (53)
+   Start at  19:33:41
+   Duration  17.22s (transform 423ms, setup 0ms, collect 543ms, tests 14.20s, environment 2ms, prepare 994ms)
+

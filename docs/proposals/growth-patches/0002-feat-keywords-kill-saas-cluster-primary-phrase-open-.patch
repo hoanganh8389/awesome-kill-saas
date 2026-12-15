@@ -1,0 +1,42 @@
+From 01470ef06d8fb532cb03bcca05fd40b7005b3cd0 Mon Sep 17 00:00:00 2001
+From: Johnny Chu <redacted>
+Date: Tue, 15 Dec 2026 19:53:52 +0700
+Subject: [PATCH 2/3] feat(keywords): kill-saas cluster, primary phrase "open
+ source SaaS alternatives"
+
+---
+ registry/keywords.json | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/registry/keywords.json b/registry/keywords.json
+index 7019fc2..09ef4e1 100644
+--- a/registry/keywords.json
++++ b/registry/keywords.json
+@@ -601,6 +601,24 @@
+         "tracking-open-library",
+         "opensilk-growth"
+       ]
++    },
++    {
++      "id": "kill-saas",
++      "group": {
++        "en": "Owning the software you rent",
++        "vi": "Tự làm chủ phần mềm đang thuê"
++      },
++      "primary": "open source SaaS alternatives",
++      "supporting": [
++        "10 minutes. Kill one SaaS. If you want.",
++        "kill the subscription, not the software",
++        "self-hosted SaaS alternatives",
++        "replace rented business software",
++        "executable awesome list"
++      ],
++      "targets": [
++        "awesome-kill-saas"
++      ]
+     }
+   ]
+ }
+-- 
+2.55.0.windows.3
+

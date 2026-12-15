@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "vietnam-accounting",
-  "category": "finance",
+  "category": "accounting",
   "workflow": {
     "en": "Vietnamese double-entry bookkeeping",
     "vi": "Kế toán kép theo chuẩn Việt Nam"
@@ -10,8 +10,8 @@
     "MISA"
   ],
   "scope": {
-    "en": "Vouchers to ledger through one intake, reconciliation. Production use needs an accountant's acceptance.",
-    "vi": "Chứng từ vào sổ qua một cửa, đối chiếu. Dùng thật cần kế toán nghiệm thu."
+    "en": "Vouchers to an append-only ledger through one intake; lots. Production use needs an accountant's acceptance.",
+    "vi": "Chứng từ vào sổ cái chỉ thêm qua một cửa; lô hàng. Dùng thật cần kế toán nghiệm thu."
   },
   "inputs": [
     "subscription",
@@ -27,7 +27,7 @@
         "class": "osi",
         "source": "GitHub API license + LICENSE file, read 2026-12-15"
       },
-      "note": "Vietnamese double-entry accounting kernel, one ledger intake. Period close partial, FIFO costing planned per README."
+      "note": "Vietnamese double-entry kernel, one ledger intake (bizcity_ledger_intake@1). Ledger, voucher and lot tests run at the pinned commit (one append-only test fails under the app database role; see the cases)."
     },
     {
       "name": "ERPNext",
@@ -39,12 +39,27 @@
         "source": "GitHub API license + LICENSE file, read 2026-12-15"
       },
       "note": "ERP: accounting, stock, sales, purchasing, manufacturing."
+    },
+    {
+      "name": "GnuCash",
+      "url": "https://github.com/Gnucash/gnucash",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Desktop double-entry accounting; no Vietnamese chart of accounts out of the box."
     }
   ],
-  "recipe_ids": [],
-  "status": "candidate",
+  "recipe_ids": [
+    "ledger-vouchers-open-ketoan"
+  ],
+  "status": "demo-verified",
   "source_reviewed_on": "2026-12-15",
-  "evidence_refs": [],
+  "evidence_refs": [
+    "cases/case-20261215-ledger-vouchers-open-ketoan-run2/case.json"
+  ],
   "known_gaps": [
     "No MISA parity claim.",
     "Period close partial and FIFO costing planned upstream.",

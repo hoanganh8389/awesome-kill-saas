@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "open-kiot",
+  "name": "Open-Kiot",
+  "url": "https://github.com/hoanganh8389/open-kiot",
+  "promise": "sales",
+  "domains": [
+    "pos-sales"
+  ],
+  "license": {
+    "spdx": "GPL-2.0-or-later",
+    "class": "osi",
+    "source": "GitHub API license + LICENSE file, read 2026-12-15"
+  },
+  "scope": {
+    "en": "Retail counter on OpenSilk: tills, catalog and units, price lists and tax rates, quote and payment settlement, one-transaction sale with stock movement.",
+    "vi": "Quầy bán lẻ trên OpenSilk: quầy, danh mục và đơn vị, bảng giá và thuế suất, tính tiền và thanh toán, bán trong một giao dịch có trừ kho."
+  },
+  "adoption": {
+    "use": "API and admin screens for tills, catalog, prices and taxes; no checkout screen yet.",
+    "configure": "Tills, price lists, tax rates, negative-stock policy.",
+    "extend": "Actions kiot.sale.quote / confirm; outbox event to accounting.",
+    "build": "Checkout screen and the ledger sender are the open gaps."
+  },
+  "release": {
+    "version": "0.0.0",
+    "commit": "5d788aac142aab12cd9107090efc466a8038d7cf",
+    "opensilk": "0.8.1 (sha256 in opensilk.lock.json)",
+    "note": "No release yet. README and bizcity.app.json still describe sale as planned; code and tests have it."
+  },
+  "quickstart": [
+    {
+      "text": "Install and start Postgres.",
+      "command": "corepack enable pnpm && pnpm install && docker compose up -d db"
+    },
+    {
+      "text": "Migrate, seed and run API (:8130) and web (:5180).",
+      "command": "pnpm api:migrate && pnpm api:seed && pnpm api:dev"
+    },
+    {
+      "text": "Tests.",
+      "command": "pnpm test"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Tills (quầy)",
+      "status": "ready",
+      "source": "modules/quay/module.ts",
+      "tests": "apps/api/test/quay.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Catalog and units",
+      "status": "ready",
+      "source": "apps/api/src/catalog.ts",
+      "tests": "apps/api/test/danh-muc.test.ts",
+      "verified_by": "case-20261215-retail-checkout-open-kiot-cold"
+    },
+    {
+      "name": "Price lists and tax rates",
+      "status": "ready",
+      "source": "packages/retail-kernel/src/price-list.ts",
+      "tests": "apps/api/test/gia-thue.test.ts",
+      "verified_by": "case-20261215-retail-checkout-open-kiot-cold"
+    },
+    {
+      "name": "Quote and payment settlement",
+      "status": "ready",
+      "source": "packages/retail-kernel/src/quote.ts, money.ts",
+      "tests": "packages/retail-kernel/test/quote.test.ts, golden.test.ts",
+      "verified_by": "case-20261215-retail-checkout-open-kiot-cold"
+    },
+    {
+      "name": "Sale confirm in one transaction, idempotent",
+      "status": "ready",
+      "source": "apps/api/src/actions/ban-hang.ts",
+      "tests": "apps/api/test/ban-hang.test.ts (G01, G06, G08, G09)",
+      "verified_by": "case-20261215-retail-checkout-open-kiot-cold"
+    },
+    {
+      "name": "Stock movements and negative-stock policy",
+      "status": "ready",
+      "source": "apps/api/src/actions/ton-kho.ts",
+      "tests": "apps/api/test/ton-kho.test.ts, chinh-sach-ton.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Checkout screen",
+      "status": "planned",
+      "source": null,
+      "tests": null,
+      "verified_by": null
+    },
+    {
+      "name": "Sale to ledger (sender)",
+      "status": "planned",
+      "source": "outbox row written; sender in docs/phases/ROADMAP.md P4",
+      "tests": null,
+      "verified_by": null
+    },
+    {
+      "name": "Returns, shifts, cash drawer; orders from Cake",
+      "status": "planned",
+      "source": "docs/phases/ROADMAP.md P5, P6",
+      "tests": null,
+      "verified_by": null
+    }
+  ],
+  "contracts": [
+    "bizcity_spine@1",
+    "bizcity_master_data@1"
+  ],
+  "silk_refs": [],
+  "integrations": [
+    {
+      "to": "open-ketoan",
+      "mechanism": "bizcity_ledger_intake@1 through the outbox",
+      "status": "planned"
+    },
+    {
+      "to": "open-cake",
+      "mechanism": "orders from Cake",
+      "status": "planned"
+    }
+  ],
+  "known_gaps": [
+    "No checkout screen.",
+    "Sales are not posted to accounting yet.",
+    "README lags the code.",
+    "No Business Silk published yet."
+  ],
+  "verification": {
+    "status": "passed",
+    "cases": [
+      "case-20261215-retail-checkout-open-kiot-cold"
+    ]
+  },
+  "reviewed_on": "2026-12-15"
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "bank-reconciliation-skill",
+  "entry_id": "bank-reconciliation",
+  "title": {
+    "en": "Bank reconciliation with the Awesome Kế toán skill",
+    "vi": "Đối chiếu ngân hàng với skill của Awesome Kế toán"
+  },
+  "route": "opensilk-capability",
+  "scope": {
+    "en": "The skill's own reconcile() on its synthetic statement and book CSV: critical golden cases, the documented difference, no auto-match of an ambiguous pair, inputs unchanged.",
+    "vi": "Hàm reconcile() của chính skill trên sao kê và sổ CSV giả: các ca vàng quan trọng, chênh lệch đã ghi, không tự khớp cặp mơ hồ, không sửa đầu vào."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/awesome-ke-toan",
+      "commit": "f34e53b88b66522ed9227b6130089cdc82177bfd",
+      "path": "skills/bank-reconciliation/SKILL.md"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22 or newer",
+    "Your own statement only after the synthetic run passes, and never shared outside your machine"
+  ],
+  "steps": [
+    {
+      "text": "Clone the pinned commit.",
+      "command": "git clone https://github.com/hoanganh8389/awesome-ke-toan"
+    },
+    {
+      "text": "Run the repository tests (no network, no database).",
+      "command": "node --test tests/*.test.mjs"
+    },
+    {
+      "text": "Ask your agent to use skills/bank-reconciliation on the example input and show the reconciliation statement before anything else.",
+      "command": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "All critical golden cases of the skill pass."
+    },
+    {
+      "id": "AT-2",
+      "text": "On the example input the difference is 6,992,250 and nothing is unexplained."
+    },
+    {
+      "id": "AT-3",
+      "text": "The ambiguous pair bank-L5,bank-L6 / book-L6,book-L7 is listed as ambiguous and not auto-matched."
+    },
+    {
+      "id": "AT-4",
+      "text": "Input files are byte-identical after the run."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "passed",
+  "status": "demo-verified",
+  "evidence_refs": [
+    "cases/case-20261215-bank-reconciliation-skill-cold/case.json"
+  ],
+  "silk_refs": [],
+  "known_gaps": [
+    "Fixture format only; other bank formats need mapping.",
+    "Produces a statement, not ledger postings."
+  ]
+}

@@ -1,0 +1,7 @@
+[1.1s] timer start; node v24.15.0; npm 11.12.1
+[13.2s] cloned hoanganh8389/open-ketoan at 39a864178d58099ad47e6f3e53206b197dc0c7f8
+[38.4s] npm install exit 0
+[43.3s] postgres ready on 127.0.0.1:55643 db ketoan_test
+[46.6s] tests exit 1:  Test Files no tests  Tests no tests 
+[47.4s] postgres container removed
+{"setup_seconds": 43.3, "total_seconds": 47.5, "install_exit": 0, "tests_exit": 1}

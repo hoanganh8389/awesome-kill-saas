@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "retail-checkout",
-  "category": "operations",
+  "category": "pos-sales",
   "workflow": {
     "en": "Sell at the counter and move stock",
     "vi": "Bán tại quầy và trừ kho"
@@ -11,8 +11,8 @@
     "Sapo"
   ],
   "scope": {
-    "en": "Sale, payment, stock movement and ledger posting, each checked. Not claimed until all are exercised.",
-    "vi": "Bán, thanh toán, trừ kho, hạch toán, kiểm từng bước. Chưa khẳng định khi chưa chạy đủ."
+    "en": "Counter sale: quote, payment settlement and stock decrement in one transaction. Ledger posting is a separate link, checked separately.",
+    "vi": "Bán tại quầy: tính tiền, thanh toán và trừ kho trong một giao dịch. Hạch toán là mắt xích riêng, kiểm riêng."
   },
   "inputs": [
     "subscription"
@@ -27,7 +27,7 @@
         "class": "osi",
         "source": "GitHub API license + LICENSE file, read 2026-12-15"
       },
-      "note": "Server-side sale actions and tests exist in code; no checkout screen yet; sales not yet posted to accounting. README still says checkout planned."
+      "note": "Sale confirm (one transaction, idempotent, last-unit race) tested on Postgres at the pinned commit; no checkout screen yet; sales not yet posted to accounting (outbox row only). README still says checkout planned."
     },
     {
       "name": "Open-POS",
@@ -50,14 +50,40 @@
         "source": "GitHub API license + LICENSE file, read 2026-12-15"
       },
       "note": "This repository is LGPLv3; Odoo Enterprise modules are separate and proprietary."
+    },
+    {
+      "name": "Open Source POS",
+      "url": "https://github.com/opensourcepos/opensourcepos",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Web POS with inventory, receipts and reports (PHP)."
+    },
+    {
+      "name": "NexoPOS",
+      "url": "https://github.com/Blair2004/NexoPOS",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Laravel POS and inventory."
     }
   ],
-  "recipe_ids": [],
-  "status": "candidate",
+  "recipe_ids": [
+    "retail-checkout-open-kiot"
+  ],
+  "status": "demo-verified",
   "source_reviewed_on": "2026-12-15",
-  "evidence_refs": [],
+  "evidence_refs": [
+    "cases/case-20261215-retail-checkout-open-kiot-cold/case.json"
+  ],
   "known_gaps": [
-    "Open-Kiot: no checkout screen; sales not posted to accounting yet.",
-    "Open-POS: no license declared."
+    "Open-Kiot: no checkout screen; sale-to-ledger handoff is planned (P4).",
+    "Open-POS: no license declared; React app runs on a mock API."
   ]
 }

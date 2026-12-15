@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "receivables-aging",
+  "category": "accounting",
+  "workflow": {
+    "en": "Age receivables and chase overdue customers",
+    "vi": "Tuổi nợ phải thu và nhắc khách quá hạn"
+  },
+  "saas_examples": [
+    "MISA",
+    "QuickBooks",
+    "Xero"
+  ],
+  "scope": {
+    "en": "Aging buckets per customer from invoices and receipts; a list of overdue customers. Not dunning e-mails.",
+    "vi": "Nhóm tuổi nợ theo khách từ hoá đơn và phiếu thu; danh sách khách quá hạn. Không gồm gửi thư nhắc."
+  },
+  "inputs": [
+    "excel",
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Awesome Kế toán",
+      "url": "https://github.com/hoanganh8389/awesome-ke-toan",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "receivable-aging skill (tested upstream)."
+    },
+    {
+      "name": "Open-Kế toán",
+      "url": "https://github.com/hoanganh8389/open-ketoan",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Receivable items per document, debt confirmation and debt reports, with tests."
+    }
+  ],
+  "recipe_ids": [
+    "receivables-aging-skill"
+  ],
+  "status": "documented",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Not run by this repository yet."
+  ],
+  "source_reviewed_on": "2026-12-15"
+}

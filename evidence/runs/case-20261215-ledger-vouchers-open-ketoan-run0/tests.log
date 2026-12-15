@@ -1,0 +1,27 @@
+
+ RUN  v2.1.5 <work>/app/apps/api
+
+
+ Test Files  no tests
+      Tests  no tests
+   Start at  19:35:18
+   Duration  158ms (transform 60ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: Failed to resolve entry for package "@ketoan/contracts". The package may have incorrect main/module/exports specified in its package.json.
+ ❯ packageEntryFailure ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:46637:15
+ ❯ resolvePackageEntry ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:46634:3
+ ❯ tryNodeResolve ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:46450:16
+ ❯ ResolveIdContext.resolveId ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:46200:19
+ ❯ PluginContainer.resolveId ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49015:17
+ ❯ process.processTicksAndRejections node:internal/process/task_queues:104:5
+ ❯ TransformPluginContext.resolve ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:49175:15
+ ❯ normalizeUrl ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64034:26
+ ❯ ../../node_modules/vite/dist/node/chunks/dep-CB_7IfJ-.js:64173:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_RESOLVE_PACKAGE_ENTRY_FAIL', plugin: 'vite:import-analysis', id: '<work>/app/apps/api/src/ketoan-legacy-nap.ts', pluginCode: 'import "@ketoan/legacy/db-types";\nimport "@ketoan/contracts";\nimport { installKetoanLegacy } from "@ketoan/legacy/index";\nimport { existsSync } from "node:fs";\nimport path from "node:path";\nimport { fileURLToPath } from "node:url";\nimport { loadItemTypesFile } from "@bizcity/platform/core/item-types";\nimport { registerItemStepEvent } from "@bizcity/platform/core/item-events";\ninstallKetoanLegacy();\nexport const UIF_MODULE = "ketoan";\nexport const KHAI_BAO_LOAI = path.join(fileURLToPath(new URL("../../../", import.meta.url)), "bizcity.item-lifecycle.json");\nexport function napLoaiVatPham(file = KHAI_BAO_LOAI) {\n  if (!existsSync(file)) {\n    process.stderr.write(`[uif] CẢNH BÁO: thiếu ${path.basename(file)} — chưa nạp loại vật phẩm, chưa khai ${UIF_MODULE}.item.stepped (AC-6). Chép tệp khai vào gốc ứng dụng.\n`);\n    return [];\n  }\n  const keys = loadItemTypesFile(file);\n  registerItemStepEvent(UIF_MODULE);\n  return keys;\n}\nnapLoaiVatPham();\n' }
+
+
+

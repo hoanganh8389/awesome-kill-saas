@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "customer-care-history",
+  "category": "crm",
+  "workflow": {
+    "en": "One customer history across chat channels",
+    "vi": "Một lịch sử khách xuyên các kênh chat"
+  },
+  "saas_examples": [
+    "Pancake",
+    "Zendesk"
+  ],
+  "scope": {
+    "en": "Comments and messages from one person land on one customer with evidence; tags and assignment are recorded; nothing is edited in place.",
+    "vi": "Bình luận và tin nhắn của cùng một người về một khách có bằng chứng; gắn nhãn và giao việc được ghi lại; không sửa đè."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Open Cake",
+      "url": "https://github.com/hoanganh8389/open-cake",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Append-only touch ledger, identity merge/split with evidence, Hub intake; tested with the identity cases. Channels run through a Hub; Zalo not run end to end."
+    },
+    {
+      "name": "Chatwoot",
+      "url": "https://github.com/chatwoot/chatwoot",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "open-core",
+        "source": "LICENSE file read 2026-12-15: MIT except the enterprise folder"
+      },
+      "note": "Shared inbox with contact history."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Facebook / Zalo intake through a real Hub not exercised here; the cases sign Hub payloads in tests.",
+    "Covered in part by recipe crm-contacts-open-cake (its own entry); no recipe of its own yet."
+  ],
+  "source_reviewed_on": "2026-12-15"
+}

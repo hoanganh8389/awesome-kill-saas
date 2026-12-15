@@ -1,0 +1,55 @@
+
+ RUN  v2.1.5 <work>/app
+
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · ca vàng G1–G4 qua một cửa > bình luận → trả lời riêng → tin Fanpage: MỘT contact_id, PSID ghép bằng bằng chứng trả lời riêng
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · ca vàng G1–G4 qua một cửa > chưa có trả lời riêng của shop ⇒ không ghép, tạo khách mới (không tin privateReplyOf suông)
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · ca vàng G1–G4 qua một cửa > trùng tên KHÔNG ghép (R-CAKE-ID-2)
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · ca vàng G1–G4 qua một cửa > số điện thoại đã xác minh ⇒ ghép proven_phone
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · một cửa: phát lại, phiên bản, quay lui > phát lại 1000 lần ⇒ 0 dòng sổ mới 980ms
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · một cửa: phát lại, phiên bản, quay lui > phiên bản mới ⇒ đúng 1 dòng đảo + 1 dòng mới, bản cũ được lưu; phiên bản cũ ⇒ CAKE_TOUCH_VERSION_STALE và không ghi gì
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · một cửa: phát lại, phiên bản, quay lui > sai khuôn ⇒ không lưu gì; tin ra cho hội thoại chưa có ⇒ lỗi và quay lui sạch
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · một cửa: phát lại, phiên bản, quay lui > dòng sổ không sửa được (SC-CAKE-1) và mỗi dòng chỉ đảo một lần
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · lệnh của nhân viên: nhãn, giao việc > gắn / gỡ nhãn ⇒ dòng sổ kind=tag chỉ khi thực sự đổi; nhãn = dẫn xuất (dựng lại khớp)
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · lệnh của nhân viên: nhãn, giao việc > giao hội thoại ⇒ người phụ trách + dòng sổ kind=assign; giao lại cùng người ⇒ không ghi thêm
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · ghép / tách và dẫn xuất > ghép có người xác nhận ⇒ chuyển danh tính + hội thoại; tách lại khôi phục; contact_state luôn khớp dựng lại
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · gửi tin ra kênh và báo giao > gửi ⇒ 1 dòng sổ ra + tin "đang gửi" mang khoá lệnh; delivery.updated (commandKey) ⇒ đổi trạng thái + gắn mã thật, không thêm dòng; phát lại không đổi
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · gửi tin ra kênh và báo giao > tin shop gửi từ điện thoại (v1 message.sent) rồi báo giao v2 ⇒ vẫn đúng 1 lượt chạm, không đảo
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · gửi tin ra kênh và báo giao > báo giao cho tin không có trong Cake ⇒ chỉ lưu sự việc, không dòng sổ
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · hồ sơ, nhóm, thu hồi (0.2) > tin có tên + ảnh ⇒ danh tính có ảnh; profile.updated đổi tên ⇒ tên khách theo kênh; không thêm dòng sổ
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · hồ sơ, nhóm, thu hồi (0.2) > nhân viên đã sửa tên (nameSource staff) ⇒ kênh đổi tên không ghi đè tên khách, chỉ đổi tên danh tính
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · hồ sơ, nhóm, thu hồi (0.2) > đồng bộ danh bạ (backfill) ⇒ tạo khách asserted cho người chưa nhắn; người lạ đổi hồ sơ không backfill ⇒ bỏ qua
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · hồ sơ, nhóm, thu hồi (0.2) > nhóm: tin nhóm mang thread.info ⇒ hội thoại có tên / ảnh / số thành viên; thread.updated đổi ⇒ cập nhật; nhóm chưa có hội thoại ⇒ bỏ qua
+ ✓ packages/care-kernel/test/kernel.test.ts > MemoryRepo · hồ sơ, nhóm, thu hồi (0.2) > trích dẫn + @nhắc lưu theo tin; thu hồi (v2 revoked) ⇒ xoá nội dung, ghi giờ thu hồi, sổ giữ nguyên (không đảo)
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · ca vàng G1–G4 qua một cửa > bình luận → trả lời riêng → tin Fanpage: MỘT contact_id, PSID ghép bằng bằng chứng trả lời riêng
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · ca vàng G1–G4 qua một cửa > chưa có trả lời riêng của shop ⇒ không ghép, tạo khách mới (không tin privateReplyOf suông)
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · ca vàng G1–G4 qua một cửa > trùng tên KHÔNG ghép (R-CAKE-ID-2)
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · ca vàng G1–G4 qua một cửa > số điện thoại đã xác minh ⇒ ghép proven_phone
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · một cửa: phát lại, phiên bản, quay lui > phát lại 50 lần ⇒ 0 dòng sổ mới 442ms
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · một cửa: phát lại, phiên bản, quay lui > phiên bản mới ⇒ đúng 1 dòng đảo + 1 dòng mới, bản cũ được lưu; phiên bản cũ ⇒ CAKE_TOUCH_VERSION_STALE và không ghi gì
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · một cửa: phát lại, phiên bản, quay lui > sai khuôn ⇒ không lưu gì; tin ra cho hội thoại chưa có ⇒ lỗi và quay lui sạch
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · một cửa: phát lại, phiên bản, quay lui > dòng sổ không sửa được (SC-CAKE-1) và mỗi dòng chỉ đảo một lần
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · lệnh của nhân viên: nhãn, giao việc > gắn / gỡ nhãn ⇒ dòng sổ kind=tag chỉ khi thực sự đổi; nhãn = dẫn xuất (dựng lại khớp)
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · lệnh của nhân viên: nhãn, giao việc > giao hội thoại ⇒ người phụ trách + dòng sổ kind=assign; giao lại cùng người ⇒ không ghi thêm
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · ghép / tách và dẫn xuất > ghép có người xác nhận ⇒ chuyển danh tính + hội thoại; tách lại khôi phục; contact_state luôn khớp dựng lại
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · gửi tin ra kênh và báo giao > gửi ⇒ 1 dòng sổ ra + tin "đang gửi" mang khoá lệnh; delivery.updated (commandKey) ⇒ đổi trạng thái + gắn mã thật, không thêm dòng; phát lại không đổi
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · gửi tin ra kênh và báo giao > tin shop gửi từ điện thoại (v1 message.sent) rồi báo giao v2 ⇒ vẫn đúng 1 lượt chạm, không đảo
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · gửi tin ra kênh và báo giao > báo giao cho tin không có trong Cake ⇒ chỉ lưu sự việc, không dòng sổ
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · hồ sơ, nhóm, thu hồi (0.2) > tin có tên + ảnh ⇒ danh tính có ảnh; profile.updated đổi tên ⇒ tên khách theo kênh; không thêm dòng sổ
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · hồ sơ, nhóm, thu hồi (0.2) > nhân viên đã sửa tên (nameSource staff) ⇒ kênh đổi tên không ghi đè tên khách, chỉ đổi tên danh tính
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · hồ sơ, nhóm, thu hồi (0.2) > đồng bộ danh bạ (backfill) ⇒ tạo khách asserted cho người chưa nhắn; người lạ đổi hồ sơ không backfill ⇒ bỏ qua
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · hồ sơ, nhóm, thu hồi (0.2) > nhóm: tin nhóm mang thread.info ⇒ hội thoại có tên / ảnh / số thành viên; thread.updated đổi ⇒ cập nhật; nhóm chưa có hội thoại ⇒ bỏ qua
+ ✓ apps/api/test/care.pg.test.ts > PgCareRepo > PgCareRepo · hồ sơ, nhóm, thu hồi (0.2) > trích dẫn + @nhắc lưu theo tin; thu hồi (v2 revoked) ⇒ xoá nội dung, ghi giờ thu hồi, sổ giữ nguyên (không đảo)
+(node:2512) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ apps/api/test/inbox.http.test.ts > cổng nhận Hub + hộp thư / danh bạ trên Postgres > cổng nhận: chữ ký đúng ⇒ accepted; phát lại ⇒ unchanged; sai khoá / chữ ký / lệch giờ / hợp đồng ⇒ bị chặn
+ ✓ apps/api/test/inbox.http.test.ts > cổng nhận Hub + hộp thư / danh bạ trên Postgres > ca vàng G1 qua API: bình luận + tin Fanpage của cùng người ⇒ MỘT khách, danh tính có bằng chứng trả lời riêng
+ ✓ apps/api/test/inbox.http.test.ts > cổng nhận Hub + hộp thư / danh bạ trên Postgres > gắn nhãn, giao việc, ghép (cần bằng chứng) và tách khách qua API
+ ✓ apps/api/test/inbox.http.test.ts > cổng nhận Hub + hộp thư / danh bạ trên Postgres > trả lời bình luận chưa có máy chủ ⇒ 501 CAKE_NOT_ON_SERVER (PHASE-008)
+ ✓ apps/api/test/inbox.http.test.ts > cổng nhận Hub + hộp thư / danh bạ trên Postgres > con trỏ: hội thoại (mới → cũ) và tin (trang mới nhất trước, lùi về cũ) khớp danh sách đầy đủ; con trỏ hỏng ⇒ 400
+ ✓ apps/api/test/inbox.http.test.ts > cổng nhận Hub + hộp thư / danh bạ trên Postgres > nhóm: tên / ảnh / số thành viên; tin nhóm có người gửi + ảnh; trích dẫn, @nhắc; thu hồi ⇒ nội dung rỗng + giờ thu hồi; danh bạ có ảnh
+
+ Test Files  3 passed (3)
+      Tests  44 passed (44)
+   Start at  19:32:54
+   Duration  12.85s (transform 1.11s, setup 0ms, collect 1.66s, tests 19.27s, environment 1ms, prepare 1.92s)
+

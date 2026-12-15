@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "crm-contacts-open-cake",
+  "entry_id": "crm-contacts",
+  "title": {
+    "en": "Shared customer list with Open Cake (identity and touch ledger)",
+    "vi": "Danh sách khách chung với Open Cake (định danh và sổ chạm khách)"
+  },
+  "route": "existing-app",
+  "scope": {
+    "en": "Open Cake's own identity cases: one contact_id per person across comment, private reply and page message; same name never merges; verified phone merges; merge and split with evidence; append-only touches. Synthetic data.",
+    "vi": "Các ca định danh của chính Open Cake: một contact_id cho một người qua bình luận, trả lời riêng và tin Fanpage; trùng tên không ghép; số điện thoại xác minh thì ghép; ghép / tách có bằng chứng; sổ chạm chỉ thêm. Dữ liệu giả."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/open-cake",
+      "commit": "d77a60dc6208255135486b0cc41927e237b2f1f9",
+      "path": "packages/care-kernel/src/identity.ts"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22.12 or newer and pnpm (corepack enable pnpm)",
+    "Docker for a throwaway Postgres 16",
+    "A test database name that contains \"test\" (the suite drops and recreates it)"
+  ],
+  "steps": [
+    {
+      "text": "Clone the pinned commit and install.",
+      "command": "git clone https://github.com/hoanganh8389/open-cake && cd open-cake && pnpm install --frozen-lockfile"
+    },
+    {
+      "text": "Start a throwaway Postgres 16.",
+      "command": "docker run -d --name cake-test-pg -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=cake_test -p 127.0.0.1:55641:5432 postgres:16-alpine"
+    },
+    {
+      "text": "Run the identity, Postgres repository and HTTP intake tests with TEST_DATABASE_URL pointing at that database.",
+      "command": "pnpm exec vitest run packages/care-kernel/test/kernel.test.ts apps/api/test/care.pg.test.ts apps/api/test/inbox.http.test.ts"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "Identity cases G1–G4 pass on the in-memory repository: one person across channels is one contact_id; same name alone never merges."
+    },
+    {
+      "id": "AT-2",
+      "text": "The same cases pass on Postgres, including append-only touches and merge / split with evidence."
+    },
+    {
+      "id": "AT-3",
+      "text": "The HTTP intake and directory tests pass on Postgres (signed intake accepted, replay unchanged, bad signature refused)."
+    },
+    {
+      "id": "AT-4",
+      "text": "No test in the three files is skipped."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "passed",
+  "status": "demo-verified",
+  "evidence_refs": [
+    "cases/case-20261215-crm-contacts-open-cake-cold/case.json"
+  ],
+  "silk_refs": [],
+  "known_gaps": [
+    "Runs the upstream tests, not a screen; the web app defaults to mock data.",
+    "No free-text contact search test; directory listing and identity lookup only.",
+    "No Silk document published by Open Cake yet."
+  ]
+}

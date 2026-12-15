@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "quotation",
-  "category": "sales",
+  "category": "pos-sales",
   "workflow": {
     "en": "Prepare customer quotations",
     "vi": "Lập báo giá cho khách"
@@ -51,6 +51,17 @@
         "source": "GitHub API license + LICENSE file, read 2026-12-15"
       },
       "note": "Invoices, estimates, payments."
+    },
+    {
+      "name": "Open Source POS",
+      "url": "https://github.com/opensourcepos/opensourcepos",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Includes quotes and invoices next to the POS."
     }
   ],
   "recipe_ids": [

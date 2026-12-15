@@ -10,7 +10,7 @@ export const SCHEMAS = loadSchemas(ROOT);
 /** A throwaway copy of the repository data, to mutate in a negative test. */
 export function copyRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'aks-'));
-  for (const p of ['catalog', 'recipes', 'cases', 'evidence', 'README.md', 'README.vi.md']) cpSync(join(ROOT, p), join(dir, p), { recursive: true });
+  for (const p of ['catalog', 'recipes', 'cases', 'evidence', 'benchmarks', 'README.md', 'README.vi.md']) cpSync(join(ROOT, p), join(dir, p), { recursive: true });
   return { dir, done: () => rmSync(dir, { recursive: true, force: true }) };
 }
 export function edit(dir, file, fn) {

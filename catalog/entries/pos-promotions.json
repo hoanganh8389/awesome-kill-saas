@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "pos-promotions",
+  "category": "pos-sales",
+  "workflow": {
+    "en": "Run counter promotions and discounts",
+    "vi": "Chạy khuyến mãi và giảm giá tại quầy"
+  },
+  "saas_examples": [
+    "KiotViet",
+    "Nhanh.vn"
+  ],
+  "scope": {
+    "en": "Rule-based discounts applied to a cart, with a refusal when a rule does not apply. Not loyalty points.",
+    "vi": "Giảm giá theo luật áp vào giỏ hàng, từ chối khi luật không áp được. Không gồm tích điểm."
+  },
+  "inputs": [
+    "subscription"
+  ],
+  "alternatives": [
+    {
+      "name": "Open-POS",
+      "url": "https://github.com/hoanganh8389/open-pos",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": null,
+        "class": "none-declared",
+        "source": "repository read 2026-12-15: no LICENSE file, no license line in plugin header"
+      },
+      "note": "pos-core promotion engine with golden tests; React app on a mock API. License must be declared before reuse."
+    },
+    {
+      "name": "Open-Kế toán",
+      "url": "https://github.com/hoanganh8389/open-ketoan",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "POS module with promotion tests (modules/pos)."
+    },
+    {
+      "name": "NexoPOS",
+      "url": "https://github.com/Blair2004/NexoPOS",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Coupons and discounts."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "evidence_refs": [],
+  "known_gaps": [
+    "Open-POS has no declared license."
+  ],
+  "source_reviewed_on": "2026-12-15"
+}

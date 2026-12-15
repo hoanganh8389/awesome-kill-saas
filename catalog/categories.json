@@ -2,10 +2,34 @@
   "schema": "aks_categories@1",
   "categories": [
     {
+      "id": "crm",
+      "domain": true,
+      "title": {
+        "en": "Customers — CRM and customer care",
+        "vi": "Khách hàng — CRM và chăm sóc khách"
+      }
+    },
+    {
+      "id": "pos-sales",
+      "domain": true,
+      "title": {
+        "en": "Sales — POS, quotes, catalog and pricing",
+        "vi": "Bán hàng — POS, báo giá, danh mục và giá"
+      }
+    },
+    {
+      "id": "accounting",
+      "domain": true,
+      "title": {
+        "en": "Numbers — accounting, invoices and reconciliation",
+        "vi": "Số liệu — kế toán, hoá đơn và đối chiếu"
+      }
+    },
+    {
       "id": "work",
       "title": {
-        "en": "Tasks, projects and files",
-        "vi": "Công việc, dự án và tệp"
+        "en": "Tasks and projects",
+        "vi": "Công việc và dự án"
       }
     },
     {
@@ -16,38 +40,24 @@
       }
     },
     {
-      "id": "sales",
-      "title": {
-        "en": "Sales, quotes and CRM",
-        "vi": "Bán hàng, báo giá và CRM"
-      }
-    },
-    {
-      "id": "finance",
-      "title": {
-        "en": "Invoices, accounting and ERP",
-        "vi": "Hoá đơn, kế toán và ERP"
-      }
-    },
-    {
       "id": "operations",
       "title": {
-        "en": "Inventory, retail and maintenance",
-        "vi": "Kho, bán lẻ và bảo trì"
+        "en": "Operations and maintenance",
+        "vi": "Vận hành và bảo trì"
       }
     },
     {
       "id": "people",
       "title": {
-        "en": "People and time",
-        "vi": "Nhân sự và thời gian"
+        "en": "People",
+        "vi": "Nhân sự"
       }
     },
     {
       "id": "support",
       "title": {
-        "en": "Customer support and messaging",
-        "vi": "Chăm sóc khách hàng và nhắn tin"
+        "en": "Customer support",
+        "vi": "Hỗ trợ khách hàng"
       }
     },
     {
@@ -62,13 +72,6 @@
       "title": {
         "en": "Automation and scheduling",
         "vi": "Tự động hoá và đặt lịch"
-      }
-    },
-    {
-      "id": "marketing",
-      "title": {
-        "en": "Marketing and analytics",
-        "vi": "Marketing và phân tích"
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "name": "awesome-kill-saas",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "An executable awesome list: open-source alternatives, AI skills and reproducible recipes to own one SaaS workflow. Kill the subscription. Not the software.",
   "type": "module",

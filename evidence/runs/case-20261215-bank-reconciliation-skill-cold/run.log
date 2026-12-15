@@ -1,0 +1,5 @@
+[0.1s] timer start; node v24.15.0
+[4.1s] cloned at f34e53b88b66522ed9227b6130089cdc82177bfd
+[13.8s] upstream tests exit 0: ℹ tests 315 ℹ pass 315 ℹ fail 0 ℹ skipped 0 
+[14.3s] AKS checks exit 0: {"AT-1":"pass (11 critical golden cases)","AT-2":"pass","AT-3":"pass"} ; AT-4 inputs unchanged: pass
+{"setup_seconds": 4.3, "total_seconds": 14.4, "upstream_exit": 0, "aks_exit": 0, "inputs_unchanged": true}

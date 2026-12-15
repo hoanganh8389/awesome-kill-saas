@@ -1,0 +1,312 @@
+{
+  "schema": "aks_market_entry@1",
+  "note": "Dated observations from vendor pages, 2026-12-15. null = not found. Not a parity claim. Human-readable: MARKET-ENTRY.md.",
+  "vendors": [
+    {
+      "id": "pancake",
+      "name": "Pancake",
+      "domain": "crm",
+      "geography": "VN",
+      "entry_price": null,
+      "currency": null,
+      "price_source": "https://pancake.vn/pricing",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/customer-care-history.json"
+      ],
+      "open_alternatives": [
+        "open-cake",
+        "chatwoot"
+      ]
+    },
+    {
+      "id": "getfly",
+      "name": "Getfly",
+      "domain": "crm",
+      "geography": "VN",
+      "entry_price": "521.000đ/month, 3 users, 12-month term",
+      "currency": "VND",
+      "price_source": "https://getfly.vn/bang-gia.html",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/crm-contacts.json",
+        "catalog/entries/sales-pipeline.json"
+      ],
+      "open_alternatives": [
+        "open-cake",
+        "twenty",
+        "krayin"
+      ]
+    },
+    {
+      "id": "misa-amis-crm",
+      "name": "MISA AMIS CRM",
+      "domain": "crm",
+      "geography": "VN",
+      "entry_price": "425.000 VNĐ/month, 5 users, min 12 months (vendor pages conflict)",
+      "currency": "VND",
+      "price_source": "https://amis.misa.vn/bang-gia-phan-mem-misa-amis-crm/",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/crm-contacts.json"
+      ],
+      "open_alternatives": [
+        "open-cake",
+        "suitecrm"
+      ]
+    },
+    {
+      "id": "hubspot",
+      "name": "HubSpot",
+      "domain": "crm",
+      "geography": "global",
+      "entry_price": "USD 20/seat/month list (promo 7–10)",
+      "currency": "USD",
+      "price_source": "https://www.hubspot.com/pricing/crm",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/crm-contacts.json",
+        "catalog/entries/sales-pipeline.json"
+      ],
+      "open_alternatives": [
+        "twenty",
+        "espocrm"
+      ]
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "domain": "crm",
+      "geography": "global",
+      "entry_price": "USD 25/user/month",
+      "currency": "USD",
+      "price_source": "https://www.salesforce.com/sales/pricing/",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/sales-pipeline.json"
+      ],
+      "open_alternatives": [
+        "suitecrm",
+        "frappe-crm"
+      ]
+    },
+    {
+      "id": "zoho-crm",
+      "name": "Zoho CRM",
+      "domain": "crm",
+      "geography": "global",
+      "entry_price": null,
+      "currency": null,
+      "price_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/crm-contacts.json"
+      ],
+      "open_alternatives": [
+        "espocrm",
+        "krayin"
+      ]
+    },
+    {
+      "id": "kiotviet",
+      "name": "KiotViet",
+      "domain": "pos-sales",
+      "geography": "VN",
+      "entry_price": "270.000đ (period not stated), 3 accounts, 1 branch",
+      "currency": "VND",
+      "price_source": "https://www.kiotviet.vn/phi-dich-vu",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/retail-checkout.json",
+        "catalog/entries/catalog-pricing.json"
+      ],
+      "open_alternatives": [
+        "open-kiot",
+        "opensourcepos"
+      ]
+    },
+    {
+      "id": "sapo",
+      "name": "Sapo",
+      "domain": "pos-sales",
+      "geography": "VN",
+      "entry_price": "170.000đ/month for 2+ years (249.000đ list, F&B)",
+      "currency": "VND",
+      "price_source": "https://www.sapo.vn/bang-gia.html",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/retail-checkout.json"
+      ],
+      "open_alternatives": [
+        "open-kiot",
+        "nexopos"
+      ]
+    },
+    {
+      "id": "nhanh",
+      "name": "Nhanh.vn",
+      "domain": "pos-sales",
+      "geography": "VN",
+      "entry_price": "250.000đ/store/month list",
+      "currency": "VND",
+      "price_source": "https://nhanh.vn/bang-gia",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/pos-promotions.json",
+        "catalog/entries/retail-checkout.json"
+      ],
+      "open_alternatives": [
+        "open-kiot"
+      ]
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "domain": "pos-sales",
+      "geography": "global",
+      "entry_price": "Plus USD 49/month/location (free plan exists)",
+      "currency": "USD",
+      "price_source": "https://squareup.com/us/en/point-of-sale/software/pricing",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/catalog-pricing.json"
+      ],
+      "open_alternatives": [
+        "opensourcepos"
+      ]
+    },
+    {
+      "id": "shopify-pos",
+      "name": "Shopify POS",
+      "domain": "pos-sales",
+      "geography": "global",
+      "entry_price": "POS Pro USD 89/month/location yearly + Shopify plan",
+      "currency": "USD",
+      "price_source": "https://www.shopify.com/pos/pricing",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/retail-checkout.json"
+      ],
+      "open_alternatives": [
+        "nexopos"
+      ]
+    },
+    {
+      "id": "lightspeed",
+      "name": "Lightspeed Retail",
+      "domain": "pos-sales",
+      "geography": "global",
+      "entry_price": "USD 89/month (period not stated)",
+      "currency": "USD",
+      "price_source": "https://www.lightspeedhq.com/pos/retail/pricing/",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/stock-lot-expiry.json"
+      ],
+      "open_alternatives": [
+        "inventree",
+        "open-ketoan"
+      ]
+    },
+    {
+      "id": "misa",
+      "name": "MISA (AMIS Kế toán, SME)",
+      "domain": "accounting",
+      "geography": "VN",
+      "entry_price": "3.650.000 VNĐ/year, 3 users (AMIS Starter)",
+      "currency": "VND",
+      "price_source": "https://amis.misa.vn/20355/bao-gia-phan-mem-ke-toan-online-misa-amis/",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/vietnam-accounting.json"
+      ],
+      "open_alternatives": [
+        "open-ketoan"
+      ]
+    },
+    {
+      "id": "fast",
+      "name": "FAST Accounting Online",
+      "domain": "accounting",
+      "geography": "VN",
+      "entry_price": "from 146.000đ/month prepaid (re-check: sessions disagree on source)",
+      "currency": "VND",
+      "price_source": "https://fast.com.vn/phan-mem-ke-toan-online/",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/vietnam-accounting.json"
+      ],
+      "open_alternatives": [
+        "open-ketoan",
+        "erpnext"
+      ]
+    },
+    {
+      "id": "easybooks",
+      "name": "EasyBooks",
+      "domain": "accounting",
+      "geography": "VN",
+      "entry_price": "1.000.000 vnđ/year + 1.000.000đ setup",
+      "currency": "VND",
+      "price_source": "https://easybooks.vn/bang-gia",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/invoicing.json"
+      ],
+      "open_alternatives": [
+        "open-ketoan",
+        "invoiceshelf"
+      ]
+    },
+    {
+      "id": "quickbooks",
+      "name": "QuickBooks Online",
+      "domain": "accounting",
+      "geography": "global",
+      "entry_price": "$38/month list",
+      "currency": "USD",
+      "price_source": "https://quickbooks.intuit.com/pricing/",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/bank-reconciliation.json"
+      ],
+      "open_alternatives": [
+        "gnucash"
+      ]
+    },
+    {
+      "id": "xero",
+      "name": "Xero",
+      "domain": "accounting",
+      "geography": "global",
+      "entry_price": "USD 27/month usual",
+      "currency": "USD",
+      "price_source": "https://www.xero.com/us/pricing-plans/",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/bank-reconciliation.json",
+        "catalog/entries/receivables-aging.json"
+      ],
+      "open_alternatives": [
+        "gnucash",
+        "awesome-ke-toan"
+      ]
+    },
+    {
+      "id": "freshbooks",
+      "name": "FreshBooks",
+      "domain": "accounting",
+      "geography": "global",
+      "entry_price": "USD 23/month list",
+      "currency": "USD",
+      "price_source": "https://www.freshbooks.com/pricing",
+      "accessed": "2026-12-15",
+      "catalog_entries": [
+        "catalog/entries/invoicing.json"
+      ],
+      "open_alternatives": [
+        "invoiceshelf"
+      ]
+    }
+  ]
+}

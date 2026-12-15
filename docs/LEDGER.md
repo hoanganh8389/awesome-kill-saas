@@ -10,12 +10,16 @@ A projection of the opt-in case files in [cases/](../cases/). Git history is the
 
 | Measure | Value |
 | --- | --- |
-| Cases recorded | 4 (4 synthetic demos, 0 pilots, 0 replacements) |
-| Passed / failed or blocked | 3 / 1 |
+| Cases recorded | 10 (10 synthetic demos, 0 pilots, 0 replacements) |
+| Passed / failed or blocked | 7 / 3 |
+| Run time, command to last check: bank-reconciliation-skill (cold start) | n=1, p50 14 s, p90 14 s, not passed 0 |
+| Run time, command to last check: crm-contacts-open-cake (cold start) | n=1, p50 45 s, p90 45 s, not passed 0 |
+| Run time, command to last check: ledger-vouchers-open-ketoan (cold start) | n=3, p50 3.0 min, p90 3.0 min, not passed 2 |
 | Run time, command to last check: quotation-from-screenshot (cold start) | n=1, p50 27 s, p90 27 s, not passed 0 |
+| Run time, command to last check: retail-checkout-open-kiot (cold start) | n=1, p50 39 s, p90 39 s, not passed 0 |
 | Run time, command to last check: task-tracker-html (cold start) | n=2, p50 9 s, p90 9 s, not passed 1 |
 | Run time, command to last check: task-tracker-html (warm start) | n=1, p50 7 s, p90 7 s, not passed 0 |
-| Passing runs within the recipe's challenge target | 3 |
+| Passing runs within the recipe's challenge target | 7 |
 | Confirmed replacements (independent / self-reported) | 0 / 0 |
 | Measured savings | none recorded (no estimate is shown as a saving) |
 
@@ -25,7 +29,13 @@ A projection of the opt-in case files in [cases/](../cases/). Git history is the
 
 | Case | Recipe | Kind | Result | Acceptance | Mode | Total time | Target | Model | Claim | Failures |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [case-20261215-bank-reconciliation-skill-cold](../cases/case-20261215-bank-reconciliation-skill-cold/case.json) | bank-reconciliation-skill | demo | pass | 4/4 (skipped 0) | cold | 14 s | 10.0 min | no model | maintainer-run | — |
+| [case-20261215-crm-contacts-open-cake-cold](../cases/case-20261215-crm-contacts-open-cake-cold/case.json) | crm-contacts-open-cake | demo | pass | 4/4 (skipped 0) | cold | 45 s | 10.0 min | no model | maintainer-run | — |
+| [case-20261215-ledger-vouchers-open-ketoan-run0](../cases/case-20261215-ledger-vouchers-open-ketoan-run0/case.json) | ledger-vouchers-open-ketoan | demo | fail | 0/4 (skipped 4) | cold | 48 s | 10.0 min | no model | maintainer-run | Harness error: no test ran because @ketoan/contracts resolves to dist/, which the upstream CI builds before testing; the harness had skipped that step. |
+| [case-20261215-ledger-vouchers-open-ketoan-run1](../cases/case-20261215-ledger-vouchers-open-ketoan-run1/case.json) | ledger-vouchers-open-ketoan | demo | fail | 3/4 (skipped 0) | cold | 2.3 min | 10.0 min | no model | maintainer-run | AT-1: "database chặn sửa dòng sổ cái" expected the append-only trigger message but got "permission denied for table ledger_li…" under role ketoan_app; the edit was refused, by a different layer. 41/42 tests passed. |
+| [case-20261215-ledger-vouchers-open-ketoan-run2](../cases/case-20261215-ledger-vouchers-open-ketoan-run2/case.json) | ledger-vouchers-open-ketoan | demo | pass | 4/4 (skipped 0) | cold | 3.0 min | 10.0 min | no model | maintainer-run | — |
 | [case-20261215-quotation-from-screenshot-cold](../cases/case-20261215-quotation-from-screenshot-cold/case.json) | quotation-from-screenshot | demo | pass | 4/4 (skipped 0) | cold | 27 s | 10.0 min | no model | maintainer-run | — |
+| [case-20261215-retail-checkout-open-kiot-cold](../cases/case-20261215-retail-checkout-open-kiot-cold/case.json) | retail-checkout-open-kiot | demo | pass | 4/4 (skipped 0) | cold | 39 s | 10.0 min | no model | maintainer-run | — |
 | [case-20261215-task-tracker-html-cold](../cases/case-20261215-task-tracker-html-cold/case.json) | task-tracker-html | demo | pass | 4/4 (skipped 0) | cold | 9 s | 10.0 min | no model | maintainer-run | — |
 | [case-20261215-task-tracker-html-run1](../cases/case-20261215-task-tracker-html-run1/case.json) | task-tracker-html | demo | fail | 3/4 (skipped 0) | cold | 20 s | 10.0 min | no model | maintainer-run | AT-3 failed because of the check, not the tool: the harness reopened the page in a fresh browser profile, which is a different visitor in personal data mode, so the note was correctly not shown. Fixed in harness v2 (same visitor after restart; isolation recorded separately). |
 | [case-20261215-task-tracker-html-warm](../cases/case-20261215-task-tracker-html-warm/case.json) | task-tracker-html | demo | pass | 4/4 (skipped 0) | warm | 7 s | 10.0 min | no model | maintainer-run | — |

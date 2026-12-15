@@ -2,22 +2,43 @@
 
 [English](README.md) · **Tiếng Việt**
 
+<!-- aks:hero:start -->
+<p align="center"><img src="assets/hero.vi.svg" alt="Awesome Kill SaaS: 10 phút. Bỏ một SaaS. Nếu bạn muốn. Bắt đầu với 90% đã làm sẵn. Hướng tới giảm tới 90% token AI. Bỏ tiền thuê bao. Làm chủ việc kinh doanh." width="820"></p>
+
 **10 phút. Bỏ một SaaS. Nếu bạn muốn.**
+
+**Bắt đầu với 90% đã làm sẵn. Hướng tới giảm tới 90% token AI.**
+
+> Cả hai con số 90% đều là mục tiêu: 90% là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi.
+
+**Bỏ tiền thuê bao. Làm chủ việc kinh doanh.**
+
+### Bỏ một SaaS. Làm chủ việc kinh doanh.
+
+- **Làm chủ khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake) · [quy trình](#khách-hàng--crm-và-chăm-sóc-khách) · [hồ sơ](docs/apps/open-cake.md)
+- **Làm chủ bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos) · [quy trình](#bán-hàng--pos-báo-giá-danh-mục-và-giá) · [hồ sơ](docs/apps/open-kiot.md) · [hồ sơ](docs/apps/open-pos.md)
+- **Làm chủ số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) · [quy trình](#số-liệu--kế-toán-hoá-đơn-và-đối-chiếu) · [hồ sơ](docs/apps/open-ketoan.md)
+- **Làm chủ công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk) · [hồ sơ](docs/apps/open-silk.md)
+
+| Đòn bẩy | Dùng lại gì | Agent không phải làm lại |
+| --- | --- | --- |
+| **Less Rebuilding — bớt dựng lại** | Lõi OpenSilk: app runner, khung item và chứng từ, view, phân quyền, dữ liệu gốc, migration, đồng bộ và bộ kiểm tin cậy, khi bản ghim có sẵn | Sinh và gỡ lỗi hạ tầng chung |
+| **Less Rewriting — bớt viết lại** | Hàm, module, hợp đồng và skill trong Open Library, cùng những gì Open Cake, Open-Kiot / Open POS và Open-Kế toán đã làm được | Viết lại chức năng và tích hợp đã có |
+| **Less Rediscovery — bớt tìm lại** | Business Silk, chuẩn Open Neuralese (bản nháp), quy tắc nghiệp vụ, lỗi đã gặp và bằng chứng nghiệm thu | Đọc lại repo, đoán lại quy tắc, nạp lại ngữ cảnh, gỡ lại cùng một lỗi |
+<!-- aks:hero:end -->
 
 Danh sách chọn lọc, chạy được, gồm phần mềm mã nguồn mở thay thế SaaS (open source SaaS alternatives), AI skill và công thức tái lập được, để bạn làm chủ phần mềm mà việc kinh doanh đang dựa vào.
 
-**Bỏ tiền thuê bao. Không bỏ phần mềm.**
+Bắt đầu từ chỗ doanh nghiệp nhỏ trả tiền hằng tháng: **khách hàng, bán hàng và số liệu**. Đã có lựa chọn thay thế? Chạy nó. Có ảnh chụp màn hình, file Excel, trang HTML hay tài liệu nghiệp vụ? Dùng lại cái đã có, chỉ xây phần còn thiếu.
 
-Đã có lựa chọn thay thế? Chạy nó. Có ảnh chụp màn hình, file Excel, trang HTML hay tài liệu nghiệp vụ? Dùng lại cái đã có, chỉ xây phần còn thiếu.
-
-[Xem lựa chọn thay thế](#danh-mục) · [Thử thách 10 phút](#thử-thách-10-phút) · [Gửi công thức](CONTRIBUTING.md) · [Cho AI agent](#cho-ai-agent)
+[Xem lựa chọn thay thế](#danh-mục) · [Ứng dụng lõi](#ứng-dụng-lõi) · [Thử thách 10 phút](#thử-thách-10-phút) · [Bảng điểm token](#bảng-điểm-hiệu-quả-token) · [Gửi công thức](CONTRIBUTING.md) · [Cho AI agent](#cho-ai-agent)
 
 > 10 phút là **mục tiêu** thử thách cho quy trình đầu tiên trong phạm vi đã định. Đó không phải cam kết sẵn sàng vận hành thật, và chưa phải kết quả đo cho tới khi một lượt chạy có ghi lại chứng minh ([sổ](docs/LEDGER.md)). Hosting, bảo trì và chuyển đổi dữ liệu có thể tốn tiền. Hãy giữ SaaS khi đó là lựa chọn đúng.
 
 ## Cách làm
 
-1. **Chọn một quy trình** bạn đang trả tiền, hoặc mang theo một thứ bạn sở hữu: trang HTML, ảnh chụp màn hình, file Excel, tài liệu nghiệp vụ.
-2. **Chọn con đường đơn giản và an toàn nhất.** Thường thì một ứng dụng mã nguồn mở có sẵn là đủ. Nếu còn thiếu, dùng lại bộ chuyển đổi hoặc nền tảng, chỉ xây phần thiếu.
+1. **Chọn một quy trình** bạn đang trả tiền, bắt đầu từ khách hàng (CRM), bán hàng (POS) hoặc số liệu (kế toán), hoặc mang theo một thứ bạn sở hữu: trang HTML, ảnh chụp màn hình, file Excel, tài liệu nghiệp vụ.
+2. **Chọn con đường đơn giản và an toàn nhất**, theo thứ tự: **DÙNG** ứng dụng có sẵn → **CẤU HÌNH** → **MỞ RỘNG / GHÉP** bằng module và skill → **XÂY** chỉ phần thiếu. HTML, ảnh chụp và bảng tính là lối vào, không phải đích đến.
 3. **Định nghĩa một phép kiểm nghiệm thu trước khi bắt đầu**, chạy nó, đạt thì dừng.
 4. **Ghi lại kết quả** nếu bạn muốn: một ca đã làm sạch dữ liệu, kể cả khi thất bại.
 
@@ -49,13 +70,42 @@ CI từ chối nhãn "đã xác minh" khi không có file ca đạt, và từ ch
 License lấy từ file LICENSE của từng repo, đọc vào ngày ghi trong mỗi mục, và không phải tư vấn pháp lý. "Mã nguồn xem được" nghĩa là license không thuộc danh sách OSI, hãy đọc kỹ trước khi dùng. Tên sản phẩm chỉ để chỉ phạm vi quy trình, không ngụ ý liên kết hay tương đương.
 
 <!-- aks:catalog:start -->
-<sub>27 quy trình · 14 công thức · 2 công thức đã chạy thử trên dữ liệu giả · 22 mục ứng viên · 0 lần thay thế đã xác nhận</sub>
+<sub>30 quy trình · 19 công thức · 6 công thức đã chạy thử trên dữ liệu giả · 20 mục ứng viên · 0 lần thay thế đã xác nhận</sub>
 
-### Công việc, dự án và tệp
+### Khách hàng — CRM và chăm sóc khách
 
 | Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
 | --- | --- | --- | --- | --- |
-| **Chia sẻ và đồng bộ tệp của nhóm**<br><sub>Đồng bộ tệp và link chia sẻ tự host; sao lưu và lưu trữ do bạn vận hành.</sub> | Dropbox, Box | [Nextcloud Server](https://github.com/nextcloud/server) <sub>AGPL-3.0</sub> | — | 🔎 ứng viên |
+| **Một danh sách khách chung cho cả nhóm**<br><sub>Tạo và tìm liên hệ với định danh ổn định; xuất dữ liệu. Không gồm pipeline, đồng bộ e-mail hay tương đương CRM đầy đủ.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, lõi mở + phần thương mại</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[OpenSilk CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[SuiteCRM](https://github.com/SuiteCRM/SuiteCRM) <sub>AGPL-3.0</sub> | [crm-contacts-open-cake](recipes/crm-contacts-open-cake/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md)<br>[crm-contacts-twenty](recipes/crm-contacts-twenty/README.md) | ✅ đã chạy thử (dữ liệu giả) |
+| **Một lịch sử khách xuyên các kênh chat**<br><sub>Bình luận và tin nhắn của cùng một người về một khách có bằng chứng; gắn nhãn và giao việc được ghi lại; không sửa đè.</sub> | Pancake, Zendesk | [Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, lõi mở + phần thương mại</sub> | — | 🔎 ứng viên |
+| **Gửi bản tin tới danh sách đăng ký**<br><sub>Danh sách, chiến dịch, huỷ đăng ký. Khả năng vào hộp thư phụ thuộc nhà cung cấp mail.</sub> | Mailchimp | [listmonk](https://github.com/knadh/listmonk) <sub>AGPL-3.0</sub><br>[Mautic](https://github.com/mautic/mautic) <sub>GPL-3.0-or-later</sub> | — | 🔎 ứng viên |
+| **Trả lời khách trên nhiều kênh chat trong một hộp thư**<br><sub>Một hộp thư, một định danh mỗi khách. Mỗi kênh cần nền tảng đó cho phép và tuân thủ điều khoản.</sub> | Intercom | [Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, lõi mở + phần thương mại</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Open CRM](https://github.com/hoanganh8389/open-crm) <sub>không có file license</sub> | — | 🔎 ứng viên |
+| **Theo dõi cơ hội bán hàng qua các bước**<br><sub>Cơ hội với bước, người phụ trách và giá trị dự kiến; chuyển bước và xem bảng. Không gồm dự báo hay đồng bộ e-mail.</sub> | HubSpot, Pipedrive, Getfly | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, lõi mở + phần thương mại</sub><br>[Krayin CRM](https://github.com/krayin/laravel-crm) <sub>MIT</sub><br>[Frappe CRM](https://github.com/frappe/crm) <sub>AGPL-3.0</sub> | — | 🔎 ứng viên |
+
+### Bán hàng — POS, báo giá, danh mục và giá
+
+| Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
+| --- | --- | --- | --- | --- |
+| **Quản lý danh mục hàng, giá bán và thuế suất**<br><sub>Mặt hàng có đơn vị, bảng giá và thuế suất từng mặt hàng, dùng khi bán. Không gồm khuyến mãi hay giá theo chi nhánh.</sub> | KiotViet, Sapo, Square | [Open-Kiot](https://github.com/hoanganh8389/open-kiot) <sub>GPL-2.0-or-later</sub><br>[Open Source POS](https://github.com/opensourcepos/opensourcepos) <sub>MIT</sub><br>[Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) <sub>MIT</sub> | — | 🔎 ứng viên |
+| **Chạy khuyến mãi và giảm giá tại quầy**<br><sub>Giảm giá theo luật áp vào giỏ hàng, từ chối khi luật không áp được. Không gồm tích điểm.</sub> | KiotViet, Nhanh.vn | [Open-POS](https://github.com/hoanganh8389/open-pos) <sub>không có file license</sub><br>[Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[NexoPOS](https://github.com/Blair2004/NexoPOS) <sub>GPL-3.0</sub> | — | 🔎 ứng viên |
+| **Lập báo giá cho khách**<br><sub>Dòng hàng, số lượng, đơn giá, chiết khấu, tổng. Không phải hoá đơn thuế, không hạch toán.</sub> | PandaDoc | [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) <sub>MIT</sub><br>[Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) <sub>MIT</sub><br>[InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub><br>[Open Source POS](https://github.com/opensourcepos/opensourcepos) <sub>MIT</sub> | [quotation-from-screenshot](recipes/quotation-from-screenshot/README.md)<br>[quotation-from-excel](recipes/quotation-from-excel/README.md) | ✅ đã chạy thử (dữ liệu giả) |
+| **Bán tại quầy và trừ kho**<br><sub>Bán tại quầy: tính tiền, thanh toán và trừ kho trong một giao dịch. Hạch toán là mắt xích riêng, kiểm riêng.</sub> | KiotViet, Sapo | [Open-Kiot](https://github.com/hoanganh8389/open-kiot) <sub>GPL-2.0-or-later</sub><br>[Open-POS](https://github.com/hoanganh8389/open-pos) <sub>không có file license</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub><br>[Open Source POS](https://github.com/opensourcepos/opensourcepos) <sub>MIT</sub><br>[NexoPOS](https://github.com/Blair2004/NexoPOS) <sub>GPL-3.0</sub> | [retail-checkout-open-kiot](recipes/retail-checkout-open-kiot/README.md) | ✅ đã chạy thử (dữ liệu giả) |
+| **Theo dõi tồn kho theo lô và hạn dùng**<br><sub>Nhập theo lô, xuất lô hết hạn sớm trước, không xuất hàng hết hạn, báo cận hạn.</sub> | Zoho Inventory | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[InvenTree](https://github.com/inventree/InvenTree) <sub>MIT</sub> | [stock-lot-expiry-fefo](recipes/stock-lot-expiry-fefo/README.md) | 🔎 ứng viên |
+
+### Số liệu — kế toán, hoá đơn và đối chiếu
+
+| Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
+| --- | --- | --- | --- | --- |
+| **Đối chiếu sao kê ngân hàng với sổ tiền gửi**<br><sub>Khớp dòng sao kê với dòng sổ, liệt kê chênh lệch, không tự khớp cặp mơ hồ, không sửa đầu vào. Không gồm hạch toán điều chỉnh.</sub> | MISA, Xero, QuickBooks | [Awesome Kế toán](https://github.com/hoanganh8389/awesome-ke-toan) <sub>MIT</sub><br>[GnuCash](https://github.com/Gnucash/gnucash) <sub>GPL-2.0-or-later</sub> | [bank-reconciliation-skill](recipes/bank-reconciliation-skill/README.md) | ✅ đã chạy thử (dữ liệu giả) |
+| **Gửi hoá đơn và theo dõi thanh toán**<br><sub>Hoá đơn, báo giá, trạng thái thanh toán. Chưa kiểm tuân thủ hoá đơn điện tử ở quốc gia nào.</sub> | FreshBooks | [InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub><br>[Invoice Ninja](https://github.com/invoiceninja/invoiceninja) <sub>mã nguồn xem được, không phải OSI</sub><br>[Akaunting](https://github.com/akaunting/akaunting) <sub>mã nguồn xem được, không phải OSI</sub> | — | 🔎 ứng viên |
+| **Tuổi nợ phải thu và nhắc khách quá hạn**<br><sub>Nhóm tuổi nợ theo khách từ hoá đơn và phiếu thu; danh sách khách quá hạn. Không gồm gửi thư nhắc.</sub> | MISA, QuickBooks, Xero | [Awesome Kế toán](https://github.com/hoanganh8389/awesome-ke-toan) <sub>MIT</sub><br>[Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub> | [receivables-aging-skill](recipes/receivables-aging-skill/README.md) | 📄 có hướng dẫn |
+| **Bán hàng, mua hàng, kho, kế toán trong một hệ thống**<br><sub>Các phân hệ ERP chính; chuyển đổi và bản địa hoá là dự án, không phải việc mười phút.</sub> | NetSuite, SAP Business One | [ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub> | — | 🔎 ứng viên |
+| **Kế toán kép theo chuẩn Việt Nam**<br><sub>Chứng từ vào sổ cái chỉ thêm qua một cửa; lô hàng. Dùng thật cần kế toán nghiệm thu.</sub> | MISA | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub><br>[GnuCash](https://github.com/Gnucash/gnucash) <sub>GPL-2.0-or-later</sub> | [ledger-vouchers-open-ketoan](recipes/ledger-vouchers-open-ketoan/README.md) | ✅ đã chạy thử (dữ liệu giả) |
+
+### Công việc và dự án
+
+| Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
+| --- | --- | --- | --- | --- |
 | **Bảng điểm KPI cả nhóm cùng nhập**<br><sub>Một trang tính điểm từ số nhập và nhớ dữ liệu. Không phải đánh giá nhân sự hay lương.</sub> | Airtable | [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) <sub>MIT</sub><br>[Grist](https://github.com/gristlabs/grist-core) <sub>Apache-2.0</sub> | [kpi-scorecard-html](recipes/kpi-scorecard-html/README.md) | 📄 có hướng dẫn |
 | **Lập kế hoạch dự án với mốc và bảng**<br><sub>Dự án, đầu việc, bảng; không chuyển lịch sử hay tự động hoá.</sub> | Jira, Monday.com | [Plane](https://github.com/makeplane/plane) <sub>AGPL-3.0</sub><br>[OpenProject](https://github.com/opf/openproject) <sub>GPL-3.0</sub> | — | 🔎 ứng viên |
 | **Theo dõi việc của một nhóm nhỏ**<br><sub>Thêm, sửa, đóng việc; dữ liệu còn sau khi khởi động lại. Không gồm phân quyền, thông báo, tích hợp.</sub> | Trello, Asana | [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) <sub>MIT</sub><br>[Kanboard](https://github.com/kanboard/kanboard) <sub>MIT</sub><br>[Vikunja](https://github.com/go-vikunja/vikunja) <sub>AGPL-3.0</sub> | [task-tracker-html](recipes/task-tracker-html/README.md)<br>[task-board-vikunja](recipes/task-board-vikunja/README.md) | ✅ đã chạy thử (dữ liệu giả) |
@@ -69,42 +119,23 @@ License lấy từ file LICENSE của từng repo, đọc vào ngày ghi trong m
 | **Viết và tìm tài liệu nội bộ**<br><sub>Trang, tìm kiếm, phân quyền theo không gian. Không gồm cơ sở dữ liệu hay độ chính xác khi nhập từ Notion.</sub> | Notion, Confluence | [Docmost](https://github.com/docmost/docmost) <sub>AGPL-3.0</sub><br>[BookStack](https://github.com/BookStackApp/BookStack) <sub>MIT</sub><br>[Outline](https://github.com/outline/outline) <sub>mã nguồn xem được, không phải OSI</sub> | [team-docs-docmost](recipes/team-docs-docmost/README.md) | 🔎 ứng viên |
 | **Thu thập câu trả lời bằng biểu mẫu web**<br><sub>Đăng biểu mẫu, nhận câu trả lời, xuất dữ liệu. Chưa kiểm thanh toán và rẽ nhánh.</sub> | Typeform, Jotform | [Formbricks](https://github.com/formbricks/formbricks) <sub>AGPL-3.0, lõi mở + phần thương mại</sub><br>[HeyForm](https://github.com/heyform/heyform) <sub>AGPL-3.0</sub> | [forms-formbricks](recipes/forms-formbricks/README.md) | 🔎 ứng viên |
 
-### Bán hàng, báo giá và CRM
-
-| Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
-| --- | --- | --- | --- | --- |
-| **Một danh sách khách chung cho cả nhóm**<br><sub>Tạo và tìm liên hệ với định danh ổn định; xuất dữ liệu. Không gồm pipeline, đồng bộ e-mail hay tương đương CRM đầy đủ.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, lõi mở + phần thương mại</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[OpenSilk CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub> | [crm-contacts-twenty](recipes/crm-contacts-twenty/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md) | 🔎 ứng viên |
-| **Lập báo giá cho khách**<br><sub>Dòng hàng, số lượng, đơn giá, chiết khấu, tổng. Không phải hoá đơn thuế, không hạch toán.</sub> | PandaDoc | [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) <sub>MIT</sub><br>[Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) <sub>MIT</sub><br>[InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub> | [quotation-from-screenshot](recipes/quotation-from-screenshot/README.md)<br>[quotation-from-excel](recipes/quotation-from-excel/README.md) | ✅ đã chạy thử (dữ liệu giả) |
-
-### Hoá đơn, kế toán và ERP
-
-| Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
-| --- | --- | --- | --- | --- |
-| **Gửi hoá đơn và theo dõi thanh toán**<br><sub>Hoá đơn, báo giá, trạng thái thanh toán. Chưa kiểm tuân thủ hoá đơn điện tử ở quốc gia nào.</sub> | FreshBooks | [InvoiceShelf](https://github.com/InvoiceShelf/InvoiceShelf) <sub>AGPL-3.0</sub><br>[Invoice Ninja](https://github.com/invoiceninja/invoiceninja) <sub>mã nguồn xem được, không phải OSI</sub><br>[Akaunting](https://github.com/akaunting/akaunting) <sub>mã nguồn xem được, không phải OSI</sub> | — | 🔎 ứng viên |
-| **Bán hàng, mua hàng, kho, kế toán trong một hệ thống**<br><sub>Các phân hệ ERP chính; chuyển đổi và bản địa hoá là dự án, không phải việc mười phút.</sub> | NetSuite, SAP Business One | [ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub> | — | 🔎 ứng viên |
-| **Kế toán kép theo chuẩn Việt Nam**<br><sub>Chứng từ vào sổ qua một cửa, đối chiếu. Dùng thật cần kế toán nghiệm thu.</sub> | MISA | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[ERPNext](https://github.com/frappe/erpnext) <sub>GPL-3.0</sub> | — | 🔎 ứng viên |
-
-### Kho, bán lẻ và bảo trì
+### Vận hành và bảo trì
 
 | Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
 | --- | --- | --- | --- | --- |
 | **Lập lịch bảo trì thiết bị và phiếu công việc**<br><sub>Tạo phiếu công việc, chuyển trạng thái, giữ lịch sử.</sub> | UpKeep, Fiix | [Clone Everything](https://github.com/hoanganh8389/clone-everything) <sub>MIT</sub><br>[Atlas CMMS](https://github.com/Grashjs/cmms) <sub>AGPL-3.0</sub> | [equipment-maintenance-from-document](recipes/equipment-maintenance-from-document/README.md) | 📄 có hướng dẫn |
-| **Bán tại quầy và trừ kho**<br><sub>Bán, thanh toán, trừ kho, hạch toán, kiểm từng bước. Chưa khẳng định khi chưa chạy đủ.</sub> | KiotViet, Sapo | [Open-Kiot](https://github.com/hoanganh8389/open-kiot) <sub>GPL-2.0-or-later</sub><br>[Open-POS](https://github.com/hoanganh8389/open-pos) <sub>không có file license</sub><br>[Odoo Community](https://github.com/odoo/odoo) <sub>LGPL-3.0</sub> | — | 🔎 ứng viên |
-| **Theo dõi tồn kho theo lô và hạn dùng**<br><sub>Nhập theo lô, xuất lô hết hạn sớm trước, không xuất hàng hết hạn, báo cận hạn.</sub> | Zoho Inventory | [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan) <sub>GPL-2.0-or-later</sub><br>[InvenTree](https://github.com/inventree/InvenTree) <sub>MIT</sub> | [stock-lot-expiry-fefo](recipes/stock-lot-expiry-fefo/README.md) | 🔎 ứng viên |
 
-### Nhân sự và thời gian
+### Nhân sự
 
 | Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
 | --- | --- | --- | --- | --- |
 | **Quản lý nhân viên và đơn nghỉ phép**<br><sub>Hồ sơ nhân viên và duyệt nghỉ phép. Không gồm tính lương.</sub> | BambooHR | [Frappe HR](https://github.com/frappe/hrms) <sub>GPL-3.0</sub><br>[OrangeHRM](https://github.com/orangehrm/orangehrm) <sub>GPL-3.0</sub> | — | 🔎 ứng viên |
-| **Ghi giờ làm theo khách hàng và dự án**<br><sub>Bảng giờ, dự án, xuất để tính tiền.</sub> | Harvest, Toggl Track | [Kimai](https://github.com/kimai/kimai) <sub>AGPL-3.0</sub> | — | 🔎 ứng viên |
 
-### Chăm sóc khách hàng và nhắn tin
+### Hỗ trợ khách hàng
 
 | Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
 | --- | --- | --- | --- | --- |
 | **Trả lời yêu cầu khách từ hộp thư chung**<br><sub>Yêu cầu từ e-mail, giao người xử lý, trạng thái.</sub> | Zendesk, Freshdesk | [Zammad](https://github.com/zammad/zammad) <sub>AGPL-3.0</sub><br>[FreeScout](https://github.com/freescout-help-desk/freescout) <sub>AGPL-3.0</sub> | — | 🔎 ứng viên |
-| **Trả lời khách trên nhiều kênh chat trong một hộp thư**<br><sub>Một hộp thư, một định danh mỗi khách. Mỗi kênh cần nền tảng đó cho phép và tuân thủ điều khoản.</sub> | Intercom | [Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, lõi mở + phần thương mại</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Open CRM](https://github.com/hoanganh8389/open-crm) <sub>không có file license</sub> | — | 🔎 ứng viên |
 
 ### Dữ liệu, bảng tính và dashboard
 
@@ -120,14 +151,23 @@ License lấy từ file LICENSE của từng repo, đọc vào ngày ghi trong m
 | --- | --- | --- | --- | --- |
 | **Cho khách đặt lịch hẹn**<br><sub>Dịch vụ, người phục vụ, trang đặt lịch, đồng bộ lịch nếu hỗ trợ.</sub> | Calendly | [Easy!Appointments](https://github.com/alextselegidis/easyappointments) <sub>GPL-3.0</sub> | — | 🔎 ứng viên |
 | **Nối các ứng dụng bằng luồng tự động**<br><sub>Kích hoạt, các bước, lịch sử chạy trên máy chủ của bạn. Số connector khác nhau.</sub> | Zapier, Make | [Activepieces](https://github.com/activepieces/activepieces) <sub>MIT, lõi mở + phần thương mại</sub><br>[n8n](https://github.com/n8n-io/n8n) <sub>mã nguồn xem được, không phải OSI</sub> | — | 🔎 ứng viên |
-
-### Marketing và phân tích
-
-| Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
-| --- | --- | --- | --- | --- |
-| **Gửi bản tin tới danh sách đăng ký**<br><sub>Danh sách, chiến dịch, huỷ đăng ký. Khả năng vào hộp thư phụ thuộc nhà cung cấp mail.</sub> | Mailchimp | [listmonk](https://github.com/knadh/listmonk) <sub>AGPL-3.0</sub><br>[Mautic](https://github.com/mautic/mautic) <sub>GPL-3.0-or-later</sub> | — | 🔎 ứng viên |
-| **Đo lượt truy cập website**<br><sub>Lượt xem trang và nguồn truy cập trên máy chủ của bạn.</sub> | Fathom Analytics | [Umami](https://github.com/umami-software/umami) <sub>MIT</sub> | — | 🔎 ứng viên |
 <!-- aks:catalog:end -->
+
+## Ứng dụng lõi
+
+Bốn lời hứa làm chủ dẫn tới các ứng dụng này. Mỗi hồ sơ ghi phạm vi, cách chạy nhanh, danh mục năng lực đọc từ mã và test, hợp đồng và Silk, đường tích hợp, khoảng trống đã biết và những gì repo này đã chạy. Các ứng dụng nối với nhau ra sao, từng mắt xích: [docs/JOURNEY.md](docs/JOURNEY.md).
+
+<!-- aks:apps:start -->
+| Ứng dụng | Lời hứa | Bản | Sẵn sàng / một phần / dự kiến | Đã kiểm ở đây | License |
+| --- | --- | --- | --- | --- | --- |
+| [Open Cake](docs/apps/open-cake.md) | Làm chủ khách hàng | 0.1.0 | 7 / 0 / 0 (+1 chỉ giả lập) | ✅ đạt | GPL-2.0-or-later |
+| [Open-Kế toán](docs/apps/open-ketoan.md) | Làm chủ số liệu | 0.6.1 | 6 / 3 / 0 | ◐ một phần (xem ca) | GPL-2.0-or-later |
+| [Open-Kiot](docs/apps/open-kiot.md) | Làm chủ bán hàng | 0.0.0 | 6 / 0 / 3 | ✅ đạt | GPL-2.0-or-later |
+| [Open POS](docs/apps/open-pos.md) | Làm chủ bán hàng | Beta 1.0.5 | 2 / 3 / 0 (+1 chỉ giả lập) | ⛔ bị chặn | chưa khai |
+| [OpenSilk](docs/apps/open-silk.md) | Làm chủ công nghệ | 0.9.0 | 2 / 1 / 0 | chưa chạy | GPL-2.0-or-later |
+
+<sub>Số năng lực lấy từ việc đọc mã và test ở commit đã ghim; "sẵn sàng" là có mã và test, không phải đã nghiệm thu dùng thật. "Đã kiểm ở đây" dẫn tới các lượt chạy test của upstream trên dữ liệu giả.</sub>
+<!-- aks:apps:end -->
 
 ## Thử thách 10 phút
 
@@ -150,17 +190,37 @@ Thay thế thật là bước riêng: xuất dữ liệu hợp pháp, thử chuy
 <!-- aks:ledger:start -->
 | Chỉ số | Giá trị |
 | --- | --- |
-| Số ca đã ghi | 4 (4 chạy thử dữ liệu giả, 0 thử thật, 0 thay thế) |
-| Đạt / không đạt hoặc bị chặn | 3 / 1 |
+| Số ca đã ghi | 10 (10 chạy thử dữ liệu giả, 0 thử thật, 0 thay thế) |
+| Đạt / không đạt hoặc bị chặn | 7 / 3 |
+| Thời gian chạy, từ lệnh tới phép kiểm cuối: bank-reconciliation-skill (máy lạnh) | n=1, p50 14 s, p90 14 s, không đạt 0 |
+| Thời gian chạy, từ lệnh tới phép kiểm cuối: crm-contacts-open-cake (máy lạnh) | n=1, p50 45 s, p90 45 s, không đạt 0 |
+| Thời gian chạy, từ lệnh tới phép kiểm cuối: ledger-vouchers-open-ketoan (máy lạnh) | n=3, p50 3.0 min, p90 3.0 min, không đạt 2 |
 | Thời gian chạy, từ lệnh tới phép kiểm cuối: quotation-from-screenshot (máy lạnh) | n=1, p50 27 s, p90 27 s, không đạt 0 |
+| Thời gian chạy, từ lệnh tới phép kiểm cuối: retail-checkout-open-kiot (máy lạnh) | n=1, p50 39 s, p90 39 s, không đạt 0 |
 | Thời gian chạy, từ lệnh tới phép kiểm cuối: task-tracker-html (máy lạnh) | n=2, p50 9 s, p90 9 s, không đạt 1 |
 | Thời gian chạy, từ lệnh tới phép kiểm cuối: task-tracker-html (đã cài sẵn) | n=1, p50 7 s, p90 7 s, không đạt 0 |
-| Số lượt đạt trong mục tiêu thời gian của công thức | 3 |
+| Số lượt đạt trong mục tiêu thời gian của công thức | 7 |
 | Thay thế đã xác nhận (độc lập / tự báo) | 0 / 0 |
 | Tiết kiệm đã đo | chưa có (không hiển thị ước tính như tiết kiệm) |
 
 <sub>Chiếu từ [cases/](cases/) bằng `scripts/generate.mjs`; bảng đầy đủ ở [docs/LEDGER.md](docs/LEDGER.md). n nhỏ: quan sát, không phải benchmark. Thời gian chạy không gồm việc chọn quy trình và công sức của người hay agent, trừ khi ca ghi rõ.</sub>
 <!-- aks:ledger:end -->
+
+## Bảng điểm hiệu quả token
+
+Dùng lại có giảm token AI hay không được đo ở [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks), không phải ở đây: cùng đề bài, mô hình, công cụ và nghiệm thu, làm từ đầu so với có dùng lại. Bảng này chỉ chiếu biên nhận từ đó. Cấu hình chạy: [benchmarks/](benchmarks/).
+
+<!-- aks:tokens:start -->
+**Mục tiêu:** Hướng tới giảm tới 90% token AI trên các quy trình tương đương đã nghiệm thu. Là mục tiêu, chưa phải kết quả.
+
+| Lĩnh vực | Đề bài benchmark | Nhánh | Lượt đạt (gốc / dùng lại) | Giảm token | Trạng thái | Cấu hình chạy |
+| --- | --- | --- | --- | --- | --- | --- |
+| Khách hàng | B04 crm-contacts | baseline vs opensilk | 0 / 0 | chưa nêu | chưa chạy | [b04-crm-contacts](benchmarks/b04-crm-contacts.json) |
+| Bán hàng | B01 pos-simple | baseline vs opensilk | 0 / 0 | chưa nêu | chưa chạy | [b01-pos-simple](benchmarks/b01-pos-simple.json) |
+| Số liệu | B03 pos-to-ledger | baseline vs opensilk | 0 / 0 | chưa nêu | chưa chạy | [b03-pos-to-ledger](benchmarks/b03-pos-to-ledger.json) |
+
+<sub>Công thức: `token_reduction_pct = 100 × (1 − reuse_tokens / baseline_tokens)`. Phương pháp và biên nhận: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) ở `bc520bc843b8`. Chỉ nêu mức giảm khi có ≥ 5 lượt đạt mỗi nhánh trên cùng đề bài, mô hình, công cụ và nghiệm thu; CI từ chối mọi trường hợp khác. Không suy ra tiết kiệm token từ mục tiêu thiết kế "90% làm sẵn" của nền tảng.</sub>
+<!-- aks:tokens:end -->
 
 ## Bắt đầu nhanh từ upstream
 

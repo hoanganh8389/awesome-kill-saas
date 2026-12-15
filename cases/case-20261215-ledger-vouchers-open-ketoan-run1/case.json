@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-ledger-vouchers-open-ketoan-run1",
+  "entry_id": "vietnam-accounting",
+  "recipe_id": "ledger-vouchers-open-ketoan",
+  "scope": "Open-Kế toán at the pinned commit, prepared like its CI test job (build two packages, seed, DB_SET_ROLE=ketoan_app): ledger-flow, voucher and lot tests; 3 files, 42 tests.",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/open-ketoan",
+      "commit": "39a864178d58099ad47e6f3e53206b197dc0c7f8"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Git Bash",
+      "Docker 29.9.2, throwaway postgres:16-alpine container (image already pulled), removed after the run",
+      "npm 11.12.1",
+      "NODE_ENV=test, ENABLED_MODULES=*, TZ=Asia/Ho_Chi_Minh, JWT_SECRET set (value not recorded)"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "git clone started",
+    "end_boundary": "last named test file finished; container removal excluded from checks but included in total",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "Docker 29.9.2",
+      "postgres:16-alpine image",
+      "git"
+    ],
+    "setup_seconds": 65.4,
+    "build_seconds": null,
+    "check_seconds": 71.4,
+    "approval_wait_seconds": null,
+    "total_seconds": 136.8
+  },
+  "acceptance": {
+    "passed": 3,
+    "failed": 1,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "fail",
+  "failures": [
+    "AT-1: \"database chặn sửa dòng sổ cái\" expected the append-only trigger message but got \"permission denied for table ledger_li…\" under role ketoan_app; the edit was refused, by a different layer. 41/42 tests passed."
+  ],
+  "limitations": [
+    "Setup (install, build, seed) takes most of the 137 s total.",
+    "n=1."
+  ],
+  "recorded_at": "2026-12-15T12:38:09Z",
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run1/prep.log",
+      "sha256": "086eb65fc463f6786e1c5f8f931647886a91a1acd2668ac58c9b1d68171b5811"
+    },
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run1/run.log",
+      "sha256": "cbec2348e287ba34b43f4c63b185ee4a6133e6037bef7250d333052c673a197c"
+    },
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run1/tests.log",
+      "sha256": "fbafb28448229cb71afc379a55d66bcdbf45a88b8828968f07b3d911ac7866b9"
+    },
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run1/upstream-vitest-run.sh",
+      "sha256": "03027180e9e46b93a47cbf8dad067ece209311e55c44f6bab4f4070470c2a4aa"
+    }
+  ]
+}

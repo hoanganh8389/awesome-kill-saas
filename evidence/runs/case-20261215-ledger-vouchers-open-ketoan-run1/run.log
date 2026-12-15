@@ -1,0 +1,10 @@
+[0.9s] timer start; node v24.15.0; npm 11.12.1
+[11.9s] cloned hoanganh8389/open-ketoan at 39a864178d58099ad47e6f3e53206b197dc0c7f8
+[39.6s] npm install exit 0
+[46.0s] postgres ready on 127.0.0.1:55643 db ketoan_test
+[50.6s] prep 'npm run build -w @ketoan/contracts' exit 0
+[54.6s] prep 'npm run build -w @bizcity/mua-hang-domain' exit 0
+[65.4s] prep 'npm run db:seed' exit 0
+[136.0s] tests exit 1:  Test Files 1 failed | 2 passed (3)  Tests 1 failed | 41 passed (42) 
+[136.8s] postgres container removed
+{"setup_seconds": 65.4, "total_seconds": 136.8, "install_exit": 0, "tests_exit": 1}

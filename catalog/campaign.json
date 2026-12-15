@@ -1,0 +1,56 @@
+{
+  "schema": "aks_campaign@1",
+  "source": {
+    "spec": "AWESOME-KILL-SAAS-BUILD-SPEC v0.3 (owner-approved direction, 2026-12-15)",
+    "note": "Single place for campaign copy: the README hero, the ownership promises and the Three Less table are generated from this file. A later owner decision (for example the v0.4 KILL SAAS NOW canon) changes this file only."
+  },
+  "hero": {
+    "en": {
+      "image": "assets/hero.svg",
+      "alt": "Awesome Kill SaaS: 10 minutes. Kill one SaaS. If you want. Start with 90% done. Aim for up to 90% fewer AI tokens. Kill the subscription. Own your business.",
+      "headline": ["10 minutes.", "Kill one SaaS.", "If you want."],
+      "economic": "Start with 90% done. Aim for up to 90% fewer AI tokens.",
+      "qualifier": "Both 90% figures are targets: 90% is a design target for reusable groundwork, and up to 90% fewer AI tokens is a benchmark target on comparable accepted workflows. Neither is a measured result yet. Ten minutes is a challenge target for one scoped first workflow.",
+      "promise": "Kill the subscription. Own your business."
+    },
+    "vi": {
+      "image": "assets/hero.vi.svg",
+      "alt": "Awesome Kill SaaS: 10 phút. Bỏ một SaaS. Nếu bạn muốn. Bắt đầu với 90% đã làm sẵn. Hướng tới giảm tới 90% token AI. Bỏ tiền thuê bao. Làm chủ việc kinh doanh.",
+      "headline": ["10 phút.", "Bỏ một SaaS.", "Nếu bạn muốn."],
+      "economic": "Bắt đầu với 90% đã làm sẵn. Hướng tới giảm tới 90% token AI.",
+      "qualifier": "Cả hai con số 90% đều là mục tiêu: 90% là mục tiêu thiết kế cho phần nền dùng lại được, giảm tới 90% token AI là mục tiêu benchmark trên các quy trình tương đương đã nghiệm thu. Chưa con số nào là kết quả đo. 10 phút là mục tiêu thử thách cho một quy trình đầu tiên có phạm vi.",
+      "promise": "Bỏ tiền thuê bao. Làm chủ việc kinh doanh."
+    }
+  },
+  "figures": [
+    { "id": "ten-minutes", "claim": "10 minutes", "state": "target", "meaning": "Challenge target for one scoped first workflow; per-recipe run times are in the ledger.", "evidence": [] },
+    { "id": "foundation-90", "claim": "Start with 90% done", "state": "target", "meaning": "Design target for the share of common groundwork the reusable foundation covers in a typical scope; not a measured fraction of any application.", "evidence": [] },
+    { "id": "tokens-90", "claim": "up to 90% fewer AI tokens", "state": "target", "meaning": "Benchmark target on selected comparable accepted workflows (same task, model, tools and acceptance), net of skill loading, retrieval, retries and verification. Never inferred from foundation coverage.", "evidence": [] }
+  ],
+  "ownership": {
+    "title": { "en": "Kill one SaaS. Own your business.", "vi": "Bỏ một SaaS. Làm chủ việc kinh doanh." },
+    "items": [
+      { "id": "customers", "domain": "crm", "apps": ["open-cake"], "en": "Own your customers", "vi": "Làm chủ khách hàng" },
+      { "id": "sales", "domain": "pos-sales", "apps": ["open-kiot", "open-pos"], "en": "Own your sales", "vi": "Làm chủ bán hàng" },
+      { "id": "numbers", "domain": "accounting", "apps": ["open-ketoan"], "en": "Own your numbers", "vi": "Làm chủ số liệu" },
+      { "id": "technology", "domain": null, "apps": ["open-silk"], "en": "Own your technology", "vi": "Làm chủ công nghệ" }
+    ]
+  },
+  "three_less": [
+    {
+      "id": "rebuilding",
+      "en": { "name": "Less Rebuilding", "reuse": "OpenSilk core: app runner, item and document frameworks, views, authorization, master data, migrations, sync and trust checks, where the pinned release has them", "avoided": "Generating and debugging common infrastructure" },
+      "vi": { "name": "Less Rebuilding — bớt dựng lại", "reuse": "Lõi OpenSilk: app runner, khung item và chứng từ, view, phân quyền, dữ liệu gốc, migration, đồng bộ và bộ kiểm tin cậy, khi bản ghim có sẵn", "avoided": "Sinh và gỡ lỗi hạ tầng chung" }
+    },
+    {
+      "id": "rewriting",
+      "en": { "name": "Less Rewriting", "reuse": "Open Library functions, modules, contracts and skills, plus what Open Cake, Open-Kiot / Open POS and Open-Kế toán already do", "avoided": "Reimplementing functionality and integrations that exist" },
+      "vi": { "name": "Less Rewriting — bớt viết lại", "reuse": "Hàm, module, hợp đồng và skill trong Open Library, cùng những gì Open Cake, Open-Kiot / Open POS và Open-Kế toán đã làm được", "avoided": "Viết lại chức năng và tích hợp đã có" }
+    },
+    {
+      "id": "rediscovery",
+      "en": { "name": "Less Rediscovery", "reuse": "Business Silks, the draft Open Neuralese standard, business rules, prior failures and acceptance evidence", "avoided": "Re-exploring repositories, re-inferring rules, reloading context, repeating the same debugging" },
+      "vi": { "name": "Less Rediscovery — bớt tìm lại", "reuse": "Business Silk, chuẩn Open Neuralese (bản nháp), quy tắc nghiệp vụ, lỗi đã gặp và bằng chứng nghiệm thu", "avoided": "Đọc lại repo, đoán lại quy tắc, nạp lại ngữ cảnh, gỡ lại cùng một lỗi" }
+    }
+  ]
+}

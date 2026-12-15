@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "catalog-pricing",
+  "category": "pos-sales",
+  "workflow": {
+    "en": "Keep the item catalog, prices and tax rates",
+    "vi": "Quản lý danh mục hàng, giá bán và thuế suất"
+  },
+  "saas_examples": [
+    "KiotViet",
+    "Sapo",
+    "Square"
+  ],
+  "scope": {
+    "en": "Items with units, a price list and a tax rate per item, used by the sale. Not promotions or multi-branch price rules.",
+    "vi": "Mặt hàng có đơn vị, bảng giá và thuế suất từng mặt hàng, dùng khi bán. Không gồm khuyến mãi hay giá theo chi nhánh."
+  },
+  "inputs": [
+    "subscription",
+    "excel"
+  ],
+  "alternatives": [
+    {
+      "name": "Open-Kiot",
+      "url": "https://github.com/hoanganh8389/open-kiot",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Catalog (@bizcity/catalog), price list and tax-rate screens with tests on Postgres."
+    },
+    {
+      "name": "Open Source POS",
+      "url": "https://github.com/opensourcepos/opensourcepos",
+      "kind": "third-party",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Items, kits and tax categories."
+    },
+    {
+      "name": "Excel to Anything",
+      "url": "https://github.com/hoanganh8389/excel-to-anything",
+      "kind": "opensilk-route",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Route when the price list lives in a spreadsheet you own."
+    }
+  ],
+  "recipe_ids": [],
+  "status": "candidate",
+  "evidence_refs": [],
+  "known_gaps": [
+    "No import from a KiotViet or Sapo export file is tested.",
+    "Covered in part by recipe retail-checkout-open-kiot (its own entry); no recipe of its own yet."
+  ],
+  "source_reviewed_on": "2026-12-15"
+}

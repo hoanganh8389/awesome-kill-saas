@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "bank-reconciliation",
+  "category": "accounting",
+  "workflow": {
+    "en": "Reconcile the bank statement with the books",
+    "vi": "Đối chiếu sao kê ngân hàng với sổ tiền gửi"
+  },
+  "saas_examples": [
+    "MISA",
+    "Xero",
+    "QuickBooks"
+  ],
+  "scope": {
+    "en": "Match statement lines to book lines, list differences, never auto-match ambiguous pairs, leave inputs unchanged. Not posting adjustments.",
+    "vi": "Khớp dòng sao kê với dòng sổ, liệt kê chênh lệch, không tự khớp cặp mơ hồ, không sửa đầu vào. Không gồm hạch toán điều chỉnh."
+  },
+  "inputs": [
+    "excel",
+    "business-document"
+  ],
+  "alternatives": [
+    {
+      "name": "Awesome Kế toán",
+      "url": "https://github.com/hoanganh8389/awesome-ke-toan",
+      "kind": "opensilk-reference",
+      "license": {
+        "spdx": "MIT",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "bank-reconciliation skill (released) with golden cases and synthetic CSV fixtures."
+    },
+    {
+      "name": "GnuCash",
+      "url": "https://github.com/Gnucash/gnucash",
+      "kind": "third-party",
+      "license": {
+        "spdx": "GPL-2.0-or-later",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "Manual reconcile window and import matcher."
+    }
+  ],
+  "recipe_ids": [
+    "bank-reconciliation-skill"
+  ],
+  "status": "demo-verified",
+  "evidence_refs": [
+    "cases/case-20261215-bank-reconciliation-skill-cold/case.json"
+  ],
+  "known_gaps": [
+    "Statement formats of Vietnamese banks other than the fixture are not tested."
+  ],
+  "source_reviewed_on": "2026-12-15"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "receivables-aging-skill",
+  "entry_id": "receivables-aging",
+  "title": {
+    "en": "Receivables aging with the Awesome Kế toán skill",
+    "vi": "Tuổi nợ phải thu với skill của Awesome Kế toán"
+  },
+  "route": "opensilk-capability",
+  "scope": {
+    "en": "Aging buckets per customer from synthetic invoices and receipts, using the skill as published.",
+    "vi": "Nhóm tuổi nợ theo khách từ hoá đơn và phiếu thu giả, dùng skill như đã công bố."
+  },
+  "upstreams": [
+    {
+      "repo": "hoanganh8389/awesome-ke-toan",
+      "commit": "f34e53b88b66522ed9227b6130089cdc82177bfd",
+      "path": "skills/receivable-aging/SKILL.md"
+    }
+  ],
+  "preconditions": [
+    "Node.js 22 or newer"
+  ],
+  "steps": [
+    {
+      "text": "Clone the pinned commit and run the repository tests.",
+      "command": "git clone https://github.com/hoanganh8389/awesome-ke-toan"
+    },
+    {
+      "text": "Ask your agent to use skills/receivable-aging on its example input and show the buckets per customer.",
+      "command": null
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "AT-1",
+      "text": "Bucket totals per customer equal open invoice amounts minus receipts."
+    },
+    {
+      "id": "AT-2",
+      "text": "A customer with no open amount is not listed as overdue."
+    }
+  ],
+  "challenge_target_seconds": 600,
+  "verification": "not-run",
+  "status": "documented",
+  "evidence_refs": [],
+  "silk_refs": [],
+  "known_gaps": [
+    "Not run by this repository yet."
+  ]
+}

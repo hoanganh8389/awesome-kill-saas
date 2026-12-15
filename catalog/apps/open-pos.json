@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "open-pos",
+  "name": "Open POS",
+  "url": "https://github.com/hoanganh8389/open-pos",
+  "promise": "sales",
+  "domains": [
+    "pos-sales"
+  ],
+  "license": {
+    "spdx": null,
+    "class": "none-declared",
+    "source": "repository read 2026-12-15: no LICENSE file, no license line in plugin header"
+  },
+  "scope": {
+    "en": "WordPress multisite POS plugin (TGS POS, Beta 1.0.5) bridged to Open-Kế toán, plus a React POS app whose API is mocked.",
+    "vi": "Plugin POS WordPress multisite (TGS POS, Beta 1.0.5) nối với Open-Kế toán, kèm ứng dụng POS React có API giả."
+  },
+  "adoption": {
+    "use": "Not until a license is declared.",
+    "configure": "WordPress site with the Open-Kế toán bridge.",
+    "extend": "pos-core cart and promotion engine (TypeScript).",
+    "build": "Real API for the React app."
+  },
+  "release": {
+    "version": "Beta 1.0.5",
+    "commit": "bdbb5f0f4f839371629b68193061d1946c77da9c",
+    "opensilk": null,
+    "note": "Plugin header version; the React app is 0.0.0."
+  },
+  "quickstart": [
+    {
+      "text": "React app on the mock API.",
+      "command": "cd react && npm install && npm run dev"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Cart pricing and discount",
+      "status": "ready",
+      "source": "react/packages/pos-core/src/cart.ts",
+      "tests": "pos-core/src/cart.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Promotion engine",
+      "status": "ready",
+      "source": "react/packages/pos-core/src/promo/",
+      "tests": "promo/engine.test.ts, ruleContract.golden.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Checkout and orders (client)",
+      "status": "mock",
+      "source": "react/src/features/checkout",
+      "tests": "checkout.test.ts, src/api/orders.test.ts (MSW)",
+      "verified_by": null
+    },
+    {
+      "name": "Returns and exchange",
+      "status": "partial",
+      "source": "pos-core/src/returns.ts",
+      "tests": "returns.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "QR payments and bank transactions",
+      "status": "partial",
+      "source": "includes/class-tgs-pos-qr-gateway.php",
+      "tests": "tests/test-qr-gateway.php (needs a WordPress site)",
+      "verified_by": null
+    },
+    {
+      "name": "Ledger mirror to Kế toán",
+      "status": "partial",
+      "source": "includes/class-tgs-pos-ledger-mirror.php",
+      "tests": "tests/test-ledger-mirror.php (needs a WordPress site)",
+      "verified_by": null
+    }
+  ],
+  "contracts": [
+    "bizcity_spine@1",
+    "bizcity_ledger_intake@1"
+  ],
+  "silk_refs": [],
+  "integrations": [
+    {
+      "to": "open-ketoan",
+      "mechanism": "bridge and HMAC ledger-mirror endpoint; Kế toán modules/pos",
+      "status": "actual"
+    }
+  ],
+  "known_gaps": [
+    "No license declared: blocked for reuse.",
+    "React app has no real API.",
+    "PHP tests need a local WordPress site; not portable."
+  ],
+  "verification": {
+    "status": "blocked",
+    "cases": []
+  },
+  "reviewed_on": "2026-12-15"
+}

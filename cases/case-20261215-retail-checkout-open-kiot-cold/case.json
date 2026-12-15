@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-retail-checkout-open-kiot-cold",
+  "entry_id": "retail-checkout",
+  "recipe_id": "retail-checkout-open-kiot",
+  "scope": "Open-Kiot at the pinned commit: quote / settle kernel and golden tests, catalog, price and tax tests, and the one-transaction sale confirm tests on Postgres; 5 files, 53 tests.",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/open-kiot",
+      "commit": "5d788aac142aab12cd9107090efc466a8038d7cf"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Git Bash",
+      "Docker 29.9.2, throwaway postgres:16-alpine container (image already pulled), removed after the run",
+      "pnpm 11.17.0"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "git clone started (pnpm store may hold packages from earlier installs)",
+    "end_boundary": "last named test file finished; container removal excluded from checks but included in total",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "pnpm 11.17.0",
+      "Docker 29.9.2",
+      "postgres:16-alpine image",
+      "git"
+    ],
+    "setup_seconds": 18.2,
+    "build_seconds": null,
+    "check_seconds": 20.4,
+    "approval_wait_seconds": null,
+    "total_seconds": 38.6
+  },
+  "acceptance": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "pass",
+  "failures": [],
+  "limitations": [
+    "API and kernel only: no checkout screen exists yet.",
+    "No ledger posting: the sale writes an outbox row; the sender to accounting is planned.",
+    "pnpm store was warm; n=1."
+  ],
+  "recorded_at": "2026-12-15T12:33:59Z",
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-retail-checkout-open-kiot-cold/run.log",
+      "sha256": "4f283ed2f945ca23c55290838cd61da5bb0f9507f439442c8826fce16bf77fb1"
+    },
+    {
+      "path": "evidence/runs/case-20261215-retail-checkout-open-kiot-cold/tests.log",
+      "sha256": "b596c613d5e32643838f25e2c2dd8ae61979fd213dde6ffea66b0b28d086fd01"
+    },
+    {
+      "path": "evidence/runs/case-20261215-retail-checkout-open-kiot-cold/upstream-vitest-run.sh",
+      "sha256": "65c37f851abba5b407bfa85257be410af3c2db4b7ad02b1750fe20ac3174c42f"
+    }
+  ]
+}

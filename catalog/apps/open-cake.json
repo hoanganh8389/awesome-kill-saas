@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "id": "open-cake",
+  "name": "Open Cake",
+  "url": "https://github.com/hoanganh8389/open-cake",
+  "promise": "customers",
+  "domains": [
+    "crm"
+  ],
+  "license": {
+    "spdx": "GPL-2.0-or-later",
+    "class": "osi",
+    "source": "GitHub API license + LICENSE file, read 2026-12-15"
+  },
+  "scope": {
+    "en": "Customer framework (Khách 360): one contact_id per person across channels, evidence-based identity, append-only touch ledger, shared inbox, staff and roles.",
+    "vi": "Khung khách hàng (Khách 360): một contact_id cho mỗi người qua mọi kênh, định danh có bằng chứng, sổ chạm khách chỉ thêm, hộp thư chung, nhân viên và vai trò."
+  },
+  "adoption": {
+    "use": "Run the web app on mock data, or the full stack with docker compose.",
+    "configure": "Staff, roles, invites, channel links and tags.",
+    "extend": "Module \"cake\" (57 actions) and contracts bizcity_contact@1 / bizcity_touch@1.",
+    "build": "Only the missing workflow on OpenSilk; keep contact_id and the touch ledger."
+  },
+  "release": {
+    "version": "0.1.0",
+    "commit": "d77a60dc6208255135486b0cc41927e237b2f1f9",
+    "opensilk": "0.8.1 (pinned)",
+    "note": "Tags not checked in the snapshot; version from package.json."
+  },
+  "quickstart": [
+    {
+      "text": "Install and start the web app (mock data, no database).",
+      "command": "corepack enable pnpm && pnpm install && pnpm run web:dev"
+    },
+    {
+      "text": "Full stack with Postgres.",
+      "command": "docker compose up -d --build"
+    },
+    {
+      "text": "Tests (Postgres tests need TEST_DATABASE_URL with \"test\" in the name).",
+      "command": "pnpm test"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Contacts / Khách 360",
+      "status": "ready",
+      "source": "packages/care-kernel/src/",
+      "tests": "packages/care-kernel/test/kernel.test.ts; apps/api/test/care.pg.test.ts",
+      "verified_by": "case-20261215-crm-contacts-open-cake-cold"
+    },
+    {
+      "name": "Identity resolve, merge and split with evidence",
+      "status": "ready",
+      "source": "packages/care-kernel/src/identity.ts, merge.ts",
+      "tests": "care-kernel scenarios G1–G4; apps/api/test/inbox.http.test.ts",
+      "verified_by": "case-20261215-crm-contacts-open-cake-cold"
+    },
+    {
+      "name": "Append-only touch ledger with versions",
+      "status": "ready",
+      "source": "packages/care-kernel/src/submit-touch.ts",
+      "tests": "care-kernel scenarios (SC-CAKE-1)",
+      "verified_by": "case-20261215-crm-contacts-open-cake-cold"
+    },
+    {
+      "name": "Hub intake and inbox / directory",
+      "status": "ready",
+      "source": "apps/api/src/care",
+      "tests": "apps/api/test/inbox.http.test.ts",
+      "verified_by": "case-20261215-crm-contacts-open-cake-cold"
+    },
+    {
+      "name": "Outbound send through the Hub",
+      "status": "ready",
+      "source": "packages/care-kernel/src/send.ts",
+      "tests": "apps/api/test/send.http.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Catalog (local or read from Kế toán)",
+      "status": "ready",
+      "source": "apps/api/src/catalog.ts",
+      "tests": "apps/api/test/catalog.http.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Order requests to POS, stock and debt read from Kế toán",
+      "status": "mock",
+      "source": "apps/api/src/orders/",
+      "tests": "apps/api/test/orders.http.test.ts (fake shop, fake Kế toán)",
+      "verified_by": null
+    },
+    {
+      "name": "Staff, roles, invites",
+      "status": "ready",
+      "source": "apps/api/src/auth",
+      "tests": "apps/api/test/staff.http.test.ts",
+      "verified_by": null
+    },
+    {
+      "name": "Zalo end to end",
+      "status": "not-run",
+      "source": null,
+      "tests": null,
+      "verified_by": null
+    }
+  ],
+  "contracts": [
+    "bizcity_contact@1",
+    "bizcity_touch@1",
+    "bizcity_channel_command@1",
+    "bizcity_spine@1",
+    "bizcity_master_data@1",
+    "bizcity_order_flow@1",
+    "bizcity_stock_read@1"
+  ],
+  "silk_refs": [],
+  "integrations": [
+    {
+      "to": "open-pos",
+      "mechanism": "bizcity_order_flow@1: POST order-requests with HMAC and Idempotency-Key",
+      "status": "mocked"
+    },
+    {
+      "to": "open-ketoan",
+      "mechanism": "bizcity_stock_read@1 availability, partner upsert, balances",
+      "status": "mocked"
+    }
+  ],
+  "known_gaps": [
+    "Web app defaults to mock data.",
+    "docs/silk/index.json is empty: no Business Silk published yet.",
+    "The POS order-request route it calls is not in the open-pos snapshot."
+  ],
+  "verification": {
+    "status": "passed",
+    "cases": [
+      "case-20261215-crm-contacts-open-cake-cold"
+    ]
+  },
+  "reviewed_on": "2026-12-15"
+}

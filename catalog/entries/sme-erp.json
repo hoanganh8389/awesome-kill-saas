@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "sme-erp",
-  "category": "finance",
+  "category": "accounting",
   "workflow": {
     "en": "Run sales, purchasing, stock and accounts in one system",
     "vi": "Bán hàng, mua hàng, kho, kế toán trong một hệ thống"

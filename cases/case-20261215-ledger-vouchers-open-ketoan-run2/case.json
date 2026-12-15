@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-ledger-vouchers-open-ketoan-run2",
+  "entry_id": "vietnam-accounting",
+  "recipe_id": "ledger-vouchers-open-ketoan",
+  "scope": "Same as run1 but tests connect as the database owner (no DB_SET_ROLE), to isolate the run1 failure; 3 files, 42 tests.",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/open-ketoan",
+      "commit": "39a864178d58099ad47e6f3e53206b197dc0c7f8"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Git Bash",
+      "Docker 29.9.2, throwaway postgres:16-alpine container (image already pulled), removed after the run",
+      "npm 11.12.1",
+      "NODE_ENV=test, ENABLED_MODULES=*, TZ=Asia/Ho_Chi_Minh, JWT_SECRET set (value not recorded)"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "git clone started",
+    "end_boundary": "last named test file finished; container removal excluded from checks but included in total",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "Docker 29.9.2",
+      "postgres:16-alpine image",
+      "git"
+    ],
+    "setup_seconds": 115.1,
+    "build_seconds": null,
+    "check_seconds": 63.1,
+    "approval_wait_seconds": null,
+    "total_seconds": 178.2
+  },
+  "acceptance": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "pass",
+  "failures": [],
+  "limitations": [
+    "Differs from the upstream CI test step (no DB_SET_ROLE); the run1 failure stays open as an upstream gap.",
+    "n=1."
+  ],
+  "recorded_at": "2026-12-15T12:41:29Z",
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run2/prep.log",
+      "sha256": "5a3fe6c1a707adf20eb8fd305a7c00b8314c4754291958227990f0c46c1f1fce"
+    },
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run2/run.log",
+      "sha256": "5b64054247f58cd2afeff903ba0c5c869a5abfcd958e2e3691ced2286f8f9460"
+    },
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run2/tests.log",
+      "sha256": "5f7c3bc7b4c2fe0f7846a693bac603551fd2de766d76beb56071445f214d9ec9"
+    },
+    {
+      "path": "evidence/runs/case-20261215-ledger-vouchers-open-ketoan-run2/upstream-vitest-run.sh",
+      "sha256": "03027180e9e46b93a47cbf8dad067ece209311e55c44f6bab4f4070470c2a4aa"
+    }
+  ]
+}

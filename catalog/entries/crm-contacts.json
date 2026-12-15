@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "crm-contacts",
-  "category": "sales",
+  "category": "crm",
   "workflow": {
     "en": "Keep one customer list for the team",
     "vi": "Một danh sách khách chung cho cả nhóm"
@@ -62,17 +62,32 @@
         "class": "osi",
         "source": "GitHub API license + LICENSE file, read 2026-12-15"
       },
-      "note": "Customer framework. Web app uses mock data by default; Zalo not run end to end; order to POS to accounting tested against fakes."
+      "note": "Customer framework (Khách 360): one contact_id across channels, evidence-based identity, append-only touch ledger. Identity tests pass on Postgres at the pinned commit; web app uses mock data by default; Zalo not run end to end."
+    },
+    {
+      "name": "SuiteCRM",
+      "url": "https://github.com/SuiteCRM/SuiteCRM",
+      "kind": "third-party",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "class": "osi",
+        "source": "GitHub API license + LICENSE file, read 2026-12-15"
+      },
+      "note": "CRM with accounts, contacts, leads and cases (PHP)."
     }
   ],
   "recipe_ids": [
-    "crm-contacts-twenty",
-    "crm-contacts-opensilk"
+    "crm-contacts-open-cake",
+    "crm-contacts-opensilk",
+    "crm-contacts-twenty"
   ],
-  "status": "candidate",
+  "status": "demo-verified",
   "source_reviewed_on": "2026-12-15",
-  "evidence_refs": [],
+  "evidence_refs": [
+    "cases/case-20261215-crm-contacts-open-cake-cold/case.json"
+  ],
   "known_gaps": [
-    "Open Cake web app runs on mock data by default."
+    "Open Cake web app runs on mock data by default; the verified part is the API and kernel.",
+    "Contact search is exercised as directory listing and identity lookup, not as a free-text search test."
   ]
 }

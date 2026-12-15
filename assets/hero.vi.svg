@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440" role="img" aria-labelledby="t d">
+  <title id="t">10 phút. Bỏ một SaaS. Nếu bạn muốn.</title>
+  <desc id="d">Bắt đầu với 90% đã làm sẵn. Hướng tới giảm tới 90% token AI. Bỏ tiền thuê bao. Làm chủ việc kinh doanh. 90% là mục tiêu thiết kế và benchmark, chưa phải kết quả đo. 10 phút là thử thách có phạm vi.</desc>
+  <rect width="820" height="440" rx="16" fill="#B30818"/>
+  <g fill="#ffffff" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+    <text x="36" y="58" font-size="15" font-weight="700" letter-spacing="0.5">AWESOME KILL SAAS</text>
+    <text x="36" y="122" font-size="46" font-weight="700">10 phút.</text>
+    <text x="36" y="180" font-size="46" font-weight="700">Bỏ một SaaS.</text>
+    <text x="36" y="238" font-size="46" font-weight="700">Nếu bạn muốn.</text>
+    <rect x="36" y="266" width="748" height="1" fill="#ffffff" opacity="0.8"/>
+    <text x="36" y="306" font-size="20" font-weight="700">Bắt đầu với 90% đã làm sẵn.</text>
+    <text x="36" y="342" font-size="20" font-weight="700">Hướng tới giảm tới 90% token AI.</text>
+    <text x="36" y="376" font-size="17">Bỏ tiền thuê bao. Làm chủ việc kinh doanh.</text>
+    <text x="36" y="410" font-size="13">90% là mục tiêu thiết kế và benchmark, chưa phải kết quả đo. 10 phút là thử thách có phạm vi.</text>
+  </g>
+</svg>

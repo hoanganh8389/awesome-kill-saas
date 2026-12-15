@@ -1,0 +1,57 @@
+
+ RUN  v2.1.5 <work>/app/apps/api
+
+(node:39528) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > nhập 2 lô: lô theo số lô + hạn dùng, giữ tên lúc mua; nhập thêm cùng lô tên khác → tên lô giữ nguyên, ghi tên đã gặp 518ms
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > bán không ghi lô: tự lấy lô hạn sớm trước (B02 hết hạn 31/12), thiếu thì lấn sang lô kế
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > khách trả hàng có phiếu gốc → về đúng lô đã bán
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > chuyển kho: bên nhận nhận đúng lô bên xuất
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > bán quá tồn lô: phần thiếu vào lô không số, tồn theo lô vẫn khớp tồn kho
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > sửa phiếu (phiên bản mới) → phân lô ghi lại; phân lô lại theo ngày ra cùng kết quả
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > đổi tên danh mục: lô vẫn giữ tên lúc mua
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > gợi ý lô khi lập phiếu xuất: hạn sớm trước, thiếu thì báo shortage; chuyển kho hai phiếu một đầu ghi lô → bên nhận đúng lô
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > dòng ghi đúng số lô thì lấy lô đó (không tự chọn)
+ ✓ test/lo-hang.test.ts > Lô hàng xuyên suốt > lô theo từng phân kho: hàng ở kho phụ không bị tự lấy cho dòng kho khác; dòng không ghi kho = kho mặc định; danh sách tách từng kho 492ms
+ ✓ test/lo-hang.test.ts > NT-BH-125 — bán bỏ qua lô quá hạn dùng > lô HH-X hết hạn trước ngày bán bị bỏ qua: bán lấy lô còn hạn; thiếu thì vào lô không số, lô quá hạn vẫn nguyên 478ms
+ ✓ test/lo-hang.test.ts > NT-BH-125 — phiếu Z không có dòng thuế > phiếu BL-Z1Z (thuế 0) chỉ ghi doanh thu; phiếu thường thuế 0 vẫn giữ cặp thuế như cũ 332ms
+(node:36464) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/ledger-flow.test.ts > Xác thực > từ chối khi không có token
+ ✓ test/ledger-flow.test.ts > Xác thực > sai mật khẩu báo lỗi chung
+ ✓ test/ledger-flow.test.ts > Xác thực > khoá API gửi được chứng từ
+ ✓ test/ledger-flow.test.ts > Hoá đơn bán hàng > ghi sổ nhật ký chung, định khoản đúng 533ms
+ ✓ test/ledger-flow.test.ts > Hoá đơn bán hàng > gửi lại cùng phiên bản không ghi trùng
+ ✓ test/ledger-flow.test.ts > Hoá đơn bán hàng > phiên bản mới: đảo bút toán cũ, ghi bút toán mới 339ms
+ ✓ test/ledger-flow.test.ts > Hoá đơn bán hàng > phiên bản cũ hơn bị từ chối
+ ✓ test/ledger-flow.test.ts > Hoá đơn bán hàng > phiếu nội bộ: ghi sổ, không lên sổ hoá đơn
+ ✓ test/ledger-flow.test.ts > Hoá đơn bán hàng > tổng tiền không khớp các dòng bị từ chối
+ ✓ test/ledger-flow.test.ts > Hàng bán trả lại > giảm doanh thu qua tài khoản hàng bán trả lại và giảm thuế
+ ✓ test/ledger-flow.test.ts > Báo cáo > cân đối phát sinh: tổng Nợ = tổng Có
+ ✓ test/ledger-flow.test.ts > Báo cáo > cân đối phát sinh cuộn lên tài khoản mẹ; postingOnly=false không bị hiểu thành true
+ ✓ test/ledger-flow.test.ts > Báo cáo > sổ chi tiết 1311: khách đã trả đủ thì dư cuối bằng 0
+ ✓ test/ledger-flow.test.ts > Báo cáo > bảng kê bán ra: thuế suất 8% nằm trong nhóm 10%, hàng trả lại ghi âm
+ ✓ test/ledger-flow.test.ts > Báo cáo > xuất CSV qua add-in
+ ✓ test/ledger-flow.test.ts > Lỗi cấu hình và ghi sổ lại > loại thuế chưa khai báo → chứng từ lỗi; khai báo xong ghi sổ lại được 329ms
+ ✓ test/ledger-flow.test.ts > Khoá sổ > không ghi được chứng từ vào kỳ đã khoá 389ms
+ ✓ test/ledger-flow.test.ts > Sổ cái chỉ thêm > database chặn sửa dòng sổ cái
+(node:32192) [FSTDEP023] FastifyDeprecation: disableRequestLogging option is deprecated. Use the logController option with disableRequestLogging or isLogDisabled override instead. The disableRequestLogging top-level option will be removed in `fastify@6`.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/voucher.test.ts > Phiếu thu > lập phiếu: tự cấp số PT, ghi sổ nhật ký chung
+ ✓ test/voucher.test.ts > Phiếu thu > số phiếu kế tiếp tăng 1
+ ✓ test/voucher.test.ts > Phiếu thu > lý do ghi lên bút toán, đầu phiếu giữ tên KH / điện thoại / địa chỉ; lý do không có thì bị chặn
+ ✓ test/voucher.test.ts > Phiếu thu > từ chối phiếu thu mà tài khoản Nợ không phải tài khoản tiền
+ ✓ test/voucher.test.ts > Phiếu thu > sửa phiếu: số phát sinh là số mới (bút toán cũ ghi số âm)
+ ✓ test/voucher.test.ts > Phiếu thu > huỷ phiếu: số phát sinh về như chưa lập
+ ✓ test/voucher.test.ts > Phiếu chi và phiếu kế toán > phiếu chi trả công nợ cần đối tượng có trong danh mục
+ ✓ test/voucher.test.ts > Phiếu chi và phiếu kế toán > phiếu kế toán nhiều dòng, số tự nhập không được trùng
+ ✓ test/voucher.test.ts > Phiếu chi và phiếu kế toán > phiếu kế toán dòng chính + tài khoản đối ứng: lưu lại group / mainSide để mở lại đúng như lúc nhập
+ ✓ test/voucher.test.ts > Phiếu chi và phiếu kế toán > tài khoản tổng hợp bị từ chối, không ghi sổ dở dang
+ ✓ test/voucher.test.ts > Sổ nhật ký chung > tổng Nợ = tổng Có, lọc được theo loại chứng từ
+ ✓ test/voucher.test.ts > Sổ nhật ký chung > lọc số tài khoản, TK đối ứng; kiểu báo cáo 2, 3 gom theo chứng từ mà không đổi tổng
+
+ Test Files  3 passed (3)
+      Tests  42 passed (42)
+   Start at  19:40:29
+   Duration  58.74s (transform 10.51s, setup 14.25s, collect 112ms, tests 31.12s, environment 1ms, prepare 499ms)
+

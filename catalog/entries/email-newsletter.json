@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "email-newsletter",
-  "category": "marketing",
+  "category": "crm",
   "workflow": {
     "en": "Send newsletters to a subscriber list",
     "vi": "Gửi bản tin tới danh sách đăng ký"

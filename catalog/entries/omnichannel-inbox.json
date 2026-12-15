@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "omnichannel-inbox",
-  "category": "support",
+  "category": "crm",
   "workflow": {
     "en": "Reply to customers across chat channels in one inbox",
     "vi": "Trả lời khách trên nhiều kênh chat trong một hộp thư"

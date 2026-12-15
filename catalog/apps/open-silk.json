@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "open-silk",
+  "name": "OpenSilk",
+  "url": "https://github.com/hoanganh8389/open-silk",
+  "promise": "technology",
+  "domains": [
+    "foundation"
+  ],
+  "license": {
+    "spdx": "GPL-2.0-or-later",
+    "class": "osi",
+    "source": "GitHub API license + LICENSE file, read 2026-12-15"
+  },
+  "scope": {
+    "en": "The foundation the business apps share: contracts, platform runtime, server, module SDK, catalog, CLI, testing and web shell packages, plus the Silk and draft Open Neuralese standards.",
+    "vi": "Nền tảng chung của các ứng dụng: gói contracts, platform, server, module SDK, catalog, CLI, testing và web shell, cùng chuẩn Silk và Open Neuralese (bản nháp)."
+  },
+  "adoption": {
+    "use": "Through an app built on it (Kế toán, Kiot, Cake).",
+    "configure": "Modules, master data, authorization.",
+    "extend": "Module SDK and contracts.",
+    "build": "A new app on @bizcity/* release tarballs."
+  },
+  "release": {
+    "version": "0.9.0",
+    "commit": "577d3251b7d954ce7db225bb70d99e3309cc338e",
+    "opensilk": null,
+    "note": "Main is 3 commits after the v0.9.0 tag; packages are published as release tgz files."
+  },
+  "quickstart": [
+    {
+      "text": "Tests across packages (DB tests need TEST_DATABASE_URL).",
+      "command": "pnpm install && pnpm test"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Document spine, actions runtime, master data, money invariants",
+      "status": "ready",
+      "source": "packages/platform",
+      "tests": "packages/platform/test (document-spine, actions-runtime, master-data, money-invariants)",
+      "verified_by": null
+    },
+    {
+      "name": "Item and unit of measure catalog",
+      "status": "ready",
+      "source": "packages/catalog",
+      "tests": "packages/catalog/test/item-uom",
+      "verified_by": null
+    },
+    {
+      "name": "i18n locale invariants (Silk)",
+      "status": "partial",
+      "source": "docs/silk",
+      "tests": null,
+      "verified_by": null
+    }
+  ],
+  "contracts": [
+    "bizcity_spine@1",
+    "bizcity_master_data@1"
+  ],
+  "silk_refs": [
+    "platform.i18n-locale-invariants"
+  ],
+  "integrations": [],
+  "known_gaps": [
+    "Not run directly by this repository; exercised through Kiot, Cake and Kế toán tests.",
+    "Open Neuralese is a draft (README says 0.1.0-draft; platform standard 0.1.1-draft)."
+  ],
+  "verification": {
+    "status": "not-run",
+    "cases": []
+  },
+  "reviewed_on": "2026-12-15"
+}

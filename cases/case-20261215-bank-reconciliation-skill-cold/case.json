@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-bank-reconciliation-skill-cold",
+  "entry_id": "bank-reconciliation",
+  "recipe_id": "bank-reconciliation-skill",
+  "scope": "awesome-ke-toan at the pinned commit: repository tests, then the skill's own reconcile() on its synthetic statement and book CSV against four declared checks.",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/awesome-ke-toan",
+      "commit": "f34e53b88b66522ed9227b6130089cdc82177bfd"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Git Bash"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "git clone started",
+    "end_boundary": "AT-4 input hash comparison done",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "git"
+    ],
+    "setup_seconds": 4.3,
+    "build_seconds": null,
+    "check_seconds": 10.1,
+    "approval_wait_seconds": null,
+    "total_seconds": 14.4
+  },
+  "acceptance": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "pass",
+  "failures": [],
+  "limitations": [
+    "Synthetic fixture from the skill itself; no agent or model in the timed span; n=1.",
+    "Upstream repository tests (315/315) are logged as supporting evidence, not counted as acceptance items."
+  ],
+  "recorded_at": "2026-12-15T12:28:51Z",
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-bank-reconciliation-skill-cold/ake-bankrec-run.sh",
+      "sha256": "a3ddfae7a7cf2a219aa8de76f8be22280400437768dca0719465d0b1ac5bf2ec"
+    },
+    {
+      "path": "evidence/runs/case-20261215-bank-reconciliation-skill-cold/aks-check.log",
+      "sha256": "cea9a7e94bdfe54313eb162c26cfeec0eb370d39023274c09c0ca3e5add9c848"
+    },
+    {
+      "path": "evidence/runs/case-20261215-bank-reconciliation-skill-cold/aks-check.mjs",
+      "sha256": "4eea863a15ded0b469771b28f86fd957c1c73382f9c84b05b76f23780b3be0b2"
+    },
+    {
+      "path": "evidence/runs/case-20261215-bank-reconciliation-skill-cold/inputs-after.sha256",
+      "sha256": "9bfd81554e679508333b588d74c3692e3b672c4e70cf0cbdb63dbdcf4b44a24b"
+    },
+    {
+      "path": "evidence/runs/case-20261215-bank-reconciliation-skill-cold/inputs-before.sha256",
+      "sha256": "9bfd81554e679508333b588d74c3692e3b672c4e70cf0cbdb63dbdcf4b44a24b"
+    },
+    {
+      "path": "evidence/runs/case-20261215-bank-reconciliation-skill-cold/run.log",
+      "sha256": "f2d215298de98c6500681e44ae55daef8dc7458b0f01dc777103e48b09b78fcc"
+    },
+    {
+      "path": "evidence/runs/case-20261215-bank-reconciliation-skill-cold/upstream-tests.log",
+      "sha256": "dc5c6eb360b6f939f506c22dd3541bf0c8fa3cb3dba5d5fdcaa3166fb55aa62e"
+    }
+  ]
+}

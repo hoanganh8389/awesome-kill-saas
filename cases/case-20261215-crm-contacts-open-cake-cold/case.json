@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "demo",
+  "contributor": {
+    "type": "maintainer",
+    "handle": "hoanganh8389"
+  },
+  "model": {
+    "used": false,
+    "name": null,
+    "tokens": null
+  },
+  "claim_status": "maintainer-run",
+  "consent": {
+    "public": true,
+    "basis": "Synthetic data only, run while preparing this repository; publication awaits owner approval"
+  },
+  "cost": null,
+  "replacement": null,
+  "id": "case-20261215-crm-contacts-open-cake-cold",
+  "entry_id": "crm-contacts",
+  "recipe_id": "crm-contacts-open-cake",
+  "scope": "Open Cake at the pinned commit: its own identity kernel tests (memory), the same cases on Postgres, and HTTP intake / directory tests on Postgres; 3 files, 44 tests.",
+  "upstream_pins": [
+    {
+      "repo": "hoanganh8389/open-cake",
+      "commit": "d77a60dc6208255135486b0cc41927e237b2f1f9"
+    }
+  ],
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v24.15.0",
+    "other": [
+      "Git Bash",
+      "Docker 29.9.2, throwaway postgres:16-alpine container (image already pulled), removed after the run",
+      "pnpm 11.17.0"
+    ]
+  },
+  "timer": {
+    "mode": "cold",
+    "start_boundary": "git clone started (pnpm store may hold packages from earlier installs)",
+    "end_boundary": "last named test file finished; container removal excluded from checks but included in total",
+    "preinstalled": [
+      "Node.js v24.15.0",
+      "pnpm 11.17.0",
+      "Docker 29.9.2",
+      "postgres:16-alpine image",
+      "git"
+    ],
+    "setup_seconds": 27,
+    "build_seconds": null,
+    "check_seconds": 17.8,
+    "approval_wait_seconds": null,
+    "total_seconds": 44.8
+  },
+  "acceptance": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "total": 4
+  },
+  "result": "pass",
+  "failures": [],
+  "limitations": [
+    "Upstream tests on synthetic data, not a screen; the web app defaults to mock data.",
+    "No free-text search test; identity lookup and directory listing only.",
+    "Harness copy is the version used; its summary line was fixed afterwards (tests.log carries the full result).",
+    "pnpm store was warm from other projects, so \"cold\" means fresh clone and fresh database, not an empty package cache; n=1."
+  ],
+  "recorded_at": "2026-12-15T12:33:08Z",
+  "evidence": [
+    {
+      "path": "evidence/runs/case-20261215-crm-contacts-open-cake-cold/run.log",
+      "sha256": "283a7e4a2107a751de72063a388ce32fa36773f9477199d05d8c8c48ce6851e4"
+    },
+    {
+      "path": "evidence/runs/case-20261215-crm-contacts-open-cake-cold/tests.log",
+      "sha256": "f03f20a37d7f5005ed1026d6f3bd61a2390b572d5b0f2883825d82f7e987251f"
+    },
+    {
+      "path": "evidence/runs/case-20261215-crm-contacts-open-cake-cold/upstream-vitest-run.sh",
+      "sha256": "65c37f851abba5b407bfa85257be410af3c2db4b7ad02b1750fe20ac3174c42f"
+    }
+  ]
+}
