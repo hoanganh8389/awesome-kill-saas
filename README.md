@@ -12,7 +12,7 @@
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 <sub>Kill means ending a subscription by choice, after you migrate, back up and accept the result. Keep your SaaS if it is the right choice.</sub>
 <!-- opensilk:campaign:end -->
@@ -20,11 +20,11 @@
 <!-- aks:hero:start -->
 **Aim for up to 90% fewer AI tokens.**
 
-**Where to start:** Own your customers ([workflows](#customers--crm-and-customer-care) · [Open Cake](docs/apps/open-cake.md)) · Own your sales ([workflows](#sales--pos-quotes-catalog-and-pricing) · [Open-Kiot](docs/apps/open-kiot.md) · [Open POS](docs/apps/open-pos.md)) · Own your numbers ([workflows](#numbers--accounting-invoices-and-reconciliation) · [Open-Kế toán](docs/apps/open-ketoan.md)) · Own your technology ([OpenSilk](docs/apps/open-silk.md))
+**Where to start:** Own your customers ([workflows](#customers--crm-and-customer-care) · [Open Cake](docs/apps/open-cake.md)) · Own your sales ([workflows](#sales--pos-quotes-catalog-and-pricing) · [Open-Kiot](docs/apps/open-kiot.md) · [Open POS](docs/apps/open-pos.md)) · Own your numbers ([workflows](#numbers--accounting-invoices-and-reconciliation) · [Open-Kế toán](docs/apps/open-ketoan.md)) · Own your technology ([Open Backend](docs/apps/open-silk.md))
 
 | Lever | What is reused | What the agent no longer redoes |
 | --- | --- | --- |
-| **Less Rebuilding** | OpenSilk core: app runner, item and document frameworks, views, authorization, master data, migrations, sync and trust checks, where the pinned release has them | Generating and debugging common infrastructure |
+| **Less Rebuilding** | Open Backend core: app runner, item and document frameworks, views, authorization, master data, migrations, sync and trust checks, where the pinned release has them | Generating and debugging common infrastructure |
 | **Less Rewriting** | Open Library functions, modules, contracts and skills, plus what Open Cake, Open-Kiot / Open POS and Open-Kế toán already do | Reimplementing functionality and integrations that exist |
 | **Less Rediscovery** | Business Silks, the draft Open Neuralese standard, business rules, prior failures and acceptance evidence | Re-exploring repositories, re-inferring rules, reloading context, repeating the same debugging |
 <!-- aks:hero:end -->
@@ -76,7 +76,7 @@ Licenses come from each repository's LICENSE file, read on the date in each entr
 
 | Workflow | Paid examples (scope only) | Alternatives | Recipe | Status |
 | --- | --- | --- | --- | --- |
-| **Keep one customer list for the team**<br><sub>Create and search contacts with a stable identity; export. Not pipelines, e-mail sync or full CRM parity.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, core + commercial parts</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[OpenSilk CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[SuiteCRM](https://github.com/SuiteCRM/SuiteCRM) <sub>AGPL-3.0</sub> | [crm-contacts-open-cake](recipes/crm-contacts-open-cake/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md)<br>[crm-contacts-twenty](recipes/crm-contacts-twenty/README.md) | ✅ demo-verified (synthetic) |
+| **Keep one customer list for the team**<br><sub>Create and search contacts with a stable identity; export. Not pipelines, e-mail sync or full CRM parity.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, core + commercial parts</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[Open Backend CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[SuiteCRM](https://github.com/SuiteCRM/SuiteCRM) <sub>AGPL-3.0</sub> | [crm-contacts-open-cake](recipes/crm-contacts-open-cake/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md)<br>[crm-contacts-twenty](recipes/crm-contacts-twenty/README.md) | ✅ demo-verified (synthetic) |
 | **One customer history across chat channels**<br><sub>Comments and messages from one person land on one customer with evidence; tags and assignment are recorded; nothing is edited in place.</sub> | Pancake, Zendesk | [Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, core + commercial parts</sub> | — | 🔎 candidate |
 | **Send newsletters to a subscriber list**<br><sub>Lists, campaigns, unsubscribe. Deliverability depends on your mail provider.</sub> | Mailchimp | [listmonk](https://github.com/knadh/listmonk) <sub>AGPL-3.0</sub><br>[Mautic](https://github.com/mautic/mautic) <sub>GPL-3.0-or-later</sub> | — | 🔎 candidate |
 | **Reply to customers across chat channels in one inbox**<br><sub>One inbox, one contact identity per customer. Each channel needs its platform's approval and terms.</sub> | Intercom | [Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, core + commercial parts</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Open CRM](https://github.com/hoanganh8389/open-crm) <sub>no license file</sub> | — | 🔎 candidate |
@@ -164,7 +164,7 @@ The four ownership promises link to these apps. Each profile lists scope, quick 
 | [Open-Kế toán](docs/apps/open-ketoan.md) | Own your numbers | 0.6.1 | 6 / 3 / 0 | ◐ partial (see cases) | GPL-2.0-or-later |
 | [Open-Kiot](docs/apps/open-kiot.md) | Own your sales | 0.0.0 | 6 / 0 / 3 | ✅ passed | GPL-2.0-or-later |
 | [Open POS](docs/apps/open-pos.md) | Own your sales | Beta 1.0.5 | 2 / 3 / 0 (+1 mock only) | ⛔ blocked | none declared |
-| [OpenSilk](docs/apps/open-silk.md) | Own your technology | 0.9.0 | 2 / 1 / 0 | not run | GPL-2.0-or-later |
+| [Open Backend](docs/apps/open-silk.md) | Own your technology | 0.9.0 | 2 / 1 / 0 | not run | GPL-2.0-or-later |
 
 <sub>Capability counts come from reading code and tests at the pinned commit; "ready" means code plus tests, never production-accepted. "Checked here" links to recorded runs of the upstream tests on synthetic data.</sub>
 <!-- aks:apps:end -->
@@ -253,22 +253,22 @@ Read [AGENTS.md](AGENTS.md), then fetch [catalog/index.json](catalog/index.json)
 
 ## Contributing
 
-New alternatives are welcome, including ones that have nothing to do with OpenSilk. To suggest an entry, request a replacement, add a recipe or share a case (opt-in), see [CONTRIBUTING.md](CONTRIBUTING.md) and the [issue forms](.github/ISSUE_TEMPLATE/). Run `npm test` and `npm run check` before a pull request.
+New alternatives are welcome, including ones that have nothing to do with Open Backend. To suggest an entry, request a replacement, add a recipe or share a case (opt-in), see [CONTRIBUTING.md](CONTRIBUTING.md) and the [issue forms](.github/ISSUE_TEMPLATE/). Run `npm test` and `npm run check` before a pull request.
 
 <!-- opensilk:value:start -->
 > **AI has intelligence. Silks give it experience.**
 >
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
-> - **Less Rebuilding:** reuse the OpenSilk foundation.
+> - **Less Rebuilding:** reuse the Open Backend foundation.
 > - **Less Rewriting:** reuse capabilities from Open BA.
 > - **Less Rediscovery:** reuse business knowledge through Silk Threads.
 >
 > **This repo — Less Rediscovery:** replacements already found and checked are reused, not searched for again.
 >
-> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **Open Backend — An open-source, self-hostable, experience-driven backend for developers and AI agents.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 <!-- opensilk:scoreboard:start -->
@@ -292,11 +292,11 @@ New alternatives are welcome, including ones that have nothing to do with OpenSi
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [Open Backend Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- opensilk:ecosystem:start -->
-## OpenSilk ecosystem
+## Open Backend ecosystem
 
 | Repo | Role | Reduces |
 | --- | --- | --- |
@@ -315,7 +315,7 @@ New alternatives are welcome, including ones that have nothing to do with OpenSi
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | A Claude artifact link → a web page that remembers and shares | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, OpenSilk only when needed (experimental) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, Open Backend only when needed (experimental) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Foundation for accounting-connected business software, the part you do not rebuild (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) | Less Rediscovery |
@@ -343,15 +343,15 @@ Kill one SaaS. Own your business.
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Start with 90% done. Aim for up to 90% fewer AI tokens.
 
 Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/awesome-kill-saas/issues) — Built in the open by the OpenSilk maintainers.
+⭐ [Star Open Backend on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/awesome-kill-saas/issues) — Built in the open by the Open Backend maintainers.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->

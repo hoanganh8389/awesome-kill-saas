@@ -12,7 +12,7 @@
 - **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Sở hữu công nghệ** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 <sub>Bỏ nghĩa là tự chọn dừng thuê bao, sau khi đã chuyển dữ liệu, sao lưu và nghiệm thu. Thấy SaaS vẫn hợp thì cứ giữ.</sub>
 <!-- opensilk:campaign:end -->
@@ -20,11 +20,11 @@
 <!-- aks:hero:start -->
 **Hướng tới giảm đến 90% token AI.**
 
-**Bắt đầu từ đâu:** Sở hữu khách hàng ([quy trình](#khách-hàng--crm-và-chăm-sóc-khách) · [Open Cake](docs/apps/open-cake.md)) · Sở hữu bán hàng ([quy trình](#bán-hàng--pos-báo-giá-danh-mục-và-giá) · [Open-Kiot](docs/apps/open-kiot.md) · [Open POS](docs/apps/open-pos.md)) · Sở hữu số liệu ([quy trình](#số-liệu--kế-toán-hoá-đơn-và-đối-chiếu) · [Open-Kế toán](docs/apps/open-ketoan.md)) · Sở hữu công nghệ ([OpenSilk](docs/apps/open-silk.md))
+**Bắt đầu từ đâu:** Sở hữu khách hàng ([quy trình](#khách-hàng--crm-và-chăm-sóc-khách) · [Open Cake](docs/apps/open-cake.md)) · Sở hữu bán hàng ([quy trình](#bán-hàng--pos-báo-giá-danh-mục-và-giá) · [Open-Kiot](docs/apps/open-kiot.md) · [Open POS](docs/apps/open-pos.md)) · Sở hữu số liệu ([quy trình](#số-liệu--kế-toán-hoá-đơn-và-đối-chiếu) · [Open-Kế toán](docs/apps/open-ketoan.md)) · Sở hữu công nghệ ([Open Backend](docs/apps/open-silk.md))
 
 | Đòn bẩy | Dùng lại gì | Agent không phải làm lại |
 | --- | --- | --- |
-| **Less Rebuilding — bớt dựng lại** | Lõi OpenSilk: app runner, khung item và chứng từ, view, phân quyền, dữ liệu gốc, migration, đồng bộ và bộ kiểm tin cậy, khi bản ghim có sẵn | Sinh và gỡ lỗi hạ tầng chung |
+| **Less Rebuilding — bớt dựng lại** | Lõi Open Backend: app runner, khung item và chứng từ, view, phân quyền, dữ liệu gốc, migration, đồng bộ và bộ kiểm tin cậy, khi bản ghim có sẵn | Sinh và gỡ lỗi hạ tầng chung |
 | **Less Rewriting — bớt viết lại** | Hàm, module, hợp đồng và skill trong Open Library, cùng những gì Open Cake, Open-Kiot / Open POS và Open-Kế toán đã làm được | Viết lại chức năng và tích hợp đã có |
 | **Less Rediscovery — bớt tìm lại** | Business Silk, chuẩn Open Neuralese (bản nháp), quy tắc nghiệp vụ, lỗi đã gặp và bằng chứng nghiệm thu | Đọc lại repo, đoán lại quy tắc, nạp lại ngữ cảnh, gỡ lại cùng một lỗi |
 <!-- aks:hero:end -->
@@ -76,7 +76,7 @@ License lấy từ file LICENSE của từng repo, đọc vào ngày ghi trong m
 
 | Quy trình | Ví dụ trả phí (chỉ để chỉ phạm vi) | Lựa chọn thay thế | Công thức | Trạng thái |
 | --- | --- | --- | --- | --- |
-| **Một danh sách khách chung cho cả nhóm**<br><sub>Tạo và tìm liên hệ với định danh ổn định; xuất dữ liệu. Không gồm pipeline, đồng bộ e-mail hay tương đương CRM đầy đủ.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, lõi mở + phần thương mại</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[OpenSilk CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[SuiteCRM](https://github.com/SuiteCRM/SuiteCRM) <sub>AGPL-3.0</sub> | [crm-contacts-open-cake](recipes/crm-contacts-open-cake/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md)<br>[crm-contacts-twenty](recipes/crm-contacts-twenty/README.md) | ✅ đã chạy thử (dữ liệu giả) |
+| **Một danh sách khách chung cho cả nhóm**<br><sub>Tạo và tìm liên hệ với định danh ổn định; xuất dữ liệu. Không gồm pipeline, đồng bộ e-mail hay tương đương CRM đầy đủ.</sub> | HubSpot, Pipedrive, Salesforce | [Twenty](https://github.com/twentyhq/twenty) <sub>AGPL-3.0, lõi mở + phần thương mại</sub><br>[EspoCRM](https://github.com/espocrm/espocrm) <sub>AGPL-3.0</sub><br>[Open Backend CRM kit](https://github.com/hoanganh8389/opensilk-crm-kit) <sub>MIT</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[SuiteCRM](https://github.com/SuiteCRM/SuiteCRM) <sub>AGPL-3.0</sub> | [crm-contacts-open-cake](recipes/crm-contacts-open-cake/README.md)<br>[crm-contacts-opensilk](recipes/crm-contacts-opensilk/README.md)<br>[crm-contacts-twenty](recipes/crm-contacts-twenty/README.md) | ✅ đã chạy thử (dữ liệu giả) |
 | **Một lịch sử khách xuyên các kênh chat**<br><sub>Bình luận và tin nhắn của cùng một người về một khách có bằng chứng; gắn nhãn và giao việc được ghi lại; không sửa đè.</sub> | Pancake, Zendesk | [Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, lõi mở + phần thương mại</sub> | — | 🔎 ứng viên |
 | **Gửi bản tin tới danh sách đăng ký**<br><sub>Danh sách, chiến dịch, huỷ đăng ký. Khả năng vào hộp thư phụ thuộc nhà cung cấp mail.</sub> | Mailchimp | [listmonk](https://github.com/knadh/listmonk) <sub>AGPL-3.0</sub><br>[Mautic](https://github.com/mautic/mautic) <sub>GPL-3.0-or-later</sub> | — | 🔎 ứng viên |
 | **Trả lời khách trên nhiều kênh chat trong một hộp thư**<br><sub>Một hộp thư, một định danh mỗi khách. Mỗi kênh cần nền tảng đó cho phép và tuân thủ điều khoản.</sub> | Intercom | [Chatwoot](https://github.com/chatwoot/chatwoot) <sub>MIT, lõi mở + phần thương mại</sub><br>[Open Cake](https://github.com/hoanganh8389/open-cake) <sub>GPL-2.0-or-later</sub><br>[Open CRM](https://github.com/hoanganh8389/open-crm) <sub>không có file license</sub> | — | 🔎 ứng viên |
@@ -164,7 +164,7 @@ Bốn lời hứa làm chủ dẫn tới các ứng dụng này. Mỗi hồ sơ 
 | [Open-Kế toán](docs/apps/open-ketoan.md) | Sở hữu số liệu | 0.6.1 | 6 / 3 / 0 | ◐ một phần (xem ca) | GPL-2.0-or-later |
 | [Open-Kiot](docs/apps/open-kiot.md) | Sở hữu bán hàng | 0.0.0 | 6 / 0 / 3 | ✅ đạt | GPL-2.0-or-later |
 | [Open POS](docs/apps/open-pos.md) | Sở hữu bán hàng | Beta 1.0.5 | 2 / 3 / 0 (+1 chỉ giả lập) | ⛔ bị chặn | chưa khai |
-| [OpenSilk](docs/apps/open-silk.md) | Sở hữu công nghệ | 0.9.0 | 2 / 1 / 0 | chưa chạy | GPL-2.0-or-later |
+| [Open Backend](docs/apps/open-silk.md) | Sở hữu công nghệ | 0.9.0 | 2 / 1 / 0 | chưa chạy | GPL-2.0-or-later |
 
 <sub>Số năng lực lấy từ việc đọc mã và test ở commit đã ghim; "sẵn sàng" là có mã và test, không phải đã nghiệm thu dùng thật. "Đã kiểm ở đây" dẫn tới các lượt chạy test của upstream trên dữ liệu giả.</sub>
 <!-- aks:apps:end -->
@@ -253,22 +253,22 @@ node clone-everything/cli.ts check my-app/business-doc.md
 
 ## Đóng góp
 
-Hoan nghênh mọi lựa chọn thay thế mới, kể cả không liên quan tới OpenSilk. Đề xuất mục mới, nhờ tìm phương án thay thế, thêm công thức hay chia sẻ ca (tự nguyện): xem [CONTRIBUTING.md](CONTRIBUTING.md) và [biểu mẫu issue](.github/ISSUE_TEMPLATE/). Chạy `npm test` và `npm run check` trước khi gửi pull request.
+Hoan nghênh mọi lựa chọn thay thế mới, kể cả không liên quan tới Open Backend. Đề xuất mục mới, nhờ tìm phương án thay thế, thêm công thức hay chia sẻ ca (tự nguyện): xem [CONTRIBUTING.md](CONTRIBUTING.md) và [biểu mẫu issue](.github/ISSUE_TEMPLATE/). Chạy `npm test` và `npm run check` trước khi gửi pull request.
 
 <!-- opensilk:value:start -->
 > **AI có trí thông minh. Silks trao cho AI kinh nghiệm.**
 >
 > **Agent Less. Build More.** Tại sao phải trả tiền cho AI để giải quyết lại một vấn đề đã được giải quyết?
 >
-> - **Less Rebuilding:** dùng lại nền tảng OpenSilk.
+> - **Less Rebuilding:** dùng lại nền tảng Open Backend.
 > - **Less Rewriting:** dùng lại năng lực đã có trong Open BA.
 > - **Less Rediscovery:** dùng lại tri thức nghiệp vụ qua Silk Thread.
 >
 > **Repo này — Less Rediscovery:** phương án thay thế đã tìm và đã kiểm được dùng lại, không tìm lại từ đầu.
 >
-> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — Framework Neuralese mã nguồn mở tích lũy kinh nghiệm thực tế để AI xây phần mềm doanh nghiệp liên thông kế toán.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
+> **Open Backend — Nền tảng backend mã nguồn mở, tự host được, dẫn dắt bằng kinh nghiệm, cho lập trình viên và AI Agent.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
 <!-- opensilk:value:end -->
 
 <!-- opensilk:scoreboard:start -->
@@ -292,11 +292,11 @@ Hoan nghênh mọi lựa chọn thay thế mới, kể cả không liên quan t�
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng Open Backend](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- opensilk:ecosystem:start -->
-## Hệ sinh thái OpenSilk
+## Hệ sinh thái Open Backend
 
 | Repo | Vai trò | Giảm việc gì |
 | --- | --- | --- |
@@ -315,7 +315,7 @@ Hoan nghênh mọi lựa chọn thay thế mới, kể cả không liên quan t�
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Ảnh chụp phần mềm đang thuê → ứng dụng của bạn | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | Link artifact Claude → trang web nhớ dữ liệu, gửi được bạn bè | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Skill ra quyết định: chọn đường đơn giản mà an toàn trước, cần mới dùng OpenSilk (thử nghiệm) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Skill ra quyết định: chọn đường đơn giản mà an toàn trước, cần mới dùng Open Backend (thử nghiệm) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Nền móng cho phần mềm liên thông kế toán, phần anh em không phải xây lại (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) | Less Rediscovery |
@@ -343,15 +343,15 @@ Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.
 - **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Sở hữu công nghệ** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Bắt đầu với 90% đã làm sẵn. Hướng tới giảm đến 90% token AI.
 
 Công cụ của chiến dịch: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/awesome-kill-saas/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
+⭐ [Star Open Backend trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/awesome-kill-saas/issues) — Được xây dựng công khai bởi nhóm Open Backend.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
